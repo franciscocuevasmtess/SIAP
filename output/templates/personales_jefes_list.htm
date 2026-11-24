@@ -1,0 +1,1892 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+				<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pagetitle}</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<base href="{$projectPath}">
+		<link REL="stylesheet" href="styles/default.css?{$wizardBuildKey}" type="text/css">
+	{BEGIN rtlCSS}
+	<link REL="stylesheet" href="styles/defaultRTL.css?{$wizardBuildKey}" type="text/css">
+	{END rtlCSS}
+	{BEGIN styleCSSFiles}
+	<link REL="stylesheet" href="{$stylepath}" type="text/css">
+	{END styleCSSFiles}
+			
+	</head>
+
+	<body class="{$stylename} function-list"   
+		>
+	{BEGIN body}
+		<style>
+		{$containerCss}
+		</style>
+		<div class="r-vbar-page">
+			<div data-width="250px" data-fixed class="r-left clearfix {$leftbar_class}" >
+								<div data-location="left" id="form_left_{$pageid}" data-makeup="leftbar" {$form_left} data-pageid="{$pageid}">
+{BEGIN left_block}
+ 
+     
+         
+
+			<div data-cellId="left_c0" data-pageid="{$pageid}" data-logo-cell class="clearfix " data-itemid="logo" {$item_logo}>
+				{BEGIN logo_block}
+	<A data-itemtype="logo" data-itemid="logo" {$item_logo} data-pageid="{$pageid}" class="navbar-brand" href="{$home_link}" data-pageid="{$pageid}" {$logo_hiddenattr}>
+		{$logo}
+	</A>
+{END logo_block}
+				<button data-pageid="1" type="button" class="navbar-toggle collapsed" data-runner-toggle="collapse" data-target="[data-mobile-controlled]">	
+					<span class="sr-only">Toggle navigation</span>	
+					<span class="icon-bar"></span>					
+				</button>				
+			</div>
+		
+ 
+
+			<div class="clearfix " data-cellId="left_c0" data-pageid="{$pageid}" data-logo-cell data-itemid="expand_button" {$item_expand_button} data-topcell-item-type="expand_button" >
+				<span data-itemtype="expand_button" data-itemid="expand_button" {$item_expand_button} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="Expandir" class="btn btn-link   
+	" href="#" >
+					<span class="glyphicon glyphicon-triangle-right"></span>
+										</a>
+</span>
+			</div>
+		
+     
+     
+         
+
+			<div data-cellId="left_c1" data-pageid="{$pageid}" class="clearfix  r-ori-vert " data-itemtype="menu" data-itemid="menu" {$item_menu} data-pageid="{$pageid}">
+				{BEGIN menuitems_main}
+<ul data-itemtype="menu" data-itemid="menu" {$item_menu} data-pageid="{$pageid}"	class="r-menu nav menu-treelike" 
+	data-menulevel="1"
+>
+
+{BEGIN item_children1}
+<li class="
+	{$item_current}">
+<a {$item_attrs} title="{$item_tooltip}" data-menu-link data-menu-v data-menu-inline data-menu-top >
+	{$item_separator}
+	<span class="r-menu-link r-menu-expanded "> 
+		<span class="r-menu-title">
+		{$item_icon} {$item_title}
+		</span>
+		{BEGIN item_haschildren2}
+		{BEGIN item_expand_icon}
+		<span class="r-menu-expand-icon fa fa-angle-left"></span>
+		<span class="r-menu-mobile-expand-icon fa fa-angle-left"></span>
+		{END item_expand_icon}
+		{END item_haschildren2}
+	</span>
+		<span class="r-menu-collapsed">{$item_collicon}{$item_firstcap}</span>
+	</a>
+{BEGIN item_showchildren2}
+<ul class="
+			nav collapse 
+			{$submenu_class}" 
+		id="submenu{$item_id}" data-menulevel="2">
+	{BEGIN item_children2}
+		{BEGIN item_menulink2}
+		<li class="
+						{$item_current}"
+		>
+			<a {$item_attrs} title="{$item_tooltip}" data-menu-link data-menu-v data-menu-inline >
+	{$item_separator}
+	<span class="r-menu-link  "> 
+		<span class="r-menu-title">
+		{$item_icon} {$item_title}
+		</span>
+		{BEGIN item_haschildren2}
+		{BEGIN item_expand_icon}
+		<span class="r-menu-expand-icon fa fa-angle-left"></span>
+		<span class="r-menu-mobile-expand-icon fa fa-angle-left"></span>
+		{END item_expand_icon}
+		{END item_haschildren2}
+	</span>
+	</a>
+			{BEGIN item_showchildren3}
+<ul class="
+			nav collapse 
+			{$submenu_class}" 
+		id="submenu{$item_id}" data-menulevel="3">
+	{BEGIN item_children3}
+		{BEGIN item_menulink3}
+		<li class="
+						{$item_current}"
+		>
+			<a {$item_attrs} title="{$item_tooltip}" data-menu-link data-menu-v data-menu-inline >
+	{$item_separator}
+	<span class="r-menu-link  "> 
+		<span class="r-menu-title">
+		{$item_icon} {$item_title}
+		</span>
+		{BEGIN item_haschildren3}
+		{BEGIN item_expand_icon}
+		<span class="r-menu-expand-icon fa fa-angle-left"></span>
+		<span class="r-menu-mobile-expand-icon fa fa-angle-left"></span>
+		{END item_expand_icon}
+		{END item_haschildren3}
+	</span>
+	</a>
+			{BEGIN item_showchildren4}
+<ul class="
+			nav collapse 
+			{$submenu_class}" 
+		id="submenu{$item_id}" data-menulevel="4">
+	{BEGIN item_children4}
+		{BEGIN item_menulink4}
+		<li class="
+						{$item_current}"
+		>
+			<a {$item_attrs} title="{$item_tooltip}" data-menu-link data-menu-v data-menu-inline >
+	{$item_separator}
+	<span class="r-menu-link  "> 
+		<span class="r-menu-title">
+		{$item_icon} {$item_title}
+		</span>
+		{BEGIN item_haschildren4}
+		{BEGIN item_expand_icon}
+		<span class="r-menu-expand-icon fa fa-angle-left"></span>
+		<span class="r-menu-mobile-expand-icon fa fa-angle-left"></span>
+		{END item_expand_icon}
+		{END item_haschildren4}
+	</span>
+	</a>
+			{BEGIN item_showchildren5}
+<ul class="
+			nav collapse 
+			{$submenu_class}" 
+		id="submenu{$item_id}" data-menulevel="5">
+	{BEGIN item_children5}
+		{BEGIN item_menulink5}
+		<li class="
+						{$item_current}"
+		>
+			<a {$item_attrs} title="{$item_tooltip}" data-menu-link data-menu-v data-menu-inline >
+	{$item_separator}
+	<span class="r-menu-link  "> 
+		<span class="r-menu-title">
+		{$item_icon} {$item_title}
+		</span>
+		{BEGIN item_haschildren5}
+		{BEGIN item_expand_icon}
+		<span class="r-menu-expand-icon fa fa-angle-left"></span>
+		<span class="r-menu-mobile-expand-icon fa fa-angle-left"></span>
+		{END item_expand_icon}
+		{END item_haschildren5}
+	</span>
+	</a>
+					</li>
+		{END item_menulink5}
+	{END item_children5}
+</ul>
+{END item_showchildren5}
+		</li>
+		{END item_menulink4}
+	{END item_children4}
+</ul>
+{END item_showchildren4}
+		</li>
+		{END item_menulink3}
+	{END item_children3}
+</ul>
+{END item_showchildren3}
+		</li>
+		{END item_menulink2}
+	{END item_children2}
+</ul>
+{END item_showchildren2}
+</li>
+{END item_children1}
+</ul>
+{END menuitems_main}
+			</div>
+		
+ 
+
+			<div class="clearfix  r-ori-vert" data-cellId="left_c1" data-pageid="{$pageid}" data-itemid="search_panel" {$item_search_panel} data-topcell-item-type="search_panel" >
+				<!-- Begin Search panel content -->
+<div class="searchOptions panel panel-primary searchPanelContainer " {$srchOpt_attrs} data-itemtype="search_panel" data-itemid="search_panel" {$item_search_panel} data-pageid="{$pageid}"	 >
+
+	<div class="panel-heading">
+		<div class="btn-group r-sp-addfield" id="addSearchFieldButton{$id}">
+			<button id="showHideControlChooseMenu{$id}" type="button" class="btn btn-default dropdown-toggle btn-sm )" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+			Búsqueda			<span class="caret"></span>
+			</button>
+		</div>
+
+
+		<div class="btn-group r-sp-options" id="searchPanelOptions{$id}">
+			<button type="button" class="btn btn-default dropdown-toggle btn-sm" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+				<span class="glyphicon glyphicon glyphicon-option-vertical"></span>
+			</button>
+			<ul class="dropdown-menu dropdown-left">
+				<li id="showHideSearchType{$id}" {$showHideCtrlsOpt_attrs}><a>Mostrar opciones</a></li>
+				<li role="separator" class="divider"></li>
+				<li class="srchCritTop" style="display: none;"><a><input type="radio" name="srchType{$id}" id="radioAll" {$all_checkbox}><label for="radioAll"><span class="glyphicon">&nbsp;</span>todas las condiciones</label></a></li>
+				<li class="srchCritTop" style="display: none;"><a><input type="radio" name="srchType{$id}" id="radioAny" {$any_checkbox}><label for="radioAny"><span class="glyphicon">&nbsp;</span>cualquier condición</label></a></li>
+				<li role="separator" class="divider"></li>
+				<li><a class="close-button"><span class="glyphicon glyphicon-remove">&nbsp;</span>esconder</a></li>
+			</ul>
+		</div>
+
+
+		</div>
+	<div class="panel-body controlsBlock" {$bottomSearchButt_attrs} >
+
+
+		
+		{BEGIN searchCtrlBlock}
+		<div class="srchPanelRow form-group" {$filterRow_attrs}>
+			<label>{$fLabel}</label>	{$delCtrlButt}
+				<span class="rnr-searchtype">{$searchtype}</span>
+				<span class="rnr-searchcontrol">{$searchcontrol}</span>
+				<span class="rnr-searchcontrol">{$searchcontrol1}</span>
+		</div>
+		{END searchCtrlBlock}
+																		{BEGIN searchCtrlBlock_per_nombre}
+
+
+		<div class="form-group srchPanelRow {$filterRow_class_per_nombre}" {$filterRow_attrs_per_nombre}>
+			<label>{$label personales_jefes per_nombre }</label>
+
+							{$delCtrlButt}
+			
+								<span class="rnr-searchtype">{$searchtype_per_nombre}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol_per_nombre}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol1_per_nombre}</span>
+						</div>
+		{END searchCtrlBlock_per_nombre}
+																{BEGIN searchCtrlBlock_per_email_instit}
+
+
+		<div class="form-group srchPanelRow {$filterRow_class_per_email_instit}" {$filterRow_attrs_per_email_instit}>
+			<label>{$label personales_jefes per_email_instit }</label>
+
+							{$delCtrlButt}
+			
+								<span class="rnr-searchtype">{$searchtype_per_email_instit}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol_per_email_instit}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol1_per_email_instit}</span>
+						</div>
+		{END searchCtrlBlock_per_email_instit}
+																{BEGIN searchCtrlBlock_tic_descripcion}
+
+
+		<div class="form-group srchPanelRow {$filterRow_class_tic_descripcion}" {$filterRow_attrs_tic_descripcion}>
+			<label>{$label personales_jefes tic_descripcion }</label>
+
+							{$delCtrlButt}
+			
+								<span class="rnr-searchtype">{$searchtype_tic_descripcion}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol_tic_descripcion}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol1_tic_descripcion}</span>
+						</div>
+		{END searchCtrlBlock_tic_descripcion}
+																{BEGIN searchCtrlBlock_car_descri}
+
+
+		<div class="form-group srchPanelRow {$filterRow_class_car_descri}" {$filterRow_attrs_car_descri}>
+			<label>{$label personales_jefes car_descri }</label>
+
+							{$delCtrlButt}
+			
+								<span class="rnr-searchtype">{$searchtype_car_descri}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol_car_descri}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol1_car_descri}</span>
+						</div>
+		{END searchCtrlBlock_car_descri}
+																{BEGIN searchCtrlBlock_per_cod}
+
+
+		<div class="form-group srchPanelRow {$filterRow_class_per_cod}" {$filterRow_attrs_per_cod}>
+			<label>{$label personales_jefes per_cod }</label>
+
+							{$delCtrlButt}
+			
+								<span class="rnr-searchtype">{$searchtype_per_cod}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol_per_cod}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol1_per_cod}</span>
+						</div>
+		{END searchCtrlBlock_per_cod}
+																{BEGIN searchCtrlBlock_per_ci}
+
+
+		<div class="form-group srchPanelRow {$filterRow_class_per_ci}" {$filterRow_attrs_per_ci}>
+			<label>{$label personales_jefes per_ci }</label>
+
+							{$delCtrlButt}
+			
+								<span class="rnr-searchtype">{$searchtype_per_ci}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol_per_ci}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol1_per_ci}</span>
+						</div>
+		{END searchCtrlBlock_per_ci}
+																{BEGIN searchCtrlBlock_per_apellido}
+
+
+		<div class="form-group srchPanelRow {$filterRow_class_per_apellido}" {$filterRow_attrs_per_apellido}>
+			<label>{$label personales_jefes per_apellido }</label>
+
+							{$delCtrlButt}
+			
+								<span class="rnr-searchtype">{$searchtype_per_apellido}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol_per_apellido}</span>
+								<span class="rnr-searchcontrol">{$searchcontrol1_per_apellido}</span>
+						</div>
+		{END searchCtrlBlock_per_apellido}
+		
+
+	</div>
+
+	<div class="panel-footer bottomSearchButt" {$bottomSearchButt_attrs}>
+		<button class="btn btn-primary btn-sm" id="searchButton{$id}" {$searchbutton_attrs}>Buscar</button>
+
+				<button class="btn btn-default btn-sm" {$showAllCont_attrs} {$showallbutton_attrs}>Mostrar todo</button>
+	</div>
+</div>
+<!-- End Search panel content -->
+			</div>
+		
+    {END left_block}
+</div>				</div>
+			<div class="r-content-col" data-resize-left="leftbar">
+				<div data-resize-left="leftbar"  data-fixed class="r-topheader" data-resize-name="topbar">
+									{BEGIN supertop_block}
+<nav class="navbar navbar-default" 
+	data-location="supertop" id="form_supertop_{$pageid}" data-makeup="leftbar" {$form_supertop} data-pageid="{$pageid}" >
+			 
+							 
+				<span class="navbar-form  navbar-header" data-cellId="supertop_c1" data-pageid="{$pageid}" data-itemid="expand_menu_button" {$item_expand_menu_button} data-topcell-item-type="expand_menu_button" >
+				<span data-itemtype="expand_menu_button" data-itemid="expand_menu_button" {$item_expand_menu_button} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="Muestrame el menu" class="btn-link   
+	 glyphicon glyphicon-menu-hamburger" href="#" >		
+				
+								</a>
+</span>
+			</span>
+		 
+				<span class="navbar-form  navbar-collapse" data-cellId="supertop_c1" data-pageid="{$pageid}" data-itemid="collapse_button" {$item_collapse_button} data-topcell-item-type="collapse_button" >
+				<span data-itemtype="collapse_button" data-itemid="collapse_button" {$item_collapse_button} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="Encubrir" class="btn-link   
+	 glyphicon glyphicon-triangle-left" href="#" >		
+				
+								</a>
+</span>
+			</span>
+		 
+				<span class="navbar-form  navbar-collapse" data-cellId="supertop_c1" data-pageid="{$pageid}" data-itemid="breadcrumb" {$item_breadcrumb} data-topcell-item-type="breadcrumb" >
+				{BEGIN breadcrumb}
+<ol class="breadcrumb" data-itemtype="breadcrumb" data-itemid="breadcrumb" {$item_breadcrumb} data-pageid="{$pageid}">
+<li ><a href="{$crumb_home_link}"><span class="glyphicon glyphicon-home"></span></a>{$crumb_dropdown}</li>
+{BEGIN crumb}
+  <li class="{$crumb_item_class}">
+{BEGIN crumb_title_link}
+	<a {$crumb_attrs}>{$crumb_title}</a>
+{END crumb_title_link}
+{BEGIN crumb_title_span}
+	<span {$crumb_attrs}>{$crumb_title}</span>
+{END crumb_title_span}	
+	{$crumb_dropdown}
+  </li>
+{END crumb}
+</ol>
+{END breadcrumb}			</span>
+							 
+							 
+				<span class="navbar-form r-align-right navbar-collapse" data-cellId="supertop_c2" data-pageid="{$pageid}" data-itemid="simple_search" {$item_simple_search} data-topcell-item-type="simple_search" >
+				<span data-itemtype="simple_search" data-itemid="simple_search" {$item_simple_search} data-pageid="{$pageid}" class="form-group">
+
+<div  class="input-group">
+{BEGIN searchform_text}
+	<input type="search" class="form-control" {$searchfor_attrs} size="25">
+{END searchform_text}
+	<span class="input-group-btn">
+	{BEGIN searchform_showall}
+				<button class="btn btn-default" {$showAllCont_attrs} {$showallbutton_attrs} title="Mostrar todo">
+			<span class="glyphicon glyphicon-remove"></span>
+		</button>
+	{END searchform_showall}
+
+	{BEGIN searchform_search}
+	<button {$searchbutton_attrs} class="btn btn-primary" >
+		<span class="glyphicon glyphicon-search"></span>
+	</button>
+	{END searchform_search}
+	</span>
+</div>
+		
+</span>			</span>
+		 
+				<span class="navbar-form r-align-right navbar-collapse" data-cellId="supertop_c2" data-pageid="{$pageid}" data-itemid="list_options" {$item_list_options} data-topcell-item-type="list_options" >
+				<span data-itemtype="list_options" data-itemid="list_options" {$item_list_options} data-pageid="{$pageid}" data-small data-button-item>
+	<span class="dropdown ">
+		<button type="button" title="" class="btn btn-default   dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">		
+										<span class="glyphicon glyphicon-cog"></span>
+												<span class="caret"></span>
+		</button>
+		<ul class="dropdown-menu">
+							{BEGIN exportselected_link}
+	<li data-itemtype="export_selected" data-itemid="export_selected" {$item_export_selected} data-pageid="{$pageid}" data-small >
+				<a  href="#" {$exportselectedlink_attrs} {$exportselectedlink_span}  title="" >
+				
+		Exportar seleccionados		
+		</a>
+	</li>
+{END exportselected_link}
+							<li role="separator" class="divider"></li>								<li data-itemtype="advsearch_link" data-itemid="advsearch_link" {$item_advsearch_link} data-pageid="{$pageid}" data-small >
+				<a   href="personales_jefes_search.php{$stateLink_full}" {$advsearchlink_attrs}  title="" >
+				
+		Búsqueda avanzada		
+		</a>
+	</li>
+							{BEGIN searchPanelTopButtons}
+	<li data-itemtype="show_search_panel" data-itemid="show_search_panel" {$item_show_search_panel} data-pageid="{$pageid}" data-small >
+				<a  id="showOptPanel{$id}"  title="" >
+				
+		Mostrar panel de búsqueda		
+		</a>
+	</li>
+{END searchPanelTopButtons}
+							{BEGIN searchPanelTopButtons}
+	<li data-itemtype="hide_search_panel" data-itemid="hide_search_panel" {$item_hide_search_panel} data-pageid="{$pageid}" data-small >
+				<a  id="hideOptPanel{$id}"  title="" >
+				
+		Ocultar panel de búsqueda		
+		</a>
+	</li>
+{END searchPanelTopButtons}
+							<li role="separator" class="divider"></li>							{BEGIN export_link}
+	<li data-itemtype="export" data-itemid="export" {$item_export} data-pageid="{$pageid}" data-small >
+				<a  href="#" {$exportlink_attrs}  title="" >
+				
+		Exportar resultados		
+		</a>
+	</li>
+{END export_link}
+					</ul>
+	</span>
+</span>
+			</span>
+		 
+				<span class="navbar-form r-align-right navbar-collapse" data-cellId="supertop_c2" data-pageid="{$pageid}" data-itemid="loginform_login" {$item_loginform_login} data-topcell-item-type="loginform_login" >
+				{BEGIN guestloginbutton}
+<span data-itemtype="loginform_login" data-itemid="loginform_login" {$item_loginform_login} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-primary   
+	" href="#" {$guestloginlink_attrs} >
+							Conectar			</a>
+</span>
+{END guestloginbutton}
+			</span>
+		 
+				<span class="navbar-form r-align-right navbar-collapse" data-cellId="supertop_c2" data-pageid="{$pageid}" data-itemid="username_button" {$item_username_button} data-topcell-item-type="username_button" >
+				{BEGIN loggedas_message}
+<span data-itemtype="username_button" data-itemid="username_button" {$item_username_button} data-pageid="{$pageid}" data-small data-button-item>
+	<span class="dropdown ">
+		<button type="button" title="" class="btn btn-default   dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">		
+			{BEGIN userbutton_icon}							<span class="glyphicon glyphicon-user"></span>
+						{END userbutton_icon}{$userbutton_image}			{$username}			<span class="caret"></span>
+		</button>
+		<ul class="dropdown-menu">
+							{BEGIN userinfo_link}
+	<li data-itemtype="userinfo_link" data-itemid="userinfo_link" {$item_userinfo_link} data-pageid="{$pageid}" data-small >
+				<a  href="userinfo.php"  title="" >
+				
+		Perfil del usuario		
+		</a>
+	</li>
+{END userinfo_link}
+							{BEGIN logoutbutton}
+	<li data-itemtype="logout_link" data-itemid="logout_link" {$item_logout_link} data-pageid="{$pageid}" data-small >
+				<a  href="#" {$logoutlink_attrs}  title="" >
+				
+		Desconectarse		
+		</a>
+	</li>
+{END logoutbutton}
+							{BEGIN changepwd_link}
+	<li data-itemtype="changepassword_link" data-itemid="changepassword_link" {$item_changepassword_link} data-pageid="{$pageid}" data-small >
+				<a  href="changepwd.php" {$changepwdlink_attrs} id="changePasswordButton{$id}"  title="" >
+				
+		Cambiar contraseña		
+		</a>
+	</li>
+{END changepwd_link}
+					</ul>
+	</span>
+</span>
+{END loggedas_message}
+			</span>
+								</nav>
+{END supertop_block}
+						{$locking}
+				</div>
+				<div class="r-body" data-resize-top="topbar" data-body-width="standard">
+					{$header}
+					<div class="r-top">
+									{BEGIN top_block}
+<div class="r-form" data-location="top" id="form_top_{$pageid}" data-makeup="leftbar" {$form_top} data-pageid="{$pageid}" >		
+	 
+				<div class="row">
+			 
+				<div 
+	data-cellId="top_c2" data-pageid="{$pageid}"	{$cell_top_c2}
+	class=" r-ori-vert			col-md-12
+	
+">
+		 
+		{BEGIN mastertable_block}
+<div data-itemtype="master_info" data-itemid="master_info" {$item_master_info} data-pageid="{$pageid}">
+	{$showmasterfile}
+</div>
+{END mastertable_block}		</div>					</div>
+			</div>		
+{END top_block}
+						</div>
+											<div class="r-above">
+					{BEGIN above-grid_block}
+<div class="r-form" data-location="above-grid" id="form_above-grid_{$pageid}" data-makeup="leftbar" {$form_above-grid} data-pageid="{$pageid}" >		
+	 
+				<div class="row">
+			 
+				<div 
+	data-cellId="above-grid_c1" data-pageid="{$pageid}"	{$cell_above-grid_c1}
+	class=" r-ori-vert			col-md-6
+	
+">
+		{BEGIN firstAboveGridCell}
+		 
+		{BEGIN add_link}
+<span data-itemtype="add" data-itemid="add" {$item_add} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-primary   
+	" {$addlink_attrs} href="personales_jefes_add.php{$stateLink_full}" data-popup >
+							Añadir nuevo			</a>
+</span>
+{END add_link}
+			{END firstAboveGridCell}	
+	</div>			 
+				<div 
+	data-cellId="above-grid_c2" data-pageid="{$pageid}"	{$cell_above-grid_c2}
+	class="r-align-right			col-md-6
+	
+">
+		 
+		<span data-itemtype="details_found" data-itemid="details_found" {$item_details_found} data-pageid="{$pageid}" data-small >
+{$mlp_push}{$mlparam first var first_shown}{$mlparam last var last_shown}{$mlparam total var records_found}{mlang_message DISPLAYING}{$mlp_pop}</span>	 
+		<span data-itemtype="page_size" data-itemid="page_size" {$item_page_size} data-pageid="{$pageid}" >
+		{$recsPerPage}
+</span>	 
+		{BEGIN print_friendly}
+<span id="printpanelblock{$id}"  data-pageid="{$pageid}" {$printpanel_hiddenattr} data-itemtype="print_panel" data-itemid="print_panel" {$item_print_panel} data-pageid="{$pageid}">
+	<button title="Página para imprimir" class="btn btn-default dropdown-toggle" data-toggle="dropdown">
+					<span class="glyphicon glyphicon-print"></span>
+				<span class="caret"></span>
+	</button>
+	<ul class="dropdown-menu pull-right">
+										 
+				 
+					<li class="container-fluid 
+										">
+									<div id="print_friendly_scope{$id}">
+	<div class="row">
+		<div class="col-md-4">
+			Rango:		</div>
+
+			 
+		{BEGIN print_friendly_all}
+		<div class="col-md-8">
+			<label for="printAll{$id}">
+				<input type="radio" id="printAll{$id}" data-href="personales_jefes_print.php?all=1&amp;{$crosstable_attrs}" name="printScope" >
+									Imprimir todas las páginas							</label>
+		</div>
+		{END print_friendly_all}
+		</div>
+		<div class="row">
+		<div class="col-md-4">&nbsp;</div>
+		<div class="col-md-8">
+			<label for="printPage{$id}">
+				<input name="printScope" id="printPage{$id}" type="radio" checked data-href="personales_jefes_print.php?{$crosstable_attrs}">
+				Imprimir esta página			</label>
+		</div>
+	</div>
+		
+		 
+	<div class="row">
+		<div class="col-md-4">
+			&nbsp;
+		</div>
+		<div class="col-md-8">
+			<label style="color: gray;" for="printSelection{$id}">
+			<input name="printScope" disabled="disabled" id="printSelection{$id}" type="radio" >
+			Imprimir la selección			</label>
+		</div>
+	</div>
+	</div>
+				 
+					</li>
+											<li class="divider" role="separator"></li>
+																				 
+				 
+					<li class="container-fluid 
+										">
+									{BEGIN print_details}
+<div>
+	<label for="printDetailsToggler{$id}">
+		<input type="checkbox" id="printDetailsToggler{$id}">
+		Detalles de impresión	</label>
+	<div  id="printdetailstables{$id}" style="display:none;">
+											{BEGIN print_details_codigos_reloj}
+			<div>
+				<label for="printDetailscodigos_reloj{$id}">
+					<input type="checkbox" value="codigos_reloj" id="printDetailscodigos_reloj{$id}" checked>
+					Codigos Reloj				</label>
+			</div>
+			{END print_details_codigos_reloj}
+														{BEGIN print_details_idiomas}
+			<div>
+				<label for="printDetailsidiomas{$id}">
+					<input type="checkbox" value="idiomas" id="printDetailsidiomas{$id}" checked>
+					Idiomas				</label>
+			</div>
+			{END print_details_idiomas}
+														{BEGIN print_details_contratos}
+			<div>
+				<label for="printDetailscontratos{$id}">
+					<input type="checkbox" value="contratos" id="printDetailscontratos{$id}" checked>
+					Contratos				</label>
+			</div>
+			{END print_details_contratos}
+														{BEGIN print_details_legajos}
+			<div>
+				<label for="printDetailslegajos{$id}">
+					<input type="checkbox" value="legajos" id="printDetailslegajos{$id}" checked>
+					Legajos				</label>
+			</div>
+			{END print_details_legajos}
+														{BEGIN print_details_turnos}
+			<div>
+				<label for="printDetailsturnos{$id}">
+					<input type="checkbox" value="turnos" id="printDetailsturnos{$id}" checked>
+					Turnos				</label>
+			</div>
+			{END print_details_turnos}
+														{BEGIN print_details_funcionarios_codigo_reloj}
+			<div>
+				<label for="printDetailsfuncionarios_codigo_reloj{$id}">
+					<input type="checkbox" value="funcionarios_codigo_reloj" id="printDetailsfuncionarios_codigo_reloj{$id}" checked>
+					Funcionarios Codigo Reloj				</label>
+			</div>
+			{END print_details_funcionarios_codigo_reloj}
+														{BEGIN print_details_importar_marcaciones}
+			<div>
+				<label for="printDetailsimportar_marcaciones{$id}">
+					<input type="checkbox" value="importar_marcaciones" id="printDetailsimportar_marcaciones{$id}" checked>
+					Importar Marcaciones				</label>
+			</div>
+			{END print_details_importar_marcaciones}
+														{BEGIN print_details_marcaciones}
+			<div>
+				<label for="printDetailsmarcaciones{$id}">
+					<input type="checkbox" value="marcaciones" id="printDetailsmarcaciones{$id}" checked>
+					Marcaciones				</label>
+			</div>
+			{END print_details_marcaciones}
+														{BEGIN print_details_marcaciones_funcionarios}
+			<div>
+				<label for="printDetailsmarcaciones_funcionarios{$id}">
+					<input type="checkbox" value="marcaciones_funcionarios" id="printDetailsmarcaciones_funcionarios{$id}" checked>
+					Marcaciones Funcionarios				</label>
+			</div>
+			{END print_details_marcaciones_funcionarios}
+														{BEGIN print_details_marcaciones_fechas}
+			<div>
+				<label for="printDetailsmarcaciones_fechas{$id}">
+					<input type="checkbox" value="marcaciones_fechas" id="printDetailsmarcaciones_fechas{$id}" checked>
+					Marcaciones Fechas				</label>
+			</div>
+			{END print_details_marcaciones_fechas}
+														{BEGIN print_details_marcaciones_funcionarios_horas}
+			<div>
+				<label for="printDetailsmarcaciones_funcionarios_horas{$id}">
+					<input type="checkbox" value="marcaciones_funcionarios_horas" id="printDetailsmarcaciones_funcionarios_horas{$id}" checked>
+					Marcaciones Funcionarios Horas				</label>
+			</div>
+			{END print_details_marcaciones_funcionarios_horas}
+														{BEGIN print_details_marcaciones_informe_diario}
+			<div>
+				<label for="printDetailsmarcaciones_informe_diario{$id}">
+					<input type="checkbox" value="marcaciones_informe_diario" id="printDetailsmarcaciones_informe_diario{$id}" checked>
+					Marcaciones Informe Diario				</label>
+			</div>
+			{END print_details_marcaciones_informe_diario}
+														{BEGIN print_details_marcaciones_informe_por_dia}
+			<div>
+				<label for="printDetailsmarcaciones_informe_por_dia{$id}">
+					<input type="checkbox" value="marcaciones_informe_por_dia" id="printDetailsmarcaciones_informe_por_dia{$id}" checked>
+					Marcaciones Informe Por Dia				</label>
+			</div>
+			{END print_details_marcaciones_informe_por_dia}
+														{BEGIN print_details_marcaciones_mensuales}
+			<div>
+				<label for="printDetailsmarcaciones_mensuales{$id}">
+					<input type="checkbox" value="marcaciones_mensuales" id="printDetailsmarcaciones_mensuales{$id}" checked>
+					Marcaciones Mensuales				</label>
+			</div>
+			{END print_details_marcaciones_mensuales}
+						</div>
+</div>
+{END print_details}
+				 
+					</li>
+											<li class="divider" role="separator"></li>
+																				 
+				 
+					<li class="container-fluid 
+										">
+									<div>
+	<label for="printPerPage{$id}">
+					Resultados por página							
+	</label>
+	<input type="number" id="printPerPage{$id}" value="{$print_recspp}" class="rnr-printrecspp">		
+</div>
+				 
+					</li>
+											<li class="divider" role="separator"></li>
+																				 
+				 
+					<li class="container-fluid 
+					 text-center 					">
+									<span data-itemtype="print_button" data-itemid="print_button" {$item_print_button} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-primary   
+	" id="print_friendly_button{$id}" >
+							Imprimir			</a>
+</span>
+				 
+					</li>
+															</ul>
+</span>
+{END print_friendly}
+		</div>					</div>
+			</div>		
+{END above-grid_block}
+	</div>
+<div class="r-grid">
+	{BEGIN grid_tabs}
+  <ul class="nav nav-tabs bsgrid_tabs">
+	{$grid_tabs_content}
+  </ul>
+{END grid_tabs}
+					{BEGIN grid_block}
+{BEGIN message_block}
+<div data-grid-message data-pageid="{$pageid}" class="alert {$message_class}" role="alert" {$grid_message_attrs}>{$message}</div>
+{END message_block}	<style>
+@media screen and (max-width: 767px) {
+		[data-pageid="{$pageid}"][data-itemtype="grid_field"][data-field="per_cod"]:before {
+		content: "{$label personales_jefes per_cod}";
+	}
+			[data-pageid="{$pageid}"][data-itemtype="grid_field"][data-field="per_nombre"]:before {
+		content: "{$label personales_jefes per_nombre}";
+	}
+			[data-pageid="{$pageid}"][data-itemtype="grid_field"][data-field="per_apellido"]:before {
+		content: "{$label personales_jefes per_apellido}";
+	}
+			[data-pageid="{$pageid}"][data-itemtype="grid_field"][data-field="per_ci"]:before {
+		content: "{$label personales_jefes per_ci}";
+	}
+			[data-pageid="{$pageid}"][data-itemtype="grid_field"][data-field="car_descri"]:before {
+		content: "{$label personales_jefes car_descri}";
+	}
+			[data-pageid="{$pageid}"][data-itemtype="grid_field"][data-field="tic_descripcion"]:before {
+		content: "{$label personales_jefes tic_descripcion}";
+	}
+			[data-pageid="{$pageid}"][data-itemtype="grid_field"][data-field="per_email_instit"]:before {
+		content: "{$label personales_jefes per_email_instit}";
+	}
+	}
+</style>
+<table data-location="grid" id="form_grid_{$pageid}" data-makeup="leftbar" {$form_grid} data-pageid="{$pageid}" class=" table table-striped table-bordered r-horizontal-grid  r-flexgrid rnr-b-grid rnr-gridtable"
+	cellpadding="0"
+	data-body-height="2"
+>
+						<thead>
+			{BEGIN grid_header}
+			
+																														<tr {$rowattrs} {$row_grid_0} class="{$rowclass}
+									{$gridHeader_class}
+					
+								r-gridrow
+							">
+									{BEGIN cellblock_grid_headcell_icons}
+	<th
+	
+	{$cell_grid_headcell_icons}
+	{$recordattrs}
+	class="
+		 r-ori-vert			"
+
+	
+	data-cellId="grid_headcell_icons" data-pageid="{$pageid}" data-record-id="{$recId}" data-page="personales_jefes_list"		data-control-cell
+	
+	>
+
+	
+	</th>
+	{END cellblock_grid_headcell_icons}
+									{BEGIN cellblock_grid_headcell_checkbox}
+	<th
+	
+	{$cell_grid_headcell_checkbox}
+	{$recordattrs}
+	class="
+		 r-ori-vert			"
+
+	
+	data-cellId="grid_headcell_checkbox" data-pageid="{$pageid}" data-record-id="{$recId}" data-page="personales_jefes_list"	
+		data-checkbox-cell
+	>
+
+	 
+		{BEGIN checkbox_column}
+<span data-itemtype="grid_checkbox_head" data-itemid="grid_checkbox_head" {$item_grid_checkbox_head} data-pageid="{$pageid}" data-record-id="{$recId}" >
+	<input type="checkbox" {$checkboxheader_attrs}>
+</span>
+{END checkbox_column}
+	
+	</th>
+	{END cellblock_grid_headcell_checkbox}
+									{BEGIN cellblock_grid_headcell_details}
+	<th
+	
+	{$cell_grid_headcell_details}
+	{$recordattrs}
+	class="
+		 r-ori-vert			"
+
+	
+	data-cellId="grid_headcell_details" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	
+	</th>
+	{END cellblock_grid_headcell_details}
+									{BEGIN cellblock_grid_headcell_field}
+	<th
+	
+	{$cell_grid_headcell_field}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_cod_class}	"
+
+			data-field="per_cod"
+	
+	data-cellId="grid_headcell_field" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN per_cod_fieldheadercolumn}
+	{BEGIN per_cod_fieldheader}
+<span 
+	data-itemtype="grid_field_label" data-itemid="simple_grid_field3" {$item_simple_grid_field3} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="per_cod" data-fieldname="per_cod" 
+
+			{$per_cod_orderlinkattrs}
+	
+	
+	>
+	<span class="text-label">
+		<span>{$label personales_jefes per_cod }</span>
+					{$arrow_icon_per_cod}
+			</span>
+	</span>
+	{END per_cod_fieldheader}
+{END per_cod_fieldheadercolumn}
+
+	
+	</th>
+	{END cellblock_grid_headcell_field}
+									{BEGIN cellblock_grid_headcell_field1}
+	<th
+	
+	{$cell_grid_headcell_field1}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_nombre_class}	"
+
+			data-field="per_nombre"
+	
+	data-cellId="grid_headcell_field1" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN per_nombre_fieldheadercolumn}
+	{BEGIN per_nombre_fieldheader}
+<span 
+	data-itemtype="grid_field_label" data-itemid="simple_grid_field14" {$item_simple_grid_field14} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="per_nombre" data-fieldname="per_nombre" 
+
+			{$per_nombre_orderlinkattrs}
+	
+	
+	>
+	<span class="text-label">
+		<span>{$label personales_jefes per_nombre }</span>
+					{$arrow_icon_per_nombre}
+			</span>
+	</span>
+	{END per_nombre_fieldheader}
+{END per_nombre_fieldheadercolumn}
+
+	
+	</th>
+	{END cellblock_grid_headcell_field1}
+									{BEGIN cellblock_grid_headcell_field2}
+	<th
+	
+	{$cell_grid_headcell_field2}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_apellido_class}	"
+
+			data-field="per_apellido"
+	
+	data-cellId="grid_headcell_field2" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN per_apellido_fieldheadercolumn}
+	{BEGIN per_apellido_fieldheader}
+<span 
+	data-itemtype="grid_field_label" data-itemid="simple_grid_field15" {$item_simple_grid_field15} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="per_apellido" data-fieldname="per_apellido" 
+
+			{$per_apellido_orderlinkattrs}
+	
+	
+	>
+	<span class="text-label">
+		<span>{$label personales_jefes per_apellido }</span>
+					{$arrow_icon_per_apellido}
+			</span>
+	</span>
+	{END per_apellido_fieldheader}
+{END per_apellido_fieldheadercolumn}
+
+	
+	</th>
+	{END cellblock_grid_headcell_field2}
+									{BEGIN cellblock_grid_headcell_field3}
+	<th
+	
+	{$cell_grid_headcell_field3}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_ci_class}	"
+
+			data-field="per_ci"
+	
+	data-cellId="grid_headcell_field3" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN per_ci_fieldheadercolumn}
+	{BEGIN per_ci_fieldheader}
+<span 
+	data-itemtype="grid_field_label" data-itemid="simple_grid_field16" {$item_simple_grid_field16} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="per_ci" data-fieldname="per_ci" 
+
+			{$per_ci_orderlinkattrs}
+	
+	
+	>
+	<span class="text-label">
+		<span>{$label personales_jefes per_ci }</span>
+					{$arrow_icon_per_ci}
+			</span>
+	</span>
+	{END per_ci_fieldheader}
+{END per_ci_fieldheadercolumn}
+
+	
+	</th>
+	{END cellblock_grid_headcell_field3}
+									{BEGIN cellblock_grid_headcell_field4}
+	<th
+	
+	{$cell_grid_headcell_field4}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$car_descri_class}	"
+
+			data-field="car_descri"
+	
+	data-cellId="grid_headcell_field4" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN car_descri_fieldheadercolumn}
+	{BEGIN car_descri_fieldheader}
+<span 
+	data-itemtype="grid_field_label" data-itemid="simple_grid_field4" {$item_simple_grid_field4} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="car_descri" data-fieldname="car_descri" 
+
+			{$car_descri_orderlinkattrs}
+	
+	
+	>
+	<span class="text-label">
+		<span>{$label personales_jefes car_descri }</span>
+					{$arrow_icon_car_descri}
+			</span>
+	</span>
+	{END car_descri_fieldheader}
+{END car_descri_fieldheadercolumn}
+
+	
+	</th>
+	{END cellblock_grid_headcell_field4}
+									{BEGIN cellblock_grid_headcell_field5}
+	<th
+	
+	{$cell_grid_headcell_field5}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$tic_descripcion_class}	"
+
+			data-field="tic_descripcion"
+	
+	data-cellId="grid_headcell_field5" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN tic_descripcion_fieldheadercolumn}
+	{BEGIN tic_descripcion_fieldheader}
+<span 
+	data-itemtype="grid_field_label" data-itemid="simple_grid_field5" {$item_simple_grid_field5} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="tic_descripcion" data-fieldname="tic_descripcion" 
+
+			{$tic_descripcion_orderlinkattrs}
+	
+	
+	>
+	<span class="text-label">
+		<span>{$label personales_jefes tic_descripcion }</span>
+					{$arrow_icon_tic_descripcion}
+			</span>
+	</span>
+	{END tic_descripcion_fieldheader}
+{END tic_descripcion_fieldheadercolumn}
+
+	
+	</th>
+	{END cellblock_grid_headcell_field5}
+									{BEGIN cellblock_grid_headcell_field6}
+	<th
+	
+	{$cell_grid_headcell_field6}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_email_instit_class}	"
+
+			data-field="per_email_instit"
+	
+	data-cellId="grid_headcell_field6" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN per_email_instit_fieldheadercolumn}
+	{BEGIN per_email_instit_fieldheader}
+<span 
+	data-itemtype="grid_field_label" data-itemid="grid_field_label" {$item_grid_field_label} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="per_email_instit" data-fieldname="per_email_instit" 
+
+			{$per_email_instit_orderlinkattrs}
+	
+	
+	>
+	<span class="text-label">
+		<span>{$label personales_jefes per_email_instit }</span>
+					{$arrow_icon_per_email_instit}
+			</span>
+	</span>
+	{END per_email_instit_fieldheader}
+{END per_email_instit_fieldheadercolumn}
+
+	
+	</th>
+	{END cellblock_grid_headcell_field6}
+							</tr>
+																				
+					{END grid_header}
+			</thead>
+															<tbody>
+					{BEGIN grid_row}
+							
+																																			<tr {$rowattrs} {$row_grid_1} class="{$rowclass}
+				
+								r-gridrow
+							">
+									{BEGIN cellblock_grid_cell_icons}
+	<td
+	
+	{$cell_grid_cell_icons}
+	{$recordattrs}
+	class="
+					"
+
+	
+	data-cellId="grid_cell_icons" data-pageid="{$pageid}" data-record-id="{$recId}" data-page="personales_jefes_list"		data-control-cell
+	
+	>
+
+	 
+		{BEGIN edit_column}
+{BEGIN edit_link}
+<span data-itemtype="grid_edit" data-itemid="grid_edit" {$item_grid_edit} data-pageid="{$pageid}" data-record-id="{$recId}" data-small data-button-item>
+	<a type="button" title="Editar" class="btn-link   
+	 glyphicon glyphicon-pencil" href="personales_jefes_edit.php?{$editlink}" {$editlink_attrs} title="Editar" data-popup >		
+				
+								</a>
+</span>
+{END edit_link}
+{END edit_column}
+	 
+		{BEGIN view_column}
+{BEGIN view_link}
+<span data-itemtype="grid_view" data-itemid="grid_view" {$item_grid_view} data-pageid="{$pageid}" data-record-id="{$recId}" data-small data-button-item>
+	<a type="button" title="Ver registro" class="btn-link   
+	 glyphicon glyphicon-search" href="personales_jefes_view.php?{$editlink}" {$viewlink_attrs} title="Ver" >		
+				
+								</a>
+</span>
+{END view_link}
+{END view_column}
+	
+	</td>
+	{END cellblock_grid_cell_icons}
+									{BEGIN cellblock_grid_cell_checkbox}
+	<td
+	
+	{$cell_grid_cell_checkbox}
+	{$recordattrs}
+	class="
+		 r-ori-vert			"
+
+	
+	data-cellId="grid_cell_checkbox" data-pageid="{$pageid}" data-record-id="{$recId}"		data-control-cell
+	
+		data-checkbox-cell
+	>
+
+	 
+		{BEGIN checkbox_column}
+<span data-itemtype="grid_checkbox" data-itemid="grid_checkbox" {$item_grid_checkbox} data-pageid="{$pageid}" data-record-id="{$recId}" >
+	<input type="checkbox" {$checkbox_attrs}
+		>
+</span>	
+{END checkbox_column}
+	
+	</td>
+	{END cellblock_grid_cell_checkbox}
+									{BEGIN cellblock_grid_cell_details}
+	<td
+	
+	{$cell_grid_cell_details}
+	{$recordattrs}
+	class="
+					"
+
+	
+	data-cellId="grid_cell_details" data-pageid="{$pageid}" data-record-id="{$recId}" data-page="personales_jefes_list"		data-control-cell
+	
+	>
+
+	 
+		{BEGIN dtables_link}
+	<a 
+		data-itemtype="grid_alldetails_link" data-itemid="grid_alldetails_link" {$item_grid_alldetails_link} data-pageid="{$pageid}" data-record-id="{$recId}" 
+		{$dtables_link_attrs} 
+		class="{$dtables_link_class}" 
+		title="Mostrar detalles"
+				
+	>
+					<span class="glyphicon glyphicon-th-list"></span>
+					</a>
+{END dtables_link}
+	 
+		
+		
+	{BEGIN codigos_reloj_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link" {$item_grid_details_link} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$codigos_reloj_link_attrs} data-short-details="codigos_reloj"
+		class="{$codigos_reloj_dlink_class}" 
+		title="{$caption public_codigos_reloj }"			>
+								
+									{BEGIN codigos_reloj_childcount}
+				<span class="details-badge badge codigos_reloj_badge" {$codigos_reloj_childnumber_attr}>
+					{$codigos_reloj_childnumber}				
+				</span>
+				{END codigos_reloj_childcount}
+						</a>
+	</span>
+	{END codigos_reloj_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN idiomas_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link1" {$item_grid_details_link1} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$idiomas_link_attrs} data-short-details="idiomas"
+		class="{$idiomas_dlink_class}" 
+		title="{$caption public_idiomas }"			>
+								
+									{BEGIN idiomas_childcount}
+				<span class="details-badge badge idiomas_badge" {$idiomas_childnumber_attr}>
+					{$idiomas_childnumber}				
+				</span>
+				{END idiomas_childcount}
+						</a>
+	</span>
+	{END idiomas_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN contratos_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link2" {$item_grid_details_link2} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$contratos_link_attrs} data-short-details="contratos"
+		class="{$contratos_dlink_class}" 
+		title="{$caption public_contratos }"			>
+								
+									{BEGIN contratos_childcount}
+				<span class="details-badge badge contratos_badge" {$contratos_childnumber_attr}>
+					{$contratos_childnumber}				
+				</span>
+				{END contratos_childcount}
+						</a>
+	</span>
+	{END contratos_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN legajos_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link3" {$item_grid_details_link3} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$legajos_link_attrs} data-short-details="legajos"
+		class="{$legajos_dlink_class}" 
+		title="{$caption public_legajos }"			>
+								
+									{BEGIN legajos_childcount}
+				<span class="details-badge badge legajos_badge" {$legajos_childnumber_attr}>
+					{$legajos_childnumber}				
+				</span>
+				{END legajos_childcount}
+						</a>
+	</span>
+	{END legajos_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN turnos_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link4" {$item_grid_details_link4} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$turnos_link_attrs} data-short-details="turnos"
+		class="{$turnos_dlink_class}" 
+		title="{$caption public_turnos }"			>
+								
+									{BEGIN turnos_childcount}
+				<span class="details-badge badge turnos_badge" {$turnos_childnumber_attr}>
+					{$turnos_childnumber}				
+				</span>
+				{END turnos_childcount}
+						</a>
+	</span>
+	{END turnos_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN funcionarios_codigo_reloj_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link5" {$item_grid_details_link5} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$funcionarios_codigo_reloj_link_attrs} data-short-details="funcionarios_codigo_reloj"
+		class="{$funcionarios_codigo_reloj_dlink_class}" 
+		title="{$caption funcionarios_codigo_reloj }"			>
+								
+									{BEGIN funcionarios_codigo_reloj_childcount}
+				<span class="details-badge badge funcionarios_codigo_reloj_badge" {$funcionarios_codigo_reloj_childnumber_attr}>
+					{$funcionarios_codigo_reloj_childnumber}				
+				</span>
+				{END funcionarios_codigo_reloj_childcount}
+						</a>
+	</span>
+	{END funcionarios_codigo_reloj_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN importar_marcaciones_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link6" {$item_grid_details_link6} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$importar_marcaciones_link_attrs} data-short-details="importar_marcaciones"
+		class="{$importar_marcaciones_dlink_class}" 
+		title="{$caption importar_marcaciones }"			>
+								
+									{BEGIN importar_marcaciones_childcount}
+				<span class="details-badge badge importar_marcaciones_badge" {$importar_marcaciones_childnumber_attr}>
+					{$importar_marcaciones_childnumber}				
+				</span>
+				{END importar_marcaciones_childcount}
+						</a>
+	</span>
+	{END importar_marcaciones_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN marcaciones_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link7" {$item_grid_details_link7} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$marcaciones_link_attrs} data-short-details="marcaciones"
+		class="{$marcaciones_dlink_class}" 
+		title="{$caption marcaciones }"			>
+								
+									{BEGIN marcaciones_childcount}
+				<span class="details-badge badge marcaciones_badge" {$marcaciones_childnumber_attr}>
+					{$marcaciones_childnumber}				
+				</span>
+				{END marcaciones_childcount}
+						</a>
+	</span>
+	{END marcaciones_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN marcaciones_funcionarios_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link8" {$item_grid_details_link8} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$marcaciones_funcionarios_link_attrs} data-short-details="marcaciones_funcionarios"
+		class="{$marcaciones_funcionarios_dlink_class}" 
+		title="{$caption marcaciones_funcionarios }"			>
+								
+									{BEGIN marcaciones_funcionarios_childcount}
+				<span class="details-badge badge marcaciones_funcionarios_badge" {$marcaciones_funcionarios_childnumber_attr}>
+					{$marcaciones_funcionarios_childnumber}				
+				</span>
+				{END marcaciones_funcionarios_childcount}
+						</a>
+	</span>
+	{END marcaciones_funcionarios_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN marcaciones_fechas_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link9" {$item_grid_details_link9} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$marcaciones_fechas_link_attrs} data-short-details="marcaciones_fechas"
+		class="{$marcaciones_fechas_dlink_class}" 
+		title="{$caption marcaciones_fechas }"			>
+								
+									{BEGIN marcaciones_fechas_childcount}
+				<span class="details-badge badge marcaciones_fechas_badge" {$marcaciones_fechas_childnumber_attr}>
+					{$marcaciones_fechas_childnumber}				
+				</span>
+				{END marcaciones_fechas_childcount}
+						</a>
+	</span>
+	{END marcaciones_fechas_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN marcaciones_funcionarios_horas_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link10" {$item_grid_details_link10} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$marcaciones_funcionarios_horas_link_attrs} data-short-details="marcaciones_funcionarios_horas"
+		class="{$marcaciones_funcionarios_horas_dlink_class}" 
+		title="{$caption marcaciones_funcionarios_horas }"			>
+								
+									{BEGIN marcaciones_funcionarios_horas_childcount}
+				<span class="details-badge badge marcaciones_funcionarios_horas_badge" {$marcaciones_funcionarios_horas_childnumber_attr}>
+					{$marcaciones_funcionarios_horas_childnumber}				
+				</span>
+				{END marcaciones_funcionarios_horas_childcount}
+						</a>
+	</span>
+	{END marcaciones_funcionarios_horas_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN marcaciones_informe_diario_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link11" {$item_grid_details_link11} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$marcaciones_informe_diario_link_attrs} data-short-details="marcaciones_informe_diario"
+		class="{$marcaciones_informe_diario_dlink_class}" 
+		title="{$caption marcaciones_informe_diario }"			>
+								
+									{BEGIN marcaciones_informe_diario_childcount}
+				<span class="details-badge badge marcaciones_informe_diario_badge" {$marcaciones_informe_diario_childnumber_attr}>
+					{$marcaciones_informe_diario_childnumber}				
+				</span>
+				{END marcaciones_informe_diario_childcount}
+						</a>
+	</span>
+	{END marcaciones_informe_diario_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN marcaciones_informe_por_dia_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link12" {$item_grid_details_link12} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$marcaciones_informe_por_dia_link_attrs} data-short-details="marcaciones_informe_por_dia"
+		class="{$marcaciones_informe_por_dia_dlink_class}" 
+		title="{$caption marcaciones_informe_por_dia }"			>
+								
+									{BEGIN marcaciones_informe_por_dia_childcount}
+				<span class="details-badge badge marcaciones_informe_por_dia_badge" {$marcaciones_informe_por_dia_childnumber_attr}>
+					{$marcaciones_informe_por_dia_childnumber}				
+				</span>
+				{END marcaciones_informe_por_dia_childcount}
+						</a>
+	</span>
+	{END marcaciones_informe_por_dia_dtable_link}
+
+
+	 
+		
+		
+	{BEGIN marcaciones_mensuales_dtable_link}
+	<span data-itemtype="grid_details_link" data-itemid="grid_details_link13" {$item_grid_details_link13} data-pageid="{$pageid}" data-record-id="{$recId}">
+	<a  {$marcaciones_mensuales_link_attrs} data-short-details="marcaciones_mensuales"
+		class="{$marcaciones_mensuales_dlink_class}" 
+		title="{$caption marcaciones_mensuales }"			>
+								
+									{BEGIN marcaciones_mensuales_childcount}
+				<span class="details-badge badge marcaciones_mensuales_badge" {$marcaciones_mensuales_childnumber_attr}>
+					{$marcaciones_mensuales_childnumber}				
+				</span>
+				{END marcaciones_mensuales_childcount}
+						</a>
+	</span>
+	{END marcaciones_mensuales_dtable_link}
+
+
+	
+	</td>
+	{END cellblock_grid_cell_details}
+									{BEGIN cellblock_grid_cell_field}
+	<td
+	
+	{$cell_grid_cell_field}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_cod_class}	"
+
+			data-field="per_cod"
+	
+	data-cellId="grid_cell_field" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN per_cod_fieldcolumn}
+<span data-itemtype="grid_field" data-itemid="simple_grid_field" {$item_simple_grid_field} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="per_cod" data-fieldname="per_cod" data-default-width >
+{$per_cod_value}
+</span>
+{END per_cod_fieldcolumn}	
+	</td>
+	{END cellblock_grid_cell_field}
+									{BEGIN cellblock_grid_cell_field1}
+	<td
+	
+	{$cell_grid_cell_field1}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_nombre_class}	"
+
+			data-field="per_nombre"
+	
+	data-cellId="grid_cell_field1" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN per_nombre_fieldcolumn}
+<span data-itemtype="grid_field" data-itemid="simple_grid_field11" {$item_simple_grid_field11} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="per_nombre" data-fieldname="per_nombre" data-default-width >
+{$per_nombre_value}
+</span>
+{END per_nombre_fieldcolumn}	
+	</td>
+	{END cellblock_grid_cell_field1}
+									{BEGIN cellblock_grid_cell_field2}
+	<td
+	
+	{$cell_grid_cell_field2}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_apellido_class}	"
+
+			data-field="per_apellido"
+	
+	data-cellId="grid_cell_field2" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN per_apellido_fieldcolumn}
+<span data-itemtype="grid_field" data-itemid="simple_grid_field12" {$item_simple_grid_field12} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="per_apellido" data-fieldname="per_apellido" data-default-width >
+{$per_apellido_value}
+</span>
+{END per_apellido_fieldcolumn}	
+	</td>
+	{END cellblock_grid_cell_field2}
+									{BEGIN cellblock_grid_cell_field3}
+	<td
+	
+	{$cell_grid_cell_field3}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_ci_class}	"
+
+			data-field="per_ci"
+	
+	data-cellId="grid_cell_field3" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN per_ci_fieldcolumn}
+<span data-itemtype="grid_field" data-itemid="simple_grid_field13" {$item_simple_grid_field13} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="per_ci" data-fieldname="per_ci" data-default-width >
+{$per_ci_value}
+</span>
+{END per_ci_fieldcolumn}	
+	</td>
+	{END cellblock_grid_cell_field3}
+									{BEGIN cellblock_grid_cell_field4}
+	<td
+	
+	{$cell_grid_cell_field4}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$car_descri_class}	"
+
+			data-field="car_descri"
+	
+	data-cellId="grid_cell_field4" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN car_descri_fieldcolumn}
+<span data-itemtype="grid_field" data-itemid="simple_grid_field1" {$item_simple_grid_field1} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="car_descri" data-fieldname="car_descri" data-default-width >
+{$car_descri_value}
+</span>
+{END car_descri_fieldcolumn}	
+	</td>
+	{END cellblock_grid_cell_field4}
+									{BEGIN cellblock_grid_cell_field5}
+	<td
+	
+	{$cell_grid_cell_field5}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$tic_descripcion_class}	"
+
+			data-field="tic_descripcion"
+	
+	data-cellId="grid_cell_field5" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN tic_descripcion_fieldcolumn}
+<span data-itemtype="grid_field" data-itemid="simple_grid_field2" {$item_simple_grid_field2} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="tic_descripcion" data-fieldname="tic_descripcion" data-default-width >
+{$tic_descripcion_value}
+</span>
+{END tic_descripcion_fieldcolumn}	
+	</td>
+	{END cellblock_grid_cell_field5}
+									{BEGIN cellblock_grid_cell_field6}
+	<td
+	
+	{$cell_grid_cell_field6}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_email_instit_class}	"
+
+			data-field="per_email_instit"
+	
+	data-cellId="grid_cell_field6" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+		{BEGIN per_email_instit_fieldcolumn}
+<span data-itemtype="grid_field" data-itemid="grid_field" {$item_grid_field} data-pageid="{$pageid}" data-record-id="{$recId}" data-field="per_email_instit" data-fieldname="per_email_instit" data-default-width >
+{$per_email_instit_value}
+</span>
+{END per_email_instit_fieldcolumn}	
+	</td>
+	{END cellblock_grid_cell_field6}
+							</tr>
+											<tr {$rowattrs} {$row_grid_2} class="{$rowclass}
+				
+							">
+									{BEGIN cellblock_grid_cell_dpreview}
+	<td
+	
+	{$cell_grid_cell_dpreview}
+	{$recordattrs}
+	class="
+					"
+
+	
+	data-cellId="grid_cell_dpreview" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	 
+																<div data-itemtype="details_preview" data-itemid="details_preview" {$item_details_preview} data-pageid="{$pageid}" data-record-id="{$recId}" 
+	data-orders="codigos_reloj,idiomas,contratos,legajos,turnos,funcionarios_codigo_reloj,importar_marcaciones,marcaciones,marcaciones_funcionarios,marcaciones_fechas,marcaciones_funcionarios_horas,marcaciones_informe_diario,marcaciones_informe_por_dia,marcaciones_mensuales"
+			data-details-codigos_reloj			data-details-idiomas			data-details-contratos			data-details-legajos			data-details-turnos			data-details-funcionarios_codigo_reloj			data-details-importar_marcaciones			data-details-marcaciones			data-details-marcaciones_funcionarios			data-details-marcaciones_fechas			data-details-marcaciones_funcionarios_horas			data-details-marcaciones_informe_diario			data-details-marcaciones_informe_por_dia			data-details-marcaciones_mensuales	>
+		<span data-details-inside data-short-table="codigos_reloj">
+			</span>
+		<span data-details-inside data-short-table="idiomas">
+			</span>
+		<span data-details-inside data-short-table="contratos">
+			</span>
+		<span data-details-inside data-short-table="legajos">
+			</span>
+		<span data-details-inside data-short-table="turnos">
+			</span>
+		<span data-details-inside data-short-table="funcionarios_codigo_reloj">
+			</span>
+		<span data-details-inside data-short-table="importar_marcaciones">
+			</span>
+		<span data-details-inside data-short-table="marcaciones">
+			</span>
+		<span data-details-inside data-short-table="marcaciones_funcionarios">
+			</span>
+		<span data-details-inside data-short-table="marcaciones_fechas">
+			</span>
+		<span data-details-inside data-short-table="marcaciones_funcionarios_horas">
+			</span>
+		<span data-details-inside data-short-table="marcaciones_informe_diario">
+			</span>
+		<span data-details-inside data-short-table="marcaciones_informe_por_dia">
+			</span>
+		<span data-details-inside data-short-table="marcaciones_mensuales">
+			</span>
+		<div data-details-preview>
+	</div>
+</div>
+	 
+			 
+			 
+			 
+			 
+			 
+			 
+			 
+			 
+			 
+			 
+			 
+			 
+			
+	</td>
+	{END cellblock_grid_cell_dpreview}
+							</tr>
+										
+											{END grid_row}
+					</tbody>
+													<tfoot>
+			
+																																													<tr {$rowattrs} {$row_grid_3} class="{$rowclass}
+									{$gridFooter_class}
+					
+								r-gridrow
+							">
+									{BEGIN cellblock_grid_footcell_icons}
+	<td
+	
+	{$cell_grid_footcell_icons}
+	{$recordattrs}
+	class="
+		 r-ori-vert			"
+
+	
+	data-cellId="grid_footcell_icons" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	
+	</td>
+	{END cellblock_grid_footcell_icons}
+									{BEGIN cellblock_grid_footcell_checkbox}
+	<td
+	
+	{$cell_grid_footcell_checkbox}
+	{$recordattrs}
+	class="
+		 r-ori-vert			"
+
+	
+	data-cellId="grid_footcell_checkbox" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	
+	</td>
+	{END cellblock_grid_footcell_checkbox}
+									{BEGIN cellblock_grid_footcell_details}
+	<td
+	
+	{$cell_grid_footcell_details}
+	{$recordattrs}
+	class="
+		 r-ori-vert			"
+
+	
+	data-cellId="grid_footcell_details" data-pageid="{$pageid}" data-record-id="{$recId}"	
+	>
+
+	
+	</td>
+	{END cellblock_grid_footcell_details}
+									{BEGIN cellblock_grid_footcell_field}
+	<td
+	
+	{$cell_grid_footcell_field}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_cod_class}	"
+
+	
+	data-cellId="grid_footcell_field" data-pageid="{$pageid}" data-record-id="{$recId}" data-page="personales_jefes_list"	
+	>
+
+	
+	</td>
+	{END cellblock_grid_footcell_field}
+									{BEGIN cellblock_grid_footcell_field1}
+	<td
+	
+	{$cell_grid_footcell_field1}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_nombre_class}	"
+
+	
+	data-cellId="grid_footcell_field1" data-pageid="{$pageid}" data-record-id="{$recId}" data-page="personales_jefes_list"	
+	>
+
+	
+	</td>
+	{END cellblock_grid_footcell_field1}
+									{BEGIN cellblock_grid_footcell_field2}
+	<td
+	
+	{$cell_grid_footcell_field2}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_apellido_class}	"
+
+	
+	data-cellId="grid_footcell_field2" data-pageid="{$pageid}" data-record-id="{$recId}" data-page="personales_jefes_list"	
+	>
+
+	
+	</td>
+	{END cellblock_grid_footcell_field2}
+									{BEGIN cellblock_grid_footcell_field3}
+	<td
+	
+	{$cell_grid_footcell_field3}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_ci_class}	"
+
+	
+	data-cellId="grid_footcell_field3" data-pageid="{$pageid}" data-record-id="{$recId}" data-page="personales_jefes_list"	
+	>
+
+	
+	</td>
+	{END cellblock_grid_footcell_field3}
+									{BEGIN cellblock_grid_footcell_field4}
+	<td
+	
+	{$cell_grid_footcell_field4}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$car_descri_class}	"
+
+	
+	data-cellId="grid_footcell_field4" data-pageid="{$pageid}" data-record-id="{$recId}" data-page="personales_jefes_list"	
+	>
+
+	
+	</td>
+	{END cellblock_grid_footcell_field4}
+									{BEGIN cellblock_grid_footcell_field5}
+	<td
+	
+	{$cell_grid_footcell_field5}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$tic_descripcion_class}	"
+
+	
+	data-cellId="grid_footcell_field5" data-pageid="{$pageid}" data-record-id="{$recId}" data-page="personales_jefes_list"	
+	>
+
+	
+	</td>
+	{END cellblock_grid_footcell_field5}
+									{BEGIN cellblock_grid_footcell_field6}
+	<td
+	
+	{$cell_grid_footcell_field6}
+	{$recordattrs}
+	class="
+		 r-ori-vert		 {$per_email_instit_class}	"
+
+	
+	data-cellId="grid_footcell_field6" data-pageid="{$pageid}" data-record-id="{$recId}" data-page="personales_jefes_list"	
+	>
+
+	
+	</td>
+	{END cellblock_grid_footcell_field6}
+							</tr>
+					
+					</tfoot>
+				</table>
+{END grid_block}
+	</div>
+<div class="r-below">
+					{BEGIN below-grid_block}
+<div class="r-form" data-location="below-grid" id="form_below-grid_{$pageid}" data-makeup="leftbar" {$form_below-grid} data-pageid="{$pageid}" >		
+	 
+				<div class="row">
+			 
+				<div 
+	data-cellId="below-grid_c1" data-pageid="{$pageid}"	{$cell_below-grid_c1}
+	class="r-align-center r-ori-vert			col-md-12
+	
+">
+		 
+		{BEGIN pagination_block}
+<span data-itemtype="pagination" data-itemid="pagination" {$item_pagination} data-pageid="{$pageid}" >
+{$pagination}
+</span>
+{END pagination_block}
+		</div>					</div>
+			</div>		
+{END below-grid_block}
+	</div>
+
+
+
+
+										{$footer}
+				</div>
+			</div>
+			<div class="r-body-shadow">
+			</div>
+		</div>
+	{END body}
+	</body>
+</html>

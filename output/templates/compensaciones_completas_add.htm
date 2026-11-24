@@ -1,0 +1,387 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+				<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pagetitle}</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<base href="{$projectPath}">
+		<link REL="stylesheet" href="styles/default.css?{$wizardBuildKey}" type="text/css">
+	{BEGIN rtlCSS}
+	<link REL="stylesheet" href="styles/defaultRTL.css?{$wizardBuildKey}" type="text/css">
+	{END rtlCSS}
+	{BEGIN styleCSSFiles}
+	<link REL="stylesheet" href="{$stylepath}" type="text/css">
+	{END styleCSSFiles}
+			
+	</head>
+
+	<body class="{$stylename} function-add" >
+	{BEGIN body}
+		{$header}
+		<style>
+			{$containerCss}
+		</style>
+		{$locking}
+		<div class="r-small-page" 
+			data-body-align="center"
+			data-body-width="standard"
+		>
+							{BEGIN top_block}
+<div class="r-form" data-location="top" id="form_top_{$pageid}" data-makeup="small" {$form_top} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="top_c1" data-pageid="{$pageid}"	{$cell_top_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		<h2 data-itemtype="add_header" data-itemid="add_header" {$item_add_header} data-pageid="{$pageid}" >{$pagetitlelabel public_compensaciones_completas add}</h2>
+	</div>					</div>
+	</div>		
+{END top_block}
+									{BEGIN above-grid_block}
+<div class="r-form" data-location="above-grid" id="form_above-grid_{$pageid}" data-makeup="small" {$form_above-grid} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="above-grid_c1" data-pageid="{$pageid}"	{$cell_above-grid_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		{BEGIN message_block}
+<div data-itemtype="add_message" data-itemid="add_message" {$item_add_message} data-pageid="{$pageid}" class="alert {$message_class}" role="alert">
+<h5>{$message}</h5>
+<div>
+{BEGIN message_back_button}
+		
+	<button class="btn btn-sm btn-default" {$backbutton_attrs}>Volver a la lista</button>
+	{END message_back_button}
+{BEGIN view_page_button}
+	<button class="btn btn-sm btn-default" {$view_page_button_attrs}>Ver</button>
+{END view_page_button}
+{BEGIN edit_page_button}
+	<button class="btn btn-sm btn-default" {$edit_page_button_attrs}>Editar</button>
+{END edit_page_button}
+</div>
+</div>
+{END message_block}	</div>					</div>
+	</div>		
+{END above-grid_block}
+									{BEGIN grid_block}
+
+
+
+
+ 
+	 
+												<table 
+	data-body-align="center"
+	data-location="grid" id="form_grid_{$pageid}" data-makeup="small" {$form_grid} data-pageid="{$pageid}" 
+	class="r-edit-form" cellpadding="0" cellspacing="0" 
+	{$grid_hiddenattr} 
+		data-form-width="1"
+		
+		data-v-width="4"
+	>
+	<tbody>
+										<tr {$row_grid_0} >
+										
+
+{BEGIN cellblock_grid_c3}
+<td
+	{$cell_grid_c3}
+	class=" r-ori-vert"
+	
+				data-fullwidth
+		
+			data-cellId="grid_c3" data-pageid="{$pageid}"
+		data-v-cell="4"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN com_cod_personal_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_cod_personal}  r-vertical-field" 
+	data-signal-error-for="com_cod_personal{$id}" {$required_attr_com_cod_personal}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field" {$item_integrated_edit_field} data-pageid="{$pageid}" data-field="com_cod_personal" data-fieldname="com_cod_personal" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_com_cod_personal}">
+		{BEGIN com_cod_personal_label}{$label public_compensaciones_completas com_cod_personal }{END com_cod_personal_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$com_cod_personal_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="com_cod_personal" {$tooltipAttr public_compensaciones_completas com_cod_personal } >
+		<div class="text-muted" >
+		{$tooltip public_compensaciones_completas com_cod_personal }		</div>
+	</div>
+</div>
+
+
+{END com_cod_personal_fieldblock}
+											
+{BEGIN com_fecha_generacion_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_fecha_generacion}  r-vertical-field" 
+	data-signal-error-for="com_fecha_generacion{$id}" {$required_attr_com_fecha_generacion}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field1" {$item_integrated_edit_field1} data-pageid="{$pageid}" data-field="com_fecha_generacion" data-fieldname="com_fecha_generacion" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_com_fecha_generacion}">
+		{BEGIN com_fecha_generacion_label}{$label public_compensaciones_completas com_fecha_generacion }{END com_fecha_generacion_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$com_fecha_generacion_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="com_fecha_generacion" {$tooltipAttr public_compensaciones_completas com_fecha_generacion } >
+		<div class="text-muted" >
+		{$tooltip public_compensaciones_completas com_fecha_generacion }		</div>
+	</div>
+</div>
+
+
+{END com_fecha_generacion_fieldblock}
+											
+{BEGIN com_mes_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_mes}  r-vertical-field" 
+	data-signal-error-for="com_mes{$id}" {$required_attr_com_mes}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field2" {$item_integrated_edit_field2} data-pageid="{$pageid}" data-field="com_mes" data-fieldname="com_mes" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_com_mes}">
+		{BEGIN com_mes_label}{$label public_compensaciones_completas com_mes }{END com_mes_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$com_mes_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="com_mes" {$tooltipAttr public_compensaciones_completas com_mes } >
+		<div class="text-muted" >
+		{$tooltip public_compensaciones_completas com_mes }		</div>
+	</div>
+</div>
+
+
+{END com_mes_fieldblock}
+											
+{BEGIN com_anio_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_anio}  r-vertical-field" 
+	data-signal-error-for="com_anio{$id}" {$required_attr_com_anio}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field3" {$item_integrated_edit_field3} data-pageid="{$pageid}" data-field="com_anio" data-fieldname="com_anio" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_com_anio}">
+		{BEGIN com_anio_label}{$label public_compensaciones_completas com_anio }{END com_anio_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$com_anio_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="com_anio" {$tooltipAttr public_compensaciones_completas com_anio } >
+		<div class="text-muted" >
+		{$tooltip public_compensaciones_completas com_anio }		</div>
+	</div>
+</div>
+
+
+{END com_anio_fieldblock}
+											
+{BEGIN com_horas_a_compensar_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_horas_a_compensar}  r-vertical-field" 
+	data-signal-error-for="com_horas_a_compensar{$id}" {$required_attr_com_horas_a_compensar}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field4" {$item_integrated_edit_field4} data-pageid="{$pageid}" data-field="com_horas_a_compensar" data-fieldname="com_horas_a_compensar" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_com_horas_a_compensar}">
+		{BEGIN com_horas_a_compensar_label}{$label public_compensaciones_completas com_horas_a_compensar }{END com_horas_a_compensar_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$com_horas_a_compensar_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="com_horas_a_compensar" {$tooltipAttr public_compensaciones_completas com_horas_a_compensar } >
+		<div class="text-muted" >
+		{$tooltip public_compensaciones_completas com_horas_a_compensar }		</div>
+	</div>
+</div>
+
+
+{END com_horas_a_compensar_fieldblock}
+											
+{BEGIN com_horas_compensadas_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_horas_compensadas}  r-vertical-field" 
+	data-signal-error-for="com_horas_compensadas{$id}" {$required_attr_com_horas_compensadas}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field5" {$item_integrated_edit_field5} data-pageid="{$pageid}" data-field="com_horas_compensadas" data-fieldname="com_horas_compensadas" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_com_horas_compensadas}">
+		{BEGIN com_horas_compensadas_label}{$label public_compensaciones_completas com_horas_compensadas }{END com_horas_compensadas_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$com_horas_compensadas_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="com_horas_compensadas" {$tooltipAttr public_compensaciones_completas com_horas_compensadas } >
+		<div class="text-muted" >
+		{$tooltip public_compensaciones_completas com_horas_compensadas }		</div>
+	</div>
+</div>
+
+
+{END com_horas_compensadas_fieldblock}
+											
+{BEGIN com_estado_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_estado}  r-vertical-field" 
+	data-signal-error-for="com_estado{$id}" {$required_attr_com_estado}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field6" {$item_integrated_edit_field6} data-pageid="{$pageid}" data-field="com_estado" data-fieldname="com_estado" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_com_estado}">
+		{BEGIN com_estado_label}{$label public_compensaciones_completas com_estado }{END com_estado_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$com_estado_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="com_estado" {$tooltipAttr public_compensaciones_completas com_estado } >
+		<div class="text-muted" >
+		{$tooltip public_compensaciones_completas com_estado }		</div>
+	</div>
+</div>
+
+
+{END com_estado_fieldblock}
+											
+{BEGIN com_cod_ocurrencia_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_cod_ocurrencia}  r-vertical-field" 
+	data-signal-error-for="com_cod_ocurrencia{$id}" {$required_attr_com_cod_ocurrencia}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field7" {$item_integrated_edit_field7} data-pageid="{$pageid}" data-field="com_cod_ocurrencia" data-fieldname="com_cod_ocurrencia" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_com_cod_ocurrencia}">
+		{BEGIN com_cod_ocurrencia_label}{$label public_compensaciones_completas com_cod_ocurrencia }{END com_cod_ocurrencia_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$com_cod_ocurrencia_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="com_cod_ocurrencia" {$tooltipAttr public_compensaciones_completas com_cod_ocurrencia } >
+		<div class="text-muted" >
+		{$tooltip public_compensaciones_completas com_cod_ocurrencia }		</div>
+	</div>
+</div>
+
+
+{END com_cod_ocurrencia_fieldblock}
+											
+{BEGIN com_ultimo_dia_compensado_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_ultimo_dia_compensado}  r-vertical-field" 
+	data-signal-error-for="com_ultimo_dia_compensado{$id}" {$required_attr_com_ultimo_dia_compensado}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field8" {$item_integrated_edit_field8} data-pageid="{$pageid}" data-field="com_ultimo_dia_compensado" data-fieldname="com_ultimo_dia_compensado" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_com_ultimo_dia_compensado}">
+		{BEGIN com_ultimo_dia_compensado_label}{$label public_compensaciones_completas com_ultimo_dia_compensado }{END com_ultimo_dia_compensado_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$com_ultimo_dia_compensado_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="com_ultimo_dia_compensado" {$tooltipAttr public_compensaciones_completas com_ultimo_dia_compensado } >
+		<div class="text-muted" >
+		{$tooltip public_compensaciones_completas com_ultimo_dia_compensado }		</div>
+	</div>
+</div>
+
+
+{END com_ultimo_dia_compensado_fieldblock}
+											
+{BEGIN com_minutos_pendientes_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_minutos_pendientes}  r-vertical-field" 
+	data-signal-error-for="com_minutos_pendientes{$id}" {$required_attr_com_minutos_pendientes}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field9" {$item_integrated_edit_field9} data-pageid="{$pageid}" data-field="com_minutos_pendientes" data-fieldname="com_minutos_pendientes" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_com_minutos_pendientes}">
+		{BEGIN com_minutos_pendientes_label}{$label public_compensaciones_completas com_minutos_pendientes }{END com_minutos_pendientes_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$com_minutos_pendientes_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="com_minutos_pendientes" {$tooltipAttr public_compensaciones_completas com_minutos_pendientes } >
+		<div class="text-muted" >
+		{$tooltip public_compensaciones_completas com_minutos_pendientes }		</div>
+	</div>
+</div>
+
+
+{END com_minutos_pendientes_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c3}
+								</tr>
+			</tbody></table>
+{END grid_block}
+									{BEGIN below-grid_block}
+<div class="r-form" data-location="below-grid" id="form_below-grid_{$pageid}" data-makeup="small" {$form_below-grid} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="below-grid_c1" data-pageid="{$pageid}"	{$cell_below-grid_c1}
+	class="			col-md-12
+	">
+	 
+		<span data-itemtype="add_save" data-itemid="add_save" {$item_add_save} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-primary   
+	" {$savebutton_attrs} >
+							Guardar			</a>
+</span>
+	 
+		<span data-itemtype="add_reset" data-itemid="add_reset" {$item_add_reset} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" id="resetButton{$id}" >
+							Reiniciar			</a>
+</span>
+	 
+		{BEGIN back_button}
+<span data-itemtype="add_back_list" data-itemid="add_back_list" {$item_add_back_list} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" id="backButton{$id}" >
+							Volver a la lista			</a>
+</span>
+{END back_button}
+	 
+		{BEGIN cancel_button}
+<span data-itemtype="add_cancel" data-itemid="add_cancel" {$item_add_cancel} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" id="cancelButton{$id}" >
+							Cancelar			</a>
+</span>
+{END cancel_button}
+	</div>					</div>
+	</div>		
+{END below-grid_block}
+			</div>
+		{$footer}
+	{END body}
+	</body>
+</html>

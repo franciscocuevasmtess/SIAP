@@ -1,0 +1,282 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+				<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pagetitle}</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<base href="{$projectPath}">
+		<link REL="stylesheet" href="styles/default.css?{$wizardBuildKey}" type="text/css">
+	{BEGIN rtlCSS}
+	<link REL="stylesheet" href="styles/defaultRTL.css?{$wizardBuildKey}" type="text/css">
+	{END rtlCSS}
+	{BEGIN styleCSSFiles}
+	<link REL="stylesheet" href="{$stylepath}" type="text/css">
+	{END styleCSSFiles}
+			
+	</head>
+
+	<body class="{$stylename} function-search" >
+	{BEGIN body}
+		{$header}
+		<style>
+			{$containerCss}
+		</style>
+		{$locking}
+		<div class="r-small-page" 
+			data-body-align="center"
+			data-body-width="standard"
+		>
+							{BEGIN top_block}
+<div class="r-form" data-location="top" id="form_top_{$pageid}" data-makeup="small" {$form_top} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="top_c1" data-pageid="{$pageid}"	{$cell_top_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		<h2 data-itemtype="search_header" data-itemid="search_header" {$item_search_header} data-pageid="{$pageid}" >{$pagetitlelabel public_registro_entrada_salida_usuarios search}</h2>
+	</div>					</div>
+	</div>		
+{END top_block}
+									{BEGIN above-grid_block}
+<div class="r-form" data-location="above-grid" id="form_above-grid_{$pageid}" data-makeup="small" {$form_above-grid} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="above-grid_c1" data-pageid="{$pageid}"	{$cell_above-grid_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	</div>					</div>
+	</div>		
+{END above-grid_block}
+									{BEGIN grid_block}
+
+
+
+
+ 
+	 
+												<table 
+	data-body-align="center"
+	data-location="grid" id="form_grid_{$pageid}" data-makeup="small" {$form_grid} data-pageid="{$pageid}" 
+	class="r-edit-form" cellpadding="0" cellspacing="0" 
+	{$grid_hiddenattr} 
+		data-form-width="1"
+		
+		data-v-width="6"
+	>
+	<tbody>
+										<tr {$row_grid_0} >
+										
+
+{BEGIN cellblock_grid_c3}
+<td
+	{$cell_grid_c3}
+	class=" r-ori-vert"
+	
+				data-fullwidth
+		
+			data-cellId="grid_c3" data-pageid="{$pageid}"
+		data-v-cell="6"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN reg_fecha_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_fecha}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_fecha{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field2" {$item_integrated_search_field2} data-pageid="{$pageid}" data-field="reg_fecha" data-fieldname="reg_fecha" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_fecha}">
+		{$label public_registro_entrada_salida_usuarios reg_fecha }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_fecha}
+	</div>
+	<div class="r-search-field">
+		{$reg_fecha_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_fecha_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_fecha_fieldblock}
+											
+{BEGIN entradas_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_entradas}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="entradas{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field" {$item_integrated_search_field} data-pageid="{$pageid}" data-field="entradas" data-fieldname="entradas" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_entradas}">
+		{$label public_registro_entrada_salida_usuarios entradas }	</label>
+	<div class="r-search-option">
+		{$searchtype_entradas}
+	</div>
+	<div class="r-search-field">
+		{$entradas_editcontrol}	</div>
+	<div class="r-search-field">
+		{$entradas_editcontrol1}
+	</div>
+	
+</div>
+
+{END entradas_fieldblock}
+											
+{BEGIN salidas_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_salidas}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="salidas{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field1" {$item_integrated_search_field1} data-pageid="{$pageid}" data-field="salidas" data-fieldname="salidas" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_salidas}">
+		{$label public_registro_entrada_salida_usuarios salidas }	</label>
+	<div class="r-search-option">
+		{$searchtype_salidas}
+	</div>
+	<div class="r-search-field">
+		{$salidas_editcontrol}	</div>
+	<div class="r-search-field">
+		{$salidas_editcontrol1}
+	</div>
+	
+</div>
+
+{END salidas_fieldblock}
+											
+{BEGIN reg_funcionario_buscar_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_funcionario_buscar}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_funcionario_buscar{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field3" {$item_integrated_search_field3} data-pageid="{$pageid}" data-field="reg_funcionario_buscar" data-fieldname="reg_funcionario_buscar" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_funcionario_buscar}">
+		{$label public_registro_entrada_salida_usuarios reg_funcionario_buscar }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_funcionario_buscar}
+	</div>
+	<div class="r-search-field">
+		{$reg_funcionario_buscar_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_funcionario_buscar_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_funcionario_buscar_fieldblock}
+											
+{BEGIN reg_anho_buscar_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_anho_buscar}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_anho_buscar{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field4" {$item_integrated_search_field4} data-pageid="{$pageid}" data-field="reg_anho_buscar" data-fieldname="reg_anho_buscar" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_anho_buscar}">
+		{$label public_registro_entrada_salida_usuarios reg_anho_buscar }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_anho_buscar}
+	</div>
+	<div class="r-search-field">
+		{$reg_anho_buscar_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_anho_buscar_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_anho_buscar_fieldblock}
+											
+{BEGIN reg_mes_buscar_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_mes_buscar}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_mes_buscar{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field5" {$item_integrated_search_field5} data-pageid="{$pageid}" data-field="reg_mes_buscar" data-fieldname="reg_mes_buscar" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_mes_buscar}">
+		{$label public_registro_entrada_salida_usuarios reg_mes_buscar }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_mes_buscar}
+	</div>
+	<div class="r-search-field">
+		{$reg_mes_buscar_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_mes_buscar_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_mes_buscar_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c3}
+								</tr>
+			</tbody></table>
+{END grid_block}
+									{BEGIN below-grid_block}
+<div class="r-form" data-location="below-grid" id="form_below-grid_{$pageid}" data-makeup="small" {$form_below-grid} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="below-grid_c1" data-pageid="{$pageid}"	{$cell_below-grid_c1}
+	class="			col-md-12
+	">
+	 
+		<span data-itemtype="search_search" data-itemid="search_search" {$item_search_search} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-primary   
+	" {$searchbutton_attrs} data-page=undefined >
+							Buscar			</a>
+</span>
+	 
+		<span data-itemtype="search_reset" data-itemid="search_reset" {$item_search_reset} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$resetbutton_attrs} >
+							Reiniciar			</a>
+</span>
+	 
+		{BEGIN back_button}
+<span data-itemtype="search_back_list" data-itemid="search_back_list" {$item_search_back_list} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$backbutton_attrs} >
+							Volver a la lista			</a>
+</span>
+{END back_button}
+	 
+		{BEGIN cancel_button}
+<span data-itemtype="search_cancel" data-itemid="search_cancel" {$item_search_cancel} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" id="cancelButton{$id}" >
+							Cancelar			</a>
+</span>
+{END cancel_button}
+	</div>					</div>
+	</div>		
+{END below-grid_block}
+			</div>
+		{$footer}
+	{END body}
+	</body>
+</html>

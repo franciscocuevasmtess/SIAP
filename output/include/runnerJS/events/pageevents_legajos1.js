@@ -1,0 +1,2 @@
+
+Runner.pages.PageSettings.addPageEvent('legajos',Runner.pages.constants.PAGE_ADD,"afterPageReady",function(pageObj,proxy,pageid,inlineRow,inlineObject,row){$("#value_leg_cod_personal_"+pageid).select2({tags:false,placeholder:'Seleccionar Funcionario',allowClear:true,multiple:false,language:'es'});;});

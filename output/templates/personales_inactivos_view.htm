@@ -1,0 +1,675 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+				<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pagetitle}</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<base href="{$projectPath}">
+		<link REL="stylesheet" href="styles/default.css?{$wizardBuildKey}" type="text/css">
+	{BEGIN rtlCSS}
+	<link REL="stylesheet" href="styles/defaultRTL.css?{$wizardBuildKey}" type="text/css">
+	{END rtlCSS}
+	{BEGIN styleCSSFiles}
+	<link REL="stylesheet" href="{$stylepath}" type="text/css">
+	{END styleCSSFiles}
+			
+	</head>
+
+	<body class="{$stylename} function-view" >
+	{BEGIN body}
+		{$header}
+		<style>
+			{$containerCss}
+		</style>
+		{$locking}
+		<div class="r-small-page" 
+			data-body-align="center"
+			data-body-width="standard"
+		>
+							{BEGIN top_block}
+<div class="r-form" data-location="top" id="form_top_{$pageid}" data-makeup="small" {$form_top} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="top_c1" data-pageid="{$pageid}"	{$cell_top_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		<h2 data-itemtype="view_header" data-itemid="view_header" {$item_view_header} data-pageid="{$pageid}" >{$pagetitlelabel personales_inactivos view}</h2>
+	</div>					</div>
+	</div>		
+{END top_block}
+									{BEGIN above-grid_block}
+<div class="r-form" data-location="above-grid" id="form_above-grid_{$pageid}" data-makeup="small" {$form_above-grid} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="above-grid_c1" data-pageid="{$pageid}"	{$cell_above-grid_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	</div>					</div>
+	</div>		
+{END above-grid_block}
+									{BEGIN grid_block}
+
+
+
+
+ 
+	 
+												<table 
+	data-body-align="center"
+	data-location="grid" id="form_grid_{$pageid}" data-makeup="small" {$form_grid} data-pageid="{$pageid}" 
+	class="r-edit-form" cellpadding="0" cellspacing="0" 
+	{$grid_hiddenattr} 
+		data-form-width="1"
+		
+		data-v-width="4"
+	>
+	<tbody>
+										<tr {$row_grid_0} >
+										
+
+{BEGIN cellblock_grid_c3}
+<td
+	{$cell_grid_c3}
+	class=" r-ori-vert"
+	
+				data-fullwidth
+		
+			data-cellId="grid_c3" data-pageid="{$pageid}"
+		data-v-cell="4"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN categoria_cat_codigo_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_categoria_cat_codigo}  r-vertical-field" data-fieldname="categoria_cat_codigo" data-signal-error-for="categoria_cat_codigo{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field1" {$item_integrated_edit_field1} data-pageid="{$pageid}" data-field="categoria_cat_codigo" data-fieldname="categoria_cat_codigo" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_categoria_cat_codigo}">
+		
+		{BEGIN categoria_cat_codigo_label}{$label personales_inactivos categoria_cat_codigo }{END categoria_cat_codigo_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$categoria_cat_codigo_value}	</div>
+
+		
+</div>
+
+
+{END categoria_cat_codigo_fieldblock}
+											
+{BEGIN departamentos_dep_cod_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_departamentos_dep_cod}  r-vertical-field" data-fieldname="departamentos_dep_cod" data-signal-error-for="departamentos_dep_cod{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field2" {$item_integrated_edit_field2} data-pageid="{$pageid}" data-field="departamentos_dep_cod" data-fieldname="departamentos_dep_cod" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_departamentos_dep_cod}">
+		
+		{BEGIN departamentos_dep_cod_label}{$label personales_inactivos departamentos_dep_cod }{END departamentos_dep_cod_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$departamentos_dep_cod_value}	</div>
+
+		
+</div>
+
+
+{END departamentos_dep_cod_fieldblock}
+											
+{BEGIN dependencias_dep_cod_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_dependencias_dep_cod}  r-vertical-field" data-fieldname="dependencias_dep_cod" data-signal-error-for="dependencias_dep_cod{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field3" {$item_integrated_edit_field3} data-pageid="{$pageid}" data-field="dependencias_dep_cod" data-fieldname="dependencias_dep_cod" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_dependencias_dep_cod}">
+		
+		{BEGIN dependencias_dep_cod_label}{$label personales_inactivos dependencias_dep_cod }{END dependencias_dep_cod_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$dependencias_dep_cod_value}	</div>
+
+		
+</div>
+
+
+{END dependencias_dep_cod_fieldblock}
+											
+{BEGIN paises_pai_cod_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_paises_pai_cod}  r-vertical-field" data-fieldname="paises_pai_cod" data-signal-error-for="paises_pai_cod{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field4" {$item_integrated_edit_field4} data-pageid="{$pageid}" data-field="paises_pai_cod" data-fieldname="paises_pai_cod" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_paises_pai_cod}">
+		
+		{BEGIN paises_pai_cod_label}{$label personales_inactivos paises_pai_cod }{END paises_pai_cod_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$paises_pai_cod_value}	</div>
+
+		
+</div>
+
+
+{END paises_pai_cod_fieldblock}
+											
+{BEGIN ciudades_ciu_cod_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ciudades_ciu_cod}  r-vertical-field" data-fieldname="ciudades_ciu_cod" data-signal-error-for="ciudades_ciu_cod{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field5" {$item_integrated_edit_field5} data-pageid="{$pageid}" data-field="ciudades_ciu_cod" data-fieldname="ciudades_ciu_cod" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_ciudades_ciu_cod}">
+		
+		{BEGIN ciudades_ciu_cod_label}{$label personales_inactivos ciudades_ciu_cod }{END ciudades_ciu_cod_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$ciudades_ciu_cod_value}	</div>
+
+		
+</div>
+
+
+{END ciudades_ciu_cod_fieldblock}
+											
+{BEGIN profesiones_pro_cod_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_profesiones_pro_cod}  r-vertical-field" data-fieldname="profesiones_pro_cod" data-signal-error-for="profesiones_pro_cod{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field6" {$item_integrated_edit_field6} data-pageid="{$pageid}" data-field="profesiones_pro_cod" data-fieldname="profesiones_pro_cod" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_profesiones_pro_cod}">
+		
+		{BEGIN profesiones_pro_cod_label}{$label personales_inactivos profesiones_pro_cod }{END profesiones_pro_cod_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$profesiones_pro_cod_value}	</div>
+
+		
+</div>
+
+
+{END profesiones_pro_cod_fieldblock}
+											
+{BEGIN tipo_funcionario_tfun_cod_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tipo_funcionario_tfun_cod}  r-vertical-field" data-fieldname="tipo_funcionario_tfun_cod" data-signal-error-for="tipo_funcionario_tfun_cod{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field8" {$item_integrated_edit_field8} data-pageid="{$pageid}" data-field="tipo_funcionario_tfun_cod" data-fieldname="tipo_funcionario_tfun_cod" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_tipo_funcionario_tfun_cod}">
+		
+		{BEGIN tipo_funcionario_tfun_cod_label}{$label personales_inactivos tipo_funcionario_tfun_cod }{END tipo_funcionario_tfun_cod_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$tipo_funcionario_tfun_cod_value}	</div>
+
+		
+</div>
+
+
+{END tipo_funcionario_tfun_cod_fieldblock}
+											
+{BEGIN cargos_car_cod_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_cargos_car_cod}  r-vertical-field" data-fieldname="cargos_car_cod" data-signal-error-for="cargos_car_cod{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field10" {$item_integrated_edit_field10} data-pageid="{$pageid}" data-field="cargos_car_cod" data-fieldname="cargos_car_cod" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_cargos_car_cod}">
+		
+		{BEGIN cargos_car_cod_label}{$label personales_inactivos cargos_car_cod }{END cargos_car_cod_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$cargos_car_cod_value}	</div>
+
+		
+</div>
+
+
+{END cargos_car_cod_fieldblock}
+											
+{BEGIN per_nombre_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_nombre}  r-vertical-field" data-fieldname="per_nombre" data-signal-error-for="per_nombre{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field11" {$item_integrated_edit_field11} data-pageid="{$pageid}" data-field="per_nombre" data-fieldname="per_nombre" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_nombre}">
+		
+		{BEGIN per_nombre_label}{$label personales_inactivos per_nombre }{END per_nombre_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_nombre_value}	</div>
+
+		
+</div>
+
+
+{END per_nombre_fieldblock}
+											
+{BEGIN per_apellido_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_apellido}  r-vertical-field" data-fieldname="per_apellido" data-signal-error-for="per_apellido{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field12" {$item_integrated_edit_field12} data-pageid="{$pageid}" data-field="per_apellido" data-fieldname="per_apellido" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_apellido}">
+		
+		{BEGIN per_apellido_label}{$label personales_inactivos per_apellido }{END per_apellido_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_apellido_value}	</div>
+
+		
+</div>
+
+
+{END per_apellido_fieldblock}
+											
+{BEGIN per_ci_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_ci}  r-vertical-field" data-fieldname="per_ci" data-signal-error-for="per_ci{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field13" {$item_integrated_edit_field13} data-pageid="{$pageid}" data-field="per_ci" data-fieldname="per_ci" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_ci}">
+		
+		{BEGIN per_ci_label}{$label personales_inactivos per_ci }{END per_ci_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_ci_value}	</div>
+
+		
+</div>
+
+
+{END per_ci_fieldblock}
+											
+{BEGIN per_sexo_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_sexo}  r-vertical-field" data-fieldname="per_sexo" data-signal-error-for="per_sexo{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field14" {$item_integrated_edit_field14} data-pageid="{$pageid}" data-field="per_sexo" data-fieldname="per_sexo" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_sexo}">
+		
+		{BEGIN per_sexo_label}{$label personales_inactivos per_sexo }{END per_sexo_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_sexo_value}	</div>
+
+		
+</div>
+
+
+{END per_sexo_fieldblock}
+											
+{BEGIN per_nacimiento_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_nacimiento}  r-vertical-field" data-fieldname="per_nacimiento" data-signal-error-for="per_nacimiento{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field15" {$item_integrated_edit_field15} data-pageid="{$pageid}" data-field="per_nacimiento" data-fieldname="per_nacimiento" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_nacimiento}">
+		
+		{BEGIN per_nacimiento_label}{$label personales_inactivos per_nacimiento }{END per_nacimiento_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_nacimiento_value}	</div>
+
+		
+</div>
+
+
+{END per_nacimiento_fieldblock}
+											
+{BEGIN per_est_civil_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_est_civil}  r-vertical-field" data-fieldname="per_est_civil" data-signal-error-for="per_est_civil{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field16" {$item_integrated_edit_field16} data-pageid="{$pageid}" data-field="per_est_civil" data-fieldname="per_est_civil" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_est_civil}">
+		
+		{BEGIN per_est_civil_label}{$label personales_inactivos per_est_civil }{END per_est_civil_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_est_civil_value}	</div>
+
+		
+</div>
+
+
+{END per_est_civil_fieldblock}
+											
+{BEGIN per_gruposangre_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_gruposangre}  r-vertical-field" data-fieldname="per_gruposangre" data-signal-error-for="per_gruposangre{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field17" {$item_integrated_edit_field17} data-pageid="{$pageid}" data-field="per_gruposangre" data-fieldname="per_gruposangre" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_gruposangre}">
+		
+		{BEGIN per_gruposangre_label}{$label personales_inactivos per_gruposangre }{END per_gruposangre_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_gruposangre_value}	</div>
+
+		
+</div>
+
+
+{END per_gruposangre_fieldblock}
+											
+{BEGIN per_domicilio_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_domicilio}  r-vertical-field" data-fieldname="per_domicilio" data-signal-error-for="per_domicilio{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field19" {$item_integrated_edit_field19} data-pageid="{$pageid}" data-field="per_domicilio" data-fieldname="per_domicilio" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_domicilio}">
+		
+		{BEGIN per_domicilio_label}{$label personales_inactivos per_domicilio }{END per_domicilio_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_domicilio_value}	</div>
+
+		
+</div>
+
+
+{END per_domicilio_fieldblock}
+											
+{BEGIN per_barrio_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_barrio}  r-vertical-field" data-fieldname="per_barrio" data-signal-error-for="per_barrio{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field20" {$item_integrated_edit_field20} data-pageid="{$pageid}" data-field="per_barrio" data-fieldname="per_barrio" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_barrio}">
+		
+		{BEGIN per_barrio_label}{$label personales_inactivos per_barrio }{END per_barrio_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_barrio_value}	</div>
+
+		
+</div>
+
+
+{END per_barrio_fieldblock}
+											
+{BEGIN per_teleparticular_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_teleparticular}  r-vertical-field" data-fieldname="per_teleparticular" data-signal-error-for="per_teleparticular{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field21" {$item_integrated_edit_field21} data-pageid="{$pageid}" data-field="per_teleparticular" data-fieldname="per_teleparticular" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_teleparticular}">
+		
+		{BEGIN per_teleparticular_label}{$label personales_inactivos per_teleparticular }{END per_teleparticular_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_teleparticular_value}	</div>
+
+		
+</div>
+
+
+{END per_teleparticular_fieldblock}
+											
+{BEGIN per_telecelular_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_telecelular}  r-vertical-field" data-fieldname="per_telecelular" data-signal-error-for="per_telecelular{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field22" {$item_integrated_edit_field22} data-pageid="{$pageid}" data-field="per_telecelular" data-fieldname="per_telecelular" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_telecelular}">
+		
+		{BEGIN per_telecelular_label}{$label personales_inactivos per_telecelular }{END per_telecelular_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_telecelular_value}	</div>
+
+		
+</div>
+
+
+{END per_telecelular_fieldblock}
+											
+{BEGIN per_email_part_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_email_part}  r-vertical-field" data-fieldname="per_email_part" data-signal-error-for="per_email_part{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field23" {$item_integrated_edit_field23} data-pageid="{$pageid}" data-field="per_email_part" data-fieldname="per_email_part" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_email_part}">
+		
+		{BEGIN per_email_part_label}{$label personales_inactivos per_email_part }{END per_email_part_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_email_part_value}	</div>
+
+		
+</div>
+
+
+{END per_email_part_fieldblock}
+											
+{BEGIN per_email_instit_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_email_instit}  r-vertical-field" data-fieldname="per_email_instit" data-signal-error-for="per_email_instit{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field24" {$item_integrated_edit_field24} data-pageid="{$pageid}" data-field="per_email_instit" data-fieldname="per_email_instit" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_email_instit}">
+		
+		{BEGIN per_email_instit_label}{$label personales_inactivos per_email_instit }{END per_email_instit_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_email_instit_value}	</div>
+
+		
+</div>
+
+
+{END per_email_instit_fieldblock}
+											
+{BEGIN per_ruc_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_ruc}  r-vertical-field" data-fieldname="per_ruc" data-signal-error-for="per_ruc{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field25" {$item_integrated_edit_field25} data-pageid="{$pageid}" data-field="per_ruc" data-fieldname="per_ruc" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_ruc}">
+		
+		{BEGIN per_ruc_label}{$label personales_inactivos per_ruc }{END per_ruc_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_ruc_value}	</div>
+
+		
+</div>
+
+
+{END per_ruc_fieldblock}
+											
+{BEGIN per_contacto_eme_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_contacto_eme}  r-vertical-field" data-fieldname="per_contacto_eme" data-signal-error-for="per_contacto_eme{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field26" {$item_integrated_edit_field26} data-pageid="{$pageid}" data-field="per_contacto_eme" data-fieldname="per_contacto_eme" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_contacto_eme}">
+		
+		{BEGIN per_contacto_eme_label}{$label personales_inactivos per_contacto_eme }{END per_contacto_eme_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_contacto_eme_value}	</div>
+
+		
+</div>
+
+
+{END per_contacto_eme_fieldblock}
+											
+{BEGIN per_tele_emer_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_tele_emer}  r-vertical-field" data-fieldname="per_tele_emer" data-signal-error-for="per_tele_emer{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field27" {$item_integrated_edit_field27} data-pageid="{$pageid}" data-field="per_tele_emer" data-fieldname="per_tele_emer" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_tele_emer}">
+		
+		{BEGIN per_tele_emer_label}{$label personales_inactivos per_tele_emer }{END per_tele_emer_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_tele_emer_value}	</div>
+
+		
+</div>
+
+
+{END per_tele_emer_fieldblock}
+											
+{BEGIN per_ingreso_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_ingreso}  r-vertical-field" data-fieldname="per_ingreso" data-signal-error-for="per_ingreso{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field28" {$item_integrated_edit_field28} data-pageid="{$pageid}" data-field="per_ingreso" data-fieldname="per_ingreso" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_ingreso}">
+		
+		{BEGIN per_ingreso_label}{$label personales_inactivos per_ingreso }{END per_ingreso_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_ingreso_value}	</div>
+
+		
+</div>
+
+
+{END per_ingreso_fieldblock}
+											
+{BEGIN per_nombramiento_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_nombramiento}  r-vertical-field" data-fieldname="per_nombramiento" data-signal-error-for="per_nombramiento{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field29" {$item_integrated_edit_field29} data-pageid="{$pageid}" data-field="per_nombramiento" data-fieldname="per_nombramiento" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_nombramiento}">
+		
+		{BEGIN per_nombramiento_label}{$label personales_inactivos per_nombramiento }{END per_nombramiento_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_nombramiento_value}	</div>
+
+		
+</div>
+
+
+{END per_nombramiento_fieldblock}
+											
+{BEGIN per_sede_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_sede}  r-vertical-field" data-fieldname="per_sede" data-signal-error-for="per_sede{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field32" {$item_integrated_edit_field32} data-pageid="{$pageid}" data-field="per_sede" data-fieldname="per_sede" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_per_sede}">
+		
+		{BEGIN per_sede_label}{$label personales_inactivos per_sede }{END per_sede_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$per_sede_value}	</div>
+
+		
+</div>
+
+
+{END per_sede_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c3}
+								</tr>
+			</tbody></table>
+{END grid_block}
+									{BEGIN below-grid_block}
+<div class="r-form" data-location="below-grid" id="form_below-grid_{$pageid}" data-makeup="small" {$form_below-grid} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="below-grid_c1" data-pageid="{$pageid}"	{$cell_below-grid_c1}
+	class="			col-md-6
+	">
+	 
+		{BEGIN back_button}
+<span data-itemtype="view_back_list" data-itemid="view_back_list" {$item_view_back_list} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$backbutton_attrs} >
+							Volver a la lista			</a>
+</span>
+{END back_button}
+	 
+		{BEGIN close_button}
+<span data-itemtype="view_close" data-itemid="view_close" {$item_view_close} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" href="#" {$closebutton_attrs} >
+							Cerrar ventana			</a>
+</span>
+{END close_button}
+	</div>			 
+				<div 
+	data-cellId="below-grid_c2" data-pageid="{$pageid}"	{$cell_below-grid_c2}
+	class="r-align-right r-ori-vert			col-md-6
+	">
+	 
+		<span data-itemtype="hamburger" data-itemid="hamburger" {$item_hamburger} data-pageid="{$pageid}" data-small data-button-item>
+	<span class="dropdown dropup">
+		<button type="button" title="" class="btn btn-default   dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">		
+										<span class="glyphicon glyphicon-menu-hamburger"></span>
+												<span class="caret"></span>
+		</button>
+		<ul class="dropdown-menu">
+							{BEGIN edit_page_button}
+	<li data-itemtype="view_edit" data-itemid="view_edit" {$item_view_edit} data-pageid="{$pageid}" data-small >
+				<a  href="personales_inactivos_edit.php?{$editlink}" {$edit_page_button_attrs}  title="" >
+				
+		Editar		
+		</a>
+	</li>
+{END edit_page_button}
+					</ul>
+	</span>
+</span>
+	</div>					</div>
+	</div>		
+{END below-grid_block}
+			</div>
+		{$footer}
+	{END body}
+	</body>
+</html>

@@ -1,0 +1,854 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+				<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pagetitle}</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<base href="{$projectPath}">
+		<link REL="stylesheet" href="styles/default.css?{$wizardBuildKey}" type="text/css">
+	{BEGIN rtlCSS}
+	<link REL="stylesheet" href="styles/defaultRTL.css?{$wizardBuildKey}" type="text/css">
+	{END rtlCSS}
+	{BEGIN styleCSSFiles}
+	<link REL="stylesheet" href="{$stylepath}" type="text/css">
+	{END styleCSSFiles}
+			
+	</head>
+
+	<body class="{$stylename} function-search" >
+	{BEGIN body}
+		{$header}
+		<style>
+			{$containerCss}
+		</style>
+		{$locking}
+		<div class="r-small-page" 
+			data-body-align="center"
+			data-body-width="standard"
+		>
+							{BEGIN top_block}
+<div class="r-form" data-location="top" id="form_top_{$pageid}" data-makeup="small" {$form_top} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="top_c1" data-pageid="{$pageid}"	{$cell_top_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		<h2 data-itemtype="search_header" data-itemid="search_header" {$item_search_header} data-pageid="{$pageid}" >{$pagetitlelabel public_personales search}</h2>
+	</div>					</div>
+	</div>		
+{END top_block}
+									{BEGIN above-grid_block}
+<div class="r-form" data-location="above-grid" id="form_above-grid_{$pageid}" data-makeup="small" {$form_above-grid} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="above-grid_c1" data-pageid="{$pageid}"	{$cell_above-grid_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	</div>					</div>
+	</div>		
+{END above-grid_block}
+									{BEGIN grid_block}
+
+
+
+
+ 
+	 
+												<table 
+	data-body-align="center"
+	data-location="grid" id="form_grid_{$pageid}" data-makeup="small" {$form_grid} data-pageid="{$pageid}" 
+	class="r-edit-form" cellpadding="0" cellspacing="0" 
+	{$grid_hiddenattr} 
+		data-form-width="1"
+		
+		data-v-width="6"
+	>
+	<tbody>
+										<tr {$row_grid_0} >
+										
+
+{BEGIN cellblock_grid_c3}
+<td
+	{$cell_grid_c3}
+	class=" r-ori-vert"
+	
+				data-fullwidth
+		
+			data-cellId="grid_c3" data-pageid="{$pageid}"
+		data-v-cell="6"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN per_cod_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_cod}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_cod{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field" {$item_integrated_search_field} data-pageid="{$pageid}" data-field="per_cod" data-fieldname="per_cod" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_cod}">
+		{$label public_personales per_cod }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_cod}
+	</div>
+	<div class="r-search-field">
+		{$per_cod_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_cod_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_cod_fieldblock}
+											
+{BEGIN dependencias_dep_cod_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_dependencias_dep_cod}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="dependencias_dep_cod{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field3" {$item_integrated_search_field3} data-pageid="{$pageid}" data-field="dependencias_dep_cod" data-fieldname="dependencias_dep_cod" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_dependencias_dep_cod}">
+		{$label public_personales dependencias_dep_cod }	</label>
+	<div class="r-search-option">
+		{$searchtype_dependencias_dep_cod}
+	</div>
+	<div class="r-search-field">
+		{$dependencias_dep_cod_editcontrol}	</div>
+	<div class="r-search-field">
+		{$dependencias_dep_cod_editcontrol1}
+	</div>
+	
+</div>
+
+{END dependencias_dep_cod_fieldblock}
+											
+{BEGIN paises_pai_cod_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_paises_pai_cod}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="paises_pai_cod{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field4" {$item_integrated_search_field4} data-pageid="{$pageid}" data-field="paises_pai_cod" data-fieldname="paises_pai_cod" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_paises_pai_cod}">
+		{$label public_personales paises_pai_cod }	</label>
+	<div class="r-search-option">
+		{$searchtype_paises_pai_cod}
+	</div>
+	<div class="r-search-field">
+		{$paises_pai_cod_editcontrol}	</div>
+	<div class="r-search-field">
+		{$paises_pai_cod_editcontrol1}
+	</div>
+	
+</div>
+
+{END paises_pai_cod_fieldblock}
+											
+{BEGIN ciudades_ciu_cod_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ciudades_ciu_cod}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ciudades_ciu_cod{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field5" {$item_integrated_search_field5} data-pageid="{$pageid}" data-field="ciudades_ciu_cod" data-fieldname="ciudades_ciu_cod" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ciudades_ciu_cod}">
+		{$label public_personales ciudades_ciu_cod }	</label>
+	<div class="r-search-option">
+		{$searchtype_ciudades_ciu_cod}
+	</div>
+	<div class="r-search-field">
+		{$ciudades_ciu_cod_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ciudades_ciu_cod_editcontrol1}
+	</div>
+	
+</div>
+
+{END ciudades_ciu_cod_fieldblock}
+											
+{BEGIN profesiones_pro_cod_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_profesiones_pro_cod}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="profesiones_pro_cod{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field6" {$item_integrated_search_field6} data-pageid="{$pageid}" data-field="profesiones_pro_cod" data-fieldname="profesiones_pro_cod" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_profesiones_pro_cod}">
+		{$label public_personales profesiones_pro_cod }	</label>
+	<div class="r-search-option">
+		{$searchtype_profesiones_pro_cod}
+	</div>
+	<div class="r-search-field">
+		{$profesiones_pro_cod_editcontrol}	</div>
+	<div class="r-search-field">
+		{$profesiones_pro_cod_editcontrol1}
+	</div>
+	
+</div>
+
+{END profesiones_pro_cod_fieldblock}
+											
+{BEGIN per_profesional_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_profesional}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_profesional{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field7" {$item_integrated_search_field7} data-pageid="{$pageid}" data-field="per_profesional" data-fieldname="per_profesional" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_profesional}">
+		{$label public_personales per_profesional }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_profesional}
+	</div>
+	<div class="r-search-field">
+		{$per_profesional_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_profesional_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_profesional_fieldblock}
+											
+{BEGIN tipo_funcionario_tfun_cod_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tipo_funcionario_tfun_cod}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="tipo_funcionario_tfun_cod{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field8" {$item_integrated_search_field8} data-pageid="{$pageid}" data-field="tipo_funcionario_tfun_cod" data-fieldname="tipo_funcionario_tfun_cod" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_tipo_funcionario_tfun_cod}">
+		{$label public_personales tipo_funcionario_tfun_cod }	</label>
+	<div class="r-search-option">
+		{$searchtype_tipo_funcionario_tfun_cod}
+	</div>
+	<div class="r-search-field">
+		{$tipo_funcionario_tfun_cod_editcontrol}	</div>
+	<div class="r-search-field">
+		{$tipo_funcionario_tfun_cod_editcontrol1}
+	</div>
+	
+</div>
+
+{END tipo_funcionario_tfun_cod_fieldblock}
+											
+{BEGIN per_institucion_origen_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_institucion_origen}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_institucion_origen{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field9" {$item_integrated_search_field9} data-pageid="{$pageid}" data-field="per_institucion_origen" data-fieldname="per_institucion_origen" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_institucion_origen}">
+		{$label public_personales per_institucion_origen }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_institucion_origen}
+	</div>
+	<div class="r-search-field">
+		{$per_institucion_origen_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_institucion_origen_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_institucion_origen_fieldblock}
+											
+{BEGIN cargos_car_cod_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_cargos_car_cod}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="cargos_car_cod{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field10" {$item_integrated_search_field10} data-pageid="{$pageid}" data-field="cargos_car_cod" data-fieldname="cargos_car_cod" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_cargos_car_cod}">
+		{$label public_personales cargos_car_cod }	</label>
+	<div class="r-search-option">
+		{$searchtype_cargos_car_cod}
+	</div>
+	<div class="r-search-field">
+		{$cargos_car_cod_editcontrol}	</div>
+	<div class="r-search-field">
+		{$cargos_car_cod_editcontrol1}
+	</div>
+	
+</div>
+
+{END cargos_car_cod_fieldblock}
+											
+{BEGIN per_nombre_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_nombre}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_nombre{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field11" {$item_integrated_search_field11} data-pageid="{$pageid}" data-field="per_nombre" data-fieldname="per_nombre" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_nombre}">
+		{$label public_personales per_nombre }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_nombre}
+	</div>
+	<div class="r-search-field">
+		{$per_nombre_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_nombre_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_nombre_fieldblock}
+											
+{BEGIN per_apellido_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_apellido}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_apellido{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field12" {$item_integrated_search_field12} data-pageid="{$pageid}" data-field="per_apellido" data-fieldname="per_apellido" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_apellido}">
+		{$label public_personales per_apellido }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_apellido}
+	</div>
+	<div class="r-search-field">
+		{$per_apellido_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_apellido_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_apellido_fieldblock}
+											
+{BEGIN per_ci_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_ci}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_ci{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field13" {$item_integrated_search_field13} data-pageid="{$pageid}" data-field="per_ci" data-fieldname="per_ci" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_ci}">
+		{$label public_personales per_ci }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_ci}
+	</div>
+	<div class="r-search-field">
+		{$per_ci_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_ci_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_ci_fieldblock}
+											
+{BEGIN per_sexo_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_sexo}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_sexo{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field14" {$item_integrated_search_field14} data-pageid="{$pageid}" data-field="per_sexo" data-fieldname="per_sexo" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_sexo}">
+		{$label public_personales per_sexo }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_sexo}
+	</div>
+	<div class="r-search-field">
+		{$per_sexo_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_sexo_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_sexo_fieldblock}
+											
+{BEGIN per_nacimiento_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_nacimiento}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_nacimiento{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field15" {$item_integrated_search_field15} data-pageid="{$pageid}" data-field="per_nacimiento" data-fieldname="per_nacimiento" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_nacimiento}">
+		{$label public_personales per_nacimiento }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_nacimiento}
+	</div>
+	<div class="r-search-field">
+		{$per_nacimiento_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_nacimiento_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_nacimiento_fieldblock}
+											
+{BEGIN per_est_civil_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_est_civil}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_est_civil{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field16" {$item_integrated_search_field16} data-pageid="{$pageid}" data-field="per_est_civil" data-fieldname="per_est_civil" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_est_civil}">
+		{$label public_personales per_est_civil }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_est_civil}
+	</div>
+	<div class="r-search-field">
+		{$per_est_civil_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_est_civil_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_est_civil_fieldblock}
+											
+{BEGIN per_gruposangre_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_gruposangre}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_gruposangre{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field17" {$item_integrated_search_field17} data-pageid="{$pageid}" data-field="per_gruposangre" data-fieldname="per_gruposangre" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_gruposangre}">
+		{$label public_personales per_gruposangre }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_gruposangre}
+	</div>
+	<div class="r-search-field">
+		{$per_gruposangre_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_gruposangre_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_gruposangre_fieldblock}
+											
+{BEGIN per_pcd_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_pcd}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_pcd{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field18" {$item_integrated_search_field18} data-pageid="{$pageid}" data-field="per_pcd" data-fieldname="per_pcd" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_pcd}">
+		{$label public_personales per_pcd }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_pcd}
+	</div>
+	<div class="r-search-field">
+		{$per_pcd_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_pcd_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_pcd_fieldblock}
+											
+{BEGIN per_domicilio_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_domicilio}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_domicilio{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field19" {$item_integrated_search_field19} data-pageid="{$pageid}" data-field="per_domicilio" data-fieldname="per_domicilio" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_domicilio}">
+		{$label public_personales per_domicilio }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_domicilio}
+	</div>
+	<div class="r-search-field">
+		{$per_domicilio_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_domicilio_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_domicilio_fieldblock}
+											
+{BEGIN per_barrio_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_barrio}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_barrio{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field20" {$item_integrated_search_field20} data-pageid="{$pageid}" data-field="per_barrio" data-fieldname="per_barrio" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_barrio}">
+		{$label public_personales per_barrio }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_barrio}
+	</div>
+	<div class="r-search-field">
+		{$per_barrio_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_barrio_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_barrio_fieldblock}
+											
+{BEGIN per_teleparticular_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_teleparticular}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_teleparticular{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field21" {$item_integrated_search_field21} data-pageid="{$pageid}" data-field="per_teleparticular" data-fieldname="per_teleparticular" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_teleparticular}">
+		{$label public_personales per_teleparticular }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_teleparticular}
+	</div>
+	<div class="r-search-field">
+		{$per_teleparticular_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_teleparticular_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_teleparticular_fieldblock}
+											
+{BEGIN per_telecelular_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_telecelular}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_telecelular{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field22" {$item_integrated_search_field22} data-pageid="{$pageid}" data-field="per_telecelular" data-fieldname="per_telecelular" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_telecelular}">
+		{$label public_personales per_telecelular }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_telecelular}
+	</div>
+	<div class="r-search-field">
+		{$per_telecelular_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_telecelular_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_telecelular_fieldblock}
+											
+{BEGIN per_email_part_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_email_part}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_email_part{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field23" {$item_integrated_search_field23} data-pageid="{$pageid}" data-field="per_email_part" data-fieldname="per_email_part" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_email_part}">
+		{$label public_personales per_email_part }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_email_part}
+	</div>
+	<div class="r-search-field">
+		{$per_email_part_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_email_part_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_email_part_fieldblock}
+											
+{BEGIN per_email_instit_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_email_instit}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_email_instit{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field24" {$item_integrated_search_field24} data-pageid="{$pageid}" data-field="per_email_instit" data-fieldname="per_email_instit" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_email_instit}">
+		{$label public_personales per_email_instit }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_email_instit}
+	</div>
+	<div class="r-search-field">
+		{$per_email_instit_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_email_instit_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_email_instit_fieldblock}
+											
+{BEGIN per_ruc_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_ruc}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_ruc{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field25" {$item_integrated_search_field25} data-pageid="{$pageid}" data-field="per_ruc" data-fieldname="per_ruc" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_ruc}">
+		{$label public_personales per_ruc }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_ruc}
+	</div>
+	<div class="r-search-field">
+		{$per_ruc_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_ruc_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_ruc_fieldblock}
+											
+{BEGIN per_contacto_eme_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_contacto_eme}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_contacto_eme{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field26" {$item_integrated_search_field26} data-pageid="{$pageid}" data-field="per_contacto_eme" data-fieldname="per_contacto_eme" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_contacto_eme}">
+		{$label public_personales per_contacto_eme }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_contacto_eme}
+	</div>
+	<div class="r-search-field">
+		{$per_contacto_eme_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_contacto_eme_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_contacto_eme_fieldblock}
+											
+{BEGIN per_tele_emer_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_tele_emer}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_tele_emer{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field27" {$item_integrated_search_field27} data-pageid="{$pageid}" data-field="per_tele_emer" data-fieldname="per_tele_emer" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_tele_emer}">
+		{$label public_personales per_tele_emer }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_tele_emer}
+	</div>
+	<div class="r-search-field">
+		{$per_tele_emer_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_tele_emer_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_tele_emer_fieldblock}
+											
+{BEGIN per_ingreso_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_ingreso}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_ingreso{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field28" {$item_integrated_search_field28} data-pageid="{$pageid}" data-field="per_ingreso" data-fieldname="per_ingreso" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_ingreso}">
+		{$label public_personales per_ingreso }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_ingreso}
+	</div>
+	<div class="r-search-field">
+		{$per_ingreso_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_ingreso_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_ingreso_fieldblock}
+											
+{BEGIN per_nombramiento_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_nombramiento}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_nombramiento{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field29" {$item_integrated_search_field29} data-pageid="{$pageid}" data-field="per_nombramiento" data-fieldname="per_nombramiento" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_nombramiento}">
+		{$label public_personales per_nombramiento }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_nombramiento}
+	</div>
+	<div class="r-search-field">
+		{$per_nombramiento_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_nombramiento_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_nombramiento_fieldblock}
+											
+{BEGIN per_estado_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_estado}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_estado{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field30" {$item_integrated_search_field30} data-pageid="{$pageid}" data-field="per_estado" data-fieldname="per_estado" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_estado}">
+		{$label public_personales per_estado }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_estado}
+	</div>
+	<div class="r-search-field">
+		{$per_estado_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_estado_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_estado_fieldblock}
+											
+{BEGIN per_sede_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_sede}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_sede{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field32" {$item_integrated_search_field32} data-pageid="{$pageid}" data-field="per_sede" data-fieldname="per_sede" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_sede}">
+		{$label public_personales per_sede }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_sede}
+	</div>
+	<div class="r-search-field">
+		{$per_sede_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_sede_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_sede_fieldblock}
+											
+{BEGIN edad_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_edad}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="edad{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field1" {$item_integrated_search_field1} data-pageid="{$pageid}" data-field="edad" data-fieldname="edad" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_edad}">
+		{$label public_personales edad }	</label>
+	<div class="r-search-option">
+		{$searchtype_edad}
+	</div>
+	<div class="r-search-field">
+		{$edad_editcontrol}	</div>
+	<div class="r-search-field">
+		{$edad_editcontrol1}
+	</div>
+	
+</div>
+
+{END edad_fieldblock}
+											
+{BEGIN departamentos_dep_cod_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_departamentos_dep_cod}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="departamentos_dep_cod{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field2" {$item_integrated_search_field2} data-pageid="{$pageid}" data-field="departamentos_dep_cod" data-fieldname="departamentos_dep_cod" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_departamentos_dep_cod}">
+		{$label public_personales departamentos_dep_cod }	</label>
+	<div class="r-search-option">
+		{$searchtype_departamentos_dep_cod}
+	</div>
+	<div class="r-search-field">
+		{$departamentos_dep_cod_editcontrol}	</div>
+	<div class="r-search-field">
+		{$departamentos_dep_cod_editcontrol1}
+	</div>
+	
+</div>
+
+{END departamentos_dep_cod_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c3}
+								</tr>
+			</tbody></table>
+{END grid_block}
+									{BEGIN below-grid_block}
+<div class="r-form" data-location="below-grid" id="form_below-grid_{$pageid}" data-makeup="small" {$form_below-grid} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="below-grid_c1" data-pageid="{$pageid}"	{$cell_below-grid_c1}
+	class="			col-md-12
+	">
+	 
+		<span data-itemtype="search_search" data-itemid="search_search" {$item_search_search} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-primary   
+	" {$searchbutton_attrs} data-page=undefined >
+							Buscar			</a>
+</span>
+	 
+		<span data-itemtype="search_reset" data-itemid="search_reset" {$item_search_reset} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$resetbutton_attrs} >
+							Reiniciar			</a>
+</span>
+	 
+		{BEGIN back_button}
+<span data-itemtype="search_back_list" data-itemid="search_back_list" {$item_search_back_list} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$backbutton_attrs} >
+							Volver a la lista			</a>
+</span>
+{END back_button}
+	 
+		{BEGIN cancel_button}
+<span data-itemtype="search_cancel" data-itemid="search_cancel" {$item_search_cancel} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" id="cancelButton{$id}" >
+							Cancelar			</a>
+</span>
+{END cancel_button}
+	</div>					</div>
+	</div>		
+{END below-grid_block}
+			</div>
+		{$footer}
+	{END body}
+	</body>
+</html>

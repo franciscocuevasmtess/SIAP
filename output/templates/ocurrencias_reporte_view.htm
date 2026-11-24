@@ -1,0 +1,336 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+				<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pagetitle}</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<base href="{$projectPath}">
+		<link REL="stylesheet" href="styles/default.css?{$wizardBuildKey}" type="text/css">
+	{BEGIN rtlCSS}
+	<link REL="stylesheet" href="styles/defaultRTL.css?{$wizardBuildKey}" type="text/css">
+	{END rtlCSS}
+	{BEGIN styleCSSFiles}
+	<link REL="stylesheet" href="{$stylepath}" type="text/css">
+	{END styleCSSFiles}
+			
+	</head>
+
+	<body class="{$stylename} function-view" >
+	{BEGIN body}
+		{$header}
+		<style>
+			{$containerCss}
+		</style>
+		{$locking}
+		<div class="r-small-page" 
+			data-body-align="center"
+			data-body-width="standard"
+		>
+							{BEGIN top_block}
+<div class="r-form" data-location="top" id="form_top_{$pageid}" data-makeup="small" {$form_top} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="top_c1" data-pageid="{$pageid}"	{$cell_top_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		<h2 data-itemtype="view_header" data-itemid="view_header" {$item_view_header} data-pageid="{$pageid}" >{$pagetitlelabel ocurrencias_reporte view}</h2>
+	</div>					</div>
+	</div>		
+{END top_block}
+									{BEGIN above-grid_block}
+<div class="r-form" data-location="above-grid" id="form_above-grid_{$pageid}" data-makeup="small" {$form_above-grid} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="above-grid_c1" data-pageid="{$pageid}"	{$cell_above-grid_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	</div>					</div>
+	</div>		
+{END above-grid_block}
+									{BEGIN grid_block}
+
+
+
+
+ 
+	 
+												<table 
+	data-body-align="center"
+	data-location="grid" id="form_grid_{$pageid}" data-makeup="small" {$form_grid} data-pageid="{$pageid}" 
+	class="r-edit-form" cellpadding="0" cellspacing="0" 
+	{$grid_hiddenattr} 
+		data-form-width="1"
+		
+		data-v-width="4"
+	>
+	<tbody>
+										<tr {$row_grid_0} >
+										
+
+{BEGIN cellblock_grid_c3}
+<td
+	{$cell_grid_c3}
+	class=" r-ori-vert"
+	
+				data-fullwidth
+		
+			data-cellId="grid_c3" data-pageid="{$pageid}"
+		data-v-cell="4"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN ocu_cod_persona_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_cod_persona}  r-vertical-field" data-fieldname="ocu_cod_persona" data-signal-error-for="ocu_cod_persona{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field1" {$item_integrated_edit_field1} data-pageid="{$pageid}" data-field="ocu_cod_persona" data-fieldname="ocu_cod_persona" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_ocu_cod_persona}">
+		
+		{BEGIN ocu_cod_persona_label}{$label ocurrencias_reporte ocu_cod_persona }{END ocu_cod_persona_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$ocu_cod_persona_value}	</div>
+
+		
+</div>
+
+
+{END ocu_cod_persona_fieldblock}
+											
+{BEGIN ocu_tipo_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_tipo}  r-vertical-field" data-fieldname="ocu_tipo" data-signal-error-for="ocu_tipo{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field8" {$item_integrated_edit_field8} data-pageid="{$pageid}" data-field="ocu_tipo" data-fieldname="ocu_tipo" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_ocu_tipo}">
+		
+		{BEGIN ocu_tipo_label}{$label ocurrencias_reporte ocu_tipo }{END ocu_tipo_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$ocu_tipo_value}	</div>
+
+		
+</div>
+
+
+{END ocu_tipo_fieldblock}
+											
+{BEGIN ocu_fecha_desde_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_fecha_desde}  r-vertical-field" data-fieldname="ocu_fecha_desde" data-signal-error-for="ocu_fecha_desde{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field2" {$item_integrated_edit_field2} data-pageid="{$pageid}" data-field="ocu_fecha_desde" data-fieldname="ocu_fecha_desde" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_ocu_fecha_desde}">
+		
+		{BEGIN ocu_fecha_desde_label}{$label ocurrencias_reporte ocu_fecha_desde }{END ocu_fecha_desde_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$ocu_fecha_desde_value}	</div>
+
+		
+</div>
+
+
+{END ocu_fecha_desde_fieldblock}
+											
+{BEGIN ocu_fecha_hasta_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_fecha_hasta}  r-vertical-field" data-fieldname="ocu_fecha_hasta" data-signal-error-for="ocu_fecha_hasta{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field3" {$item_integrated_edit_field3} data-pageid="{$pageid}" data-field="ocu_fecha_hasta" data-fieldname="ocu_fecha_hasta" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_ocu_fecha_hasta}">
+		
+		{BEGIN ocu_fecha_hasta_label}{$label ocurrencias_reporte ocu_fecha_hasta }{END ocu_fecha_hasta_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$ocu_fecha_hasta_value}	</div>
+
+		
+</div>
+
+
+{END ocu_fecha_hasta_fieldblock}
+											
+{BEGIN ocu_hora_desde_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_hora_desde}  r-vertical-field" data-fieldname="ocu_hora_desde" data-signal-error-for="ocu_hora_desde{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field4" {$item_integrated_edit_field4} data-pageid="{$pageid}" data-field="ocu_hora_desde" data-fieldname="ocu_hora_desde" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_ocu_hora_desde}">
+		
+		{BEGIN ocu_hora_desde_label}{$label ocurrencias_reporte ocu_hora_desde }{END ocu_hora_desde_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$ocu_hora_desde_value}	</div>
+
+		
+</div>
+
+
+{END ocu_hora_desde_fieldblock}
+											
+{BEGIN ocu_hora_hasta_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_hora_hasta}  r-vertical-field" data-fieldname="ocu_hora_hasta" data-signal-error-for="ocu_hora_hasta{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field5" {$item_integrated_edit_field5} data-pageid="{$pageid}" data-field="ocu_hora_hasta" data-fieldname="ocu_hora_hasta" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_ocu_hora_hasta}">
+		
+		{BEGIN ocu_hora_hasta_label}{$label ocurrencias_reporte ocu_hora_hasta }{END ocu_hora_hasta_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$ocu_hora_hasta_value}	</div>
+
+		
+</div>
+
+
+{END ocu_hora_hasta_fieldblock}
+											
+{BEGIN ocu_descripcion_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_descripcion}  r-vertical-field" data-fieldname="ocu_descripcion" data-signal-error-for="ocu_descripcion{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field6" {$item_integrated_edit_field6} data-pageid="{$pageid}" data-field="ocu_descripcion" data-fieldname="ocu_descripcion" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_ocu_descripcion}">
+		
+		{BEGIN ocu_descripcion_label}{$label ocurrencias_reporte ocu_descripcion }{END ocu_descripcion_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$ocu_descripcion_value}	</div>
+
+		
+</div>
+
+
+{END ocu_descripcion_fieldblock}
+											
+{BEGIN det_mes_gasto_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_det_mes_gasto}  r-vertical-field" data-fieldname="det_mes_gasto" data-signal-error-for="det_mes_gasto{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field7" {$item_integrated_edit_field7} data-pageid="{$pageid}" data-field="det_mes_gasto" data-fieldname="det_mes_gasto" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_det_mes_gasto}">
+		
+		{BEGIN det_mes_gasto_label}{$label ocurrencias_reporte det_mes_gasto }{END det_mes_gasto_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$det_mes_gasto_value}	</div>
+
+		
+</div>
+
+
+{END det_mes_gasto_fieldblock}
+											
+{BEGIN det_anho_gasto_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_det_anho_gasto}  r-vertical-field" data-fieldname="det_anho_gasto" data-signal-error-for="det_anho_gasto{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field9" {$item_integrated_edit_field9} data-pageid="{$pageid}" data-field="det_anho_gasto" data-fieldname="det_anho_gasto" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_det_anho_gasto}">
+		
+		{BEGIN det_anho_gasto_label}{$label ocurrencias_reporte det_anho_gasto }{END det_anho_gasto_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$det_anho_gasto_value}	</div>
+
+		
+</div>
+
+
+{END det_anho_gasto_fieldblock}
+											
+{BEGIN det_dias_gastados_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_det_dias_gastados}  r-vertical-field" data-fieldname="det_dias_gastados" data-signal-error-for="det_dias_gastados{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field10" {$item_integrated_edit_field10} data-pageid="{$pageid}" data-field="det_dias_gastados" data-fieldname="det_dias_gastados" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_det_dias_gastados}">
+		
+		{BEGIN det_dias_gastados_label}{$label ocurrencias_reporte det_dias_gastados }{END det_dias_gastados_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$det_dias_gastados_value}	</div>
+
+		
+</div>
+
+
+{END det_dias_gastados_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c3}
+								</tr>
+			</tbody></table>
+{END grid_block}
+									{BEGIN below-grid_block}
+<div class="r-form" data-location="below-grid" id="form_below-grid_{$pageid}" data-makeup="small" {$form_below-grid} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="below-grid_c1" data-pageid="{$pageid}"	{$cell_below-grid_c1}
+	class="			col-md-6
+	">
+	 
+		{BEGIN back_button}
+<span data-itemtype="view_back_list" data-itemid="view_back_list" {$item_view_back_list} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$backbutton_attrs} >
+							Volver a la lista			</a>
+</span>
+{END back_button}
+	 
+		{BEGIN close_button}
+<span data-itemtype="view_close" data-itemid="view_close" {$item_view_close} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" href="#" {$closebutton_attrs} >
+							Cerrar ventana			</a>
+</span>
+{END close_button}
+	</div>			 
+				<div 
+	data-cellId="below-grid_c2" data-pageid="{$pageid}"	{$cell_below-grid_c2}
+	class="r-align-right r-ori-vert			col-md-6
+	">
+	 
+		<span data-itemtype="hamburger" data-itemid="hamburger" {$item_hamburger} data-pageid="{$pageid}" data-small data-button-item>
+</span>
+	</div>					</div>
+	</div>		
+{END below-grid_block}
+			</div>
+		{$footer}
+	{END body}
+	</body>
+</html>

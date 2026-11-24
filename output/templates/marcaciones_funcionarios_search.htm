@@ -1,0 +1,590 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+				<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pagetitle}</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<base href="{$projectPath}">
+		<link REL="stylesheet" href="styles/default.css?{$wizardBuildKey}" type="text/css">
+	{BEGIN rtlCSS}
+	<link REL="stylesheet" href="styles/defaultRTL.css?{$wizardBuildKey}" type="text/css">
+	{END rtlCSS}
+	{BEGIN styleCSSFiles}
+	<link REL="stylesheet" href="{$stylepath}" type="text/css">
+	{END styleCSSFiles}
+			
+	</head>
+
+	<body class="{$stylename} function-search" >
+	{BEGIN body}
+		{$header}
+		<style>
+			{$containerCss}
+		</style>
+		{$locking}
+		<div class="r-small-page" 
+			data-body-align="center"
+			data-body-width="standard"
+		>
+							{BEGIN top_block}
+<div class="r-form" data-location="top" id="form_top_{$pageid}" data-makeup="small" {$form_top} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="top_c1" data-pageid="{$pageid}"	{$cell_top_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		<h2 data-itemtype="search_header" data-itemid="search_header" {$item_search_header} data-pageid="{$pageid}" >{$pagetitlelabel marcaciones_funcionarios search}</h2>
+	</div>					</div>
+	</div>		
+{END top_block}
+									{BEGIN above-grid_block}
+<div class="r-form" data-location="above-grid" id="form_above-grid_{$pageid}" data-makeup="small" {$form_above-grid} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="above-grid_c1" data-pageid="{$pageid}"	{$cell_above-grid_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	</div>					</div>
+	</div>		
+{END above-grid_block}
+									{BEGIN grid_block}
+
+
+
+
+ 
+	 
+												<table 
+	data-body-align="center"
+	data-location="grid" id="form_grid_{$pageid}" data-makeup="small" {$form_grid} data-pageid="{$pageid}" 
+	class="r-edit-form" cellpadding="0" cellspacing="0" 
+	{$grid_hiddenattr} 
+		data-form-width="1"
+		
+		data-v-width="6"
+	>
+	<tbody>
+										<tr {$row_grid_0} >
+										
+
+{BEGIN cellblock_grid_c3}
+<td
+	{$cell_grid_c3}
+	class=" r-ori-vert"
+	
+				data-fullwidth
+		
+			data-cellId="grid_c3" data-pageid="{$pageid}"
+		data-v-cell="6"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN reg_cod_persona_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_cod_persona}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_cod_persona{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field" {$item_integrated_search_field} data-pageid="{$pageid}" data-field="reg_cod_persona" data-fieldname="reg_cod_persona" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_cod_persona}">
+		{$label marcaciones_funcionarios reg_cod_persona }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_cod_persona}
+	</div>
+	<div class="r-search-field">
+		{$reg_cod_persona_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_cod_persona_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_cod_persona_fieldblock}
+											
+{BEGIN reg_cod_reloj_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_cod_reloj}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_cod_reloj{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field1" {$item_integrated_search_field1} data-pageid="{$pageid}" data-field="reg_cod_reloj" data-fieldname="reg_cod_reloj" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_cod_reloj}">
+		{$label marcaciones_funcionarios reg_cod_reloj }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_cod_reloj}
+	</div>
+	<div class="r-search-field">
+		{$reg_cod_reloj_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_cod_reloj_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_cod_reloj_fieldblock}
+											
+{BEGIN reg_fecha_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_fecha}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_fecha{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field2" {$item_integrated_search_field2} data-pageid="{$pageid}" data-field="reg_fecha" data-fieldname="reg_fecha" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_fecha}">
+		{$label marcaciones_funcionarios reg_fecha }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_fecha}
+	</div>
+	<div class="r-search-field">
+		{$reg_fecha_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_fecha_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_fecha_fieldblock}
+											
+{BEGIN reg_hora_entrada_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_hora_entrada}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_hora_entrada{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field3" {$item_integrated_search_field3} data-pageid="{$pageid}" data-field="reg_hora_entrada" data-fieldname="reg_hora_entrada" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_hora_entrada}">
+		{$label marcaciones_funcionarios reg_hora_entrada }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_hora_entrada}
+	</div>
+	<div class="r-search-field">
+		{$reg_hora_entrada_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_hora_entrada_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_hora_entrada_fieldblock}
+											
+{BEGIN reg_hora_salida_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_hora_salida}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_hora_salida{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field4" {$item_integrated_search_field4} data-pageid="{$pageid}" data-field="reg_hora_salida" data-fieldname="reg_hora_salida" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_hora_salida}">
+		{$label marcaciones_funcionarios reg_hora_salida }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_hora_salida}
+	</div>
+	<div class="r-search-field">
+		{$reg_hora_salida_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_hora_salida_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_hora_salida_fieldblock}
+											
+{BEGIN tur_entrada_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tur_entrada}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="tur_entrada{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field5" {$item_integrated_search_field5} data-pageid="{$pageid}" data-field="tur_entrada" data-fieldname="tur_entrada" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_tur_entrada}">
+		{$label marcaciones_funcionarios tur_entrada }	</label>
+	<div class="r-search-option">
+		{$searchtype_tur_entrada}
+	</div>
+	<div class="r-search-field">
+		{$tur_entrada_editcontrol}	</div>
+	<div class="r-search-field">
+		{$tur_entrada_editcontrol1}
+	</div>
+	
+</div>
+
+{END tur_entrada_fieldblock}
+											
+{BEGIN reg_retraso_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_retraso}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_retraso{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field6" {$item_integrated_search_field6} data-pageid="{$pageid}" data-field="reg_retraso" data-fieldname="reg_retraso" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_retraso}">
+		{$label marcaciones_funcionarios reg_retraso }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_retraso}
+	</div>
+	<div class="r-search-field">
+		{$reg_retraso_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_retraso_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_retraso_fieldblock}
+											
+{BEGIN reg_horas_total_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_horas_total}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_horas_total{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field7" {$item_integrated_search_field7} data-pageid="{$pageid}" data-field="reg_horas_total" data-fieldname="reg_horas_total" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_horas_total}">
+		{$label marcaciones_funcionarios reg_horas_total }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_horas_total}
+	</div>
+	<div class="r-search-field">
+		{$reg_horas_total_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_horas_total_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_horas_total_fieldblock}
+											
+{BEGIN reg_horas_extras_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_horas_extras}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_horas_extras{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field8" {$item_integrated_search_field8} data-pageid="{$pageid}" data-field="reg_horas_extras" data-fieldname="reg_horas_extras" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_horas_extras}">
+		{$label marcaciones_funcionarios reg_horas_extras }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_horas_extras}
+	</div>
+	<div class="r-search-field">
+		{$reg_horas_extras_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_horas_extras_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_horas_extras_fieldblock}
+											
+{BEGIN reg_hora_salida_almuerzo_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_hora_salida_almuerzo}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_hora_salida_almuerzo{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field12" {$item_integrated_search_field12} data-pageid="{$pageid}" data-field="reg_hora_salida_almuerzo" data-fieldname="reg_hora_salida_almuerzo" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_hora_salida_almuerzo}">
+		{$label marcaciones_funcionarios reg_hora_salida_almuerzo }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_hora_salida_almuerzo}
+	</div>
+	<div class="r-search-field">
+		{$reg_hora_salida_almuerzo_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_hora_salida_almuerzo_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_hora_salida_almuerzo_fieldblock}
+											
+{BEGIN reg_hora_entrada_almuerzo_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_hora_entrada_almuerzo}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_hora_entrada_almuerzo{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field13" {$item_integrated_search_field13} data-pageid="{$pageid}" data-field="reg_hora_entrada_almuerzo" data-fieldname="reg_hora_entrada_almuerzo" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_hora_entrada_almuerzo}">
+		{$label marcaciones_funcionarios reg_hora_entrada_almuerzo }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_hora_entrada_almuerzo}
+	</div>
+	<div class="r-search-field">
+		{$reg_hora_entrada_almuerzo_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_hora_entrada_almuerzo_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_hora_entrada_almuerzo_fieldblock}
+											
+{BEGIN reg_observacion_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_observacion}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_observacion{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field18" {$item_integrated_search_field18} data-pageid="{$pageid}" data-field="reg_observacion" data-fieldname="reg_observacion" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_observacion}">
+		{$label marcaciones_funcionarios reg_observacion }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_observacion}
+	</div>
+	<div class="r-search-field">
+		{$reg_observacion_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_observacion_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_observacion_fieldblock}
+											
+{BEGIN reg_observacion_desde_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_observacion_desde}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_observacion_desde{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field19" {$item_integrated_search_field19} data-pageid="{$pageid}" data-field="reg_observacion_desde" data-fieldname="reg_observacion_desde" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_observacion_desde}">
+		{$label marcaciones_funcionarios reg_observacion_desde }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_observacion_desde}
+	</div>
+	<div class="r-search-field">
+		{$reg_observacion_desde_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_observacion_desde_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_observacion_desde_fieldblock}
+											
+{BEGIN reg_observacion_hasta_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_observacion_hasta}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_observacion_hasta{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field20" {$item_integrated_search_field20} data-pageid="{$pageid}" data-field="reg_observacion_hasta" data-fieldname="reg_observacion_hasta" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_observacion_hasta}">
+		{$label marcaciones_funcionarios reg_observacion_hasta }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_observacion_hasta}
+	</div>
+	<div class="r-search-field">
+		{$reg_observacion_hasta_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_observacion_hasta_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_observacion_hasta_fieldblock}
+											
+{BEGIN reg_observacion_tipo_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_observacion_tipo}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_observacion_tipo{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field21" {$item_integrated_search_field21} data-pageid="{$pageid}" data-field="reg_observacion_tipo" data-fieldname="reg_observacion_tipo" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_observacion_tipo}">
+		{$label marcaciones_funcionarios reg_observacion_tipo }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_observacion_tipo}
+	</div>
+	<div class="r-search-field">
+		{$reg_observacion_tipo_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_observacion_tipo_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_observacion_tipo_fieldblock}
+											
+{BEGIN reg_buscar_persona_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_buscar_persona}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_buscar_persona{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field22" {$item_integrated_search_field22} data-pageid="{$pageid}" data-field="reg_buscar_persona" data-fieldname="reg_buscar_persona" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_buscar_persona}">
+		{$label marcaciones_funcionarios reg_buscar_persona }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_buscar_persona}
+	</div>
+	<div class="r-search-field">
+		{$reg_buscar_persona_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_buscar_persona_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_buscar_persona_fieldblock}
+											
+{BEGIN reg_buscar_anho_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_buscar_anho}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_buscar_anho{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field23" {$item_integrated_search_field23} data-pageid="{$pageid}" data-field="reg_buscar_anho" data-fieldname="reg_buscar_anho" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_buscar_anho}">
+		{$label marcaciones_funcionarios reg_buscar_anho }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_buscar_anho}
+	</div>
+	<div class="r-search-field">
+		{$reg_buscar_anho_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_buscar_anho_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_buscar_anho_fieldblock}
+											
+{BEGIN reg_buscar_mes_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_buscar_mes}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_buscar_mes{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field24" {$item_integrated_search_field24} data-pageid="{$pageid}" data-field="reg_buscar_mes" data-fieldname="reg_buscar_mes" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_buscar_mes}">
+		{$label marcaciones_funcionarios reg_buscar_mes }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_buscar_mes}
+	</div>
+	<div class="r-search-field">
+		{$reg_buscar_mes_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_buscar_mes_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_buscar_mes_fieldblock}
+											
+{BEGIN reg_dia_letras_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_dia_letras}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_dia_letras{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field25" {$item_integrated_search_field25} data-pageid="{$pageid}" data-field="reg_dia_letras" data-fieldname="reg_dia_letras" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_dia_letras}">
+		{$label marcaciones_funcionarios reg_dia_letras }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_dia_letras}
+	</div>
+	<div class="r-search-field">
+		{$reg_dia_letras_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_dia_letras_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_dia_letras_fieldblock}
+											
+{BEGIN reg_fecha_calendario_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_reg_fecha_calendario}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="reg_fecha_calendario{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field26" {$item_integrated_search_field26} data-pageid="{$pageid}" data-field="reg_fecha_calendario" data-fieldname="reg_fecha_calendario" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_reg_fecha_calendario}">
+		{$label marcaciones_funcionarios reg_fecha_calendario }	</label>
+	<div class="r-search-option">
+		{$searchtype_reg_fecha_calendario}
+	</div>
+	<div class="r-search-field">
+		{$reg_fecha_calendario_editcontrol}	</div>
+	<div class="r-search-field">
+		{$reg_fecha_calendario_editcontrol1}
+	</div>
+	
+</div>
+
+{END reg_fecha_calendario_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c3}
+								</tr>
+			</tbody></table>
+{END grid_block}
+									{BEGIN below-grid_block}
+<div class="r-form" data-location="below-grid" id="form_below-grid_{$pageid}" data-makeup="small" {$form_below-grid} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="below-grid_c1" data-pageid="{$pageid}"	{$cell_below-grid_c1}
+	class="			col-md-12
+	">
+	 
+		<span data-itemtype="search_search" data-itemid="search_search" {$item_search_search} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-primary   
+	" {$searchbutton_attrs} data-page=undefined >
+							Buscar			</a>
+</span>
+	 
+		<span data-itemtype="search_reset" data-itemid="search_reset" {$item_search_reset} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$resetbutton_attrs} >
+							Reiniciar			</a>
+</span>
+	 
+		{BEGIN back_button}
+<span data-itemtype="search_back_list" data-itemid="search_back_list" {$item_search_back_list} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$backbutton_attrs} >
+							Volver a la lista			</a>
+</span>
+{END back_button}
+	 
+		{BEGIN cancel_button}
+<span data-itemtype="search_cancel" data-itemid="search_cancel" {$item_search_cancel} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" id="cancelButton{$id}" >
+							Cancelar			</a>
+</span>
+{END cancel_button}
+	</div>					</div>
+	</div>		
+{END below-grid_block}
+			</div>
+		{$footer}
+	{END body}
+	</body>
+</html>

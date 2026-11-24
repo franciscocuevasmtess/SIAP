@@ -1,0 +1,2 @@
+
+Runner.pages.PageSettings.addPageEvent('importar_marcaciones',Runner.pages.constants.PAGE_SEARCH,"afterPageReady",function(pageObj,proxy,pageid,inlineRow,inlineObject,row){$('#srchOpt_1_reg_reloj').hide();});

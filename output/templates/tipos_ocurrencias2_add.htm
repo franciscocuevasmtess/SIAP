@@ -1,0 +1,594 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+				<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pagetitle}</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<base href="{$projectPath}">
+		<link REL="stylesheet" href="styles/default.css?{$wizardBuildKey}" type="text/css">
+	{BEGIN rtlCSS}
+	<link REL="stylesheet" href="styles/defaultRTL.css?{$wizardBuildKey}" type="text/css">
+	{END rtlCSS}
+	{BEGIN styleCSSFiles}
+	<link REL="stylesheet" href="{$stylepath}" type="text/css">
+	{END styleCSSFiles}
+			
+	</head>
+
+	<body class="{$stylename} function-add" >
+	{BEGIN body}
+		{$header}
+		<style>
+			{$containerCss}
+		</style>
+		{$locking}
+		<div class="r-small-page" 
+			data-body-align="center"
+			data-body-width="standard"
+		>
+							{BEGIN top_block}
+<div class="r-form" data-location="top" id="form_top_{$pageid}" data-makeup="small" {$form_top} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="0"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="top_c1" data-pageid="{$pageid}"	{$cell_top_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		<h2 data-itemtype="add_header" data-itemid="add_header" {$item_add_header} data-pageid="{$pageid}" >{$pagetitlelabel public_tipos_ocurrencias2 add}</h2>
+	</div>					</div>
+	</div>		
+{END top_block}
+									{BEGIN above-grid_block}
+<div class="r-form" data-location="above-grid" id="form_above-grid_{$pageid}" data-makeup="small" {$form_above-grid} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="0"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="above-grid_c1" data-pageid="{$pageid}"	{$cell_above-grid_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		{BEGIN message_block}
+<div data-itemtype="add_message" data-itemid="add_message" {$item_add_message} data-pageid="{$pageid}" class="alert {$message_class}" role="alert">
+<h5>{$message}</h5>
+<div>
+{BEGIN message_back_button}
+		
+	<button class="btn btn-sm btn-default" {$backbutton_attrs}>Volver a la lista</button>
+	{END message_back_button}
+{BEGIN view_page_button}
+	<button class="btn btn-sm btn-default" {$view_page_button_attrs}>Ver</button>
+{END view_page_button}
+{BEGIN edit_page_button}
+	<button class="btn btn-sm btn-default" {$edit_page_button_attrs}>Editar</button>
+{END edit_page_button}
+</div>
+</div>
+{END message_block}	</div>					</div>
+	</div>		
+{END above-grid_block}
+									{BEGIN grid_block}
+
+
+
+
+ 
+	 
+												<table 
+	data-body-align="center"
+	data-location="grid" id="form_grid_{$pageid}" data-makeup="small" {$form_grid} data-pageid="{$pageid}" 
+	class="r-edit-form" cellpadding="0" cellspacing="0" 
+	{$grid_hiddenattr} 
+		data-form-width="2"
+		
+		data-v-width="4"
+	>
+	<tbody>
+										<tr {$row_grid_0} >
+										
+
+{BEGIN cellblock_grid_c}
+<td
+	{$cell_grid_c}
+	class=" r-ori-vert"
+	
+			
+	ocolspan="2"		data-cellId="grid_c" data-pageid="{$pageid}"
+		data-v-cell="4"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN tip_descripcion_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_descripcion}  r-vertical-field" 
+	data-signal-error-for="tip_descripcion{$id}" {$required_attr_tip_descripcion}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field" {$item_integrated_edit_field} data-pageid="{$pageid}" data-field="tip_descripcion" data-fieldname="tip_descripcion" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_descripcion}">
+		{BEGIN tip_descripcion_label}{$label public_tipos_ocurrencias2 tip_descripcion }{END tip_descripcion_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_descripcion_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_descripcion" {$tooltipAttr public_tipos_ocurrencias2 tip_descripcion } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_descripcion }		</div>
+	</div>
+</div>
+
+
+{END tip_descripcion_fieldblock}
+											
+{BEGIN tip_codigo_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_codigo}  r-vertical-field" 
+	data-signal-error-for="tip_codigo{$id}" {$required_attr_tip_codigo}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field4" {$item_integrated_edit_field4} data-pageid="{$pageid}" data-field="tip_codigo" data-fieldname="tip_codigo" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_codigo}">
+		{BEGIN tip_codigo_label}{$label public_tipos_ocurrencias2 tip_codigo }{END tip_codigo_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_codigo_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_codigo" {$tooltipAttr public_tipos_ocurrencias2 tip_codigo } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_codigo }		</div>
+	</div>
+</div>
+
+
+{END tip_codigo_fieldblock}
+											
+{BEGIN tip_cantidad_maxima_mes_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_cantidad_maxima_mes}  r-vertical-field" 
+	data-signal-error-for="tip_cantidad_maxima_mes{$id}" {$required_attr_tip_cantidad_maxima_mes}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field1" {$item_integrated_edit_field1} data-pageid="{$pageid}" data-field="tip_cantidad_maxima_mes" data-fieldname="tip_cantidad_maxima_mes" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_cantidad_maxima_mes}">
+		{BEGIN tip_cantidad_maxima_mes_label}{$label public_tipos_ocurrencias2 tip_cantidad_maxima_mes }{END tip_cantidad_maxima_mes_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_cantidad_maxima_mes_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_cantidad_maxima_mes" {$tooltipAttr public_tipos_ocurrencias2 tip_cantidad_maxima_mes } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_cantidad_maxima_mes }		</div>
+	</div>
+</div>
+
+
+{END tip_cantidad_maxima_mes_fieldblock}
+											
+{BEGIN tip_cantidad_maxima_anho_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_cantidad_maxima_anho}  r-vertical-field" 
+	data-signal-error-for="tip_cantidad_maxima_anho{$id}" {$required_attr_tip_cantidad_maxima_anho}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field2" {$item_integrated_edit_field2} data-pageid="{$pageid}" data-field="tip_cantidad_maxima_anho" data-fieldname="tip_cantidad_maxima_anho" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_cantidad_maxima_anho}">
+		{BEGIN tip_cantidad_maxima_anho_label}{$label public_tipos_ocurrencias2 tip_cantidad_maxima_anho }{END tip_cantidad_maxima_anho_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_cantidad_maxima_anho_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_cantidad_maxima_anho" {$tooltipAttr public_tipos_ocurrencias2 tip_cantidad_maxima_anho } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_cantidad_maxima_anho }		</div>
+	</div>
+</div>
+
+
+{END tip_cantidad_maxima_anho_fieldblock}
+											
+{BEGIN tip_dias_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_dias}  r-vertical-field" 
+	data-signal-error-for="tip_dias{$id}" {$required_attr_tip_dias}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field3" {$item_integrated_edit_field3} data-pageid="{$pageid}" data-field="tip_dias" data-fieldname="tip_dias" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_dias}">
+		{BEGIN tip_dias_label}{$label public_tipos_ocurrencias2 tip_dias }{END tip_dias_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_dias_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_dias" {$tooltipAttr public_tipos_ocurrencias2 tip_dias } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_dias }		</div>
+	</div>
+</div>
+
+
+{END tip_dias_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c}
+								</tr>
+	 
+	 
+														<tr {$row_grid_1} >
+										
+
+{BEGIN cellblock_grid_c4}
+<td
+	{$cell_grid_c4}
+	class=" r-ori-vert"
+	
+			data-single
+			
+			data-cellId="grid_c4" data-pageid="{$pageid}"
+		data-v-cell="2"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN tip_presentacion_cantidad_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_presentacion_cantidad}  r-vertical-field" 
+	data-signal-error-for="tip_presentacion_cantidad{$id}" {$required_attr_tip_presentacion_cantidad}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field10" {$item_integrated_edit_field10} data-pageid="{$pageid}" data-field="tip_presentacion_cantidad" data-fieldname="tip_presentacion_cantidad" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_presentacion_cantidad}">
+		{BEGIN tip_presentacion_cantidad_label}{$label public_tipos_ocurrencias2 tip_presentacion_cantidad }{END tip_presentacion_cantidad_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_presentacion_cantidad_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_presentacion_cantidad" {$tooltipAttr public_tipos_ocurrencias2 tip_presentacion_cantidad } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_presentacion_cantidad }		</div>
+	</div>
+</div>
+
+
+{END tip_presentacion_cantidad_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c4}
+			 
+																
+
+{BEGIN cellblock_grid_c5}
+<td
+	{$cell_grid_c5}
+	class=" r-ori-vert"
+	
+			data-single
+			
+			data-cellId="grid_c5" data-pageid="{$pageid}"
+		data-v-cell="2"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN tip_presentacion_referencia_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_presentacion_referencia}  r-vertical-field" 
+	data-signal-error-for="tip_presentacion_referencia{$id}" {$required_attr_tip_presentacion_referencia}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field13" {$item_integrated_edit_field13} data-pageid="{$pageid}" data-field="tip_presentacion_referencia" data-fieldname="tip_presentacion_referencia" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_presentacion_referencia}">
+		{BEGIN tip_presentacion_referencia_label}{$label public_tipos_ocurrencias2 tip_presentacion_referencia }{END tip_presentacion_referencia_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_presentacion_referencia_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_presentacion_referencia" {$tooltipAttr public_tipos_ocurrencias2 tip_presentacion_referencia } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_presentacion_referencia }		</div>
+	</div>
+</div>
+
+
+{END tip_presentacion_referencia_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c5}
+								</tr>
+	 
+	 
+														<tr {$row_grid_2} >
+										
+
+{BEGIN cellblock_grid_c6}
+<td
+	{$cell_grid_c6}
+	class=" r-ori-vert"
+	
+			data-single
+			
+			data-cellId="grid_c6" data-pageid="{$pageid}"
+		data-v-cell="2"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN tip_genero_permitido_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_genero_permitido}  r-vertical-field" 
+	data-signal-error-for="tip_genero_permitido{$id}" {$required_attr_tip_genero_permitido}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field14" {$item_integrated_edit_field14} data-pageid="{$pageid}" data-field="tip_genero_permitido" data-fieldname="tip_genero_permitido" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_genero_permitido}">
+		{BEGIN tip_genero_permitido_label}{$label public_tipos_ocurrencias2 tip_genero_permitido }{END tip_genero_permitido_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_genero_permitido_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_genero_permitido" {$tooltipAttr public_tipos_ocurrencias2 tip_genero_permitido } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_genero_permitido }		</div>
+	</div>
+</div>
+
+
+{END tip_genero_permitido_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c6}
+			 
+		
+							
+
+{BEGIN cellblock_grid_c7}
+<td
+	{$cell_grid_c7}
+	class=" r-ori-vert"
+	
+			data-single
+			
+			data-cellId="grid_c7" data-pageid="{$pageid}"
+		data-v-cell="2"
+		
+>
+	<div edit-form-cell class="clearfix">
+									</td>
+			{END cellblock_grid_c7}
+								</tr>
+	 
+	 
+														<tr {$row_grid_3} >
+										
+
+{BEGIN cellblock_grid_c3}
+<td
+	{$cell_grid_c3}
+	class=" r-ori-vert"
+	
+			
+	ocolspan="2"		data-cellId="grid_c3" data-pageid="{$pageid}"
+		data-v-cell="4"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN tip_horas_extras_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_horas_extras}  r-vertical-field" 
+	data-signal-error-for="tip_horas_extras{$id}" {$required_attr_tip_horas_extras}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field5" {$item_integrated_edit_field5} data-pageid="{$pageid}" data-field="tip_horas_extras" data-fieldname="tip_horas_extras" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_horas_extras}">
+		{BEGIN tip_horas_extras_label}{$label public_tipos_ocurrencias2 tip_horas_extras }{END tip_horas_extras_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_horas_extras_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_horas_extras" {$tooltipAttr public_tipos_ocurrencias2 tip_horas_extras } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_horas_extras }		</div>
+	</div>
+</div>
+
+
+{END tip_horas_extras_fieldblock}
+											
+{BEGIN tip_sin_horas_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_sin_horas}  r-vertical-field" 
+	data-signal-error-for="tip_sin_horas{$id}" {$required_attr_tip_sin_horas}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field6" {$item_integrated_edit_field6} data-pageid="{$pageid}" data-field="tip_sin_horas" data-fieldname="tip_sin_horas" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_sin_horas}">
+		{BEGIN tip_sin_horas_label}{$label public_tipos_ocurrencias2 tip_sin_horas }{END tip_sin_horas_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_sin_horas_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_sin_horas" {$tooltipAttr public_tipos_ocurrencias2 tip_sin_horas } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_sin_horas }		</div>
+	</div>
+</div>
+
+
+{END tip_sin_horas_fieldblock}
+											
+{BEGIN tip_llegada_tardia_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_llegada_tardia}  r-vertical-field" 
+	data-signal-error-for="tip_llegada_tardia{$id}" {$required_attr_tip_llegada_tardia}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field8" {$item_integrated_edit_field8} data-pageid="{$pageid}" data-field="tip_llegada_tardia" data-fieldname="tip_llegada_tardia" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_llegada_tardia}">
+		{BEGIN tip_llegada_tardia_label}{$label public_tipos_ocurrencias2 tip_llegada_tardia }{END tip_llegada_tardia_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_llegada_tardia_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_llegada_tardia" {$tooltipAttr public_tipos_ocurrencias2 tip_llegada_tardia } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_llegada_tardia }		</div>
+	</div>
+</div>
+
+
+{END tip_llegada_tardia_fieldblock}
+											
+{BEGIN tip_salida_temprana_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_salida_temprana}  r-vertical-field" 
+	data-signal-error-for="tip_salida_temprana{$id}" {$required_attr_tip_salida_temprana}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field9" {$item_integrated_edit_field9} data-pageid="{$pageid}" data-field="tip_salida_temprana" data-fieldname="tip_salida_temprana" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_salida_temprana}">
+		{BEGIN tip_salida_temprana_label}{$label public_tipos_ocurrencias2 tip_salida_temprana }{END tip_salida_temprana_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_salida_temprana_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_salida_temprana" {$tooltipAttr public_tipos_ocurrencias2 tip_salida_temprana } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_salida_temprana }		</div>
+	</div>
+</div>
+
+
+{END tip_salida_temprana_fieldblock}
+											
+{BEGIN tip_asistencia_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_asistencia}  r-vertical-field" 
+	data-signal-error-for="tip_asistencia{$id}" {$required_attr_tip_asistencia}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field7" {$item_integrated_edit_field7} data-pageid="{$pageid}" data-field="tip_asistencia" data-fieldname="tip_asistencia" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_asistencia}">
+		{BEGIN tip_asistencia_label}{$label public_tipos_ocurrencias2 tip_asistencia }{END tip_asistencia_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_asistencia_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_asistencia" {$tooltipAttr public_tipos_ocurrencias2 tip_asistencia } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_asistencia }		</div>
+	</div>
+</div>
+
+
+{END tip_asistencia_fieldblock}
+											
+{BEGIN tip_compensacion_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_compensacion}  r-vertical-field" 
+	data-signal-error-for="tip_compensacion{$id}" {$required_attr_tip_compensacion}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field11" {$item_integrated_edit_field11} data-pageid="{$pageid}" data-field="tip_compensacion" data-fieldname="tip_compensacion" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_compensacion}">
+		{BEGIN tip_compensacion_label}{$label public_tipos_ocurrencias2 tip_compensacion }{END tip_compensacion_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_compensacion_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_compensacion" {$tooltipAttr public_tipos_ocurrencias2 tip_compensacion } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_compensacion }		</div>
+	</div>
+</div>
+
+
+{END tip_compensacion_fieldblock}
+											
+{BEGIN tip_estado_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tip_estado}  r-vertical-field" 
+	data-signal-error-for="tip_estado{$id}" {$required_attr_tip_estado}
+	data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field12" {$item_integrated_edit_field12} data-pageid="{$pageid}" data-field="tip_estado" data-fieldname="tip_estado" >
+
+	<label class="r-edit-label control-label" for="{$labelfor_tip_estado}">
+		{BEGIN tip_estado_label}{$label public_tipos_ocurrencias2 tip_estado }{END tip_estado_label}
+		<span class="icon-required"></span>
+	</label>
+	<div class="r-edit-field">
+		{$tip_estado_editcontrol}	</div>
+	<div class="r-edit-tooltip" data-helpfor="tip_estado" {$tooltipAttr public_tipos_ocurrencias2 tip_estado } >
+		<div class="text-muted" >
+		{$tooltip public_tipos_ocurrencias2 tip_estado }		</div>
+	</div>
+</div>
+
+
+{END tip_estado_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c3}
+								</tr>
+			</tbody></table>
+{END grid_block}
+									{BEGIN below-grid_block}
+<div class="r-form" data-location="below-grid" id="form_below-grid_{$pageid}" data-makeup="small" {$form_below-grid} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="0"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="below-grid_c1" data-pageid="{$pageid}"	{$cell_below-grid_c1}
+	class="			col-md-12
+	">
+	 
+		<span data-itemtype="add_save" data-itemid="add_save" {$item_add_save} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-primary   
+	" {$savebutton_attrs} >
+							Guardar			</a>
+</span>
+	 
+		<span data-itemtype="add_reset" data-itemid="add_reset" {$item_add_reset} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" id="resetButton{$id}" >
+							Reiniciar			</a>
+</span>
+	 
+		{BEGIN back_button}
+<span data-itemtype="add_back_list" data-itemid="add_back_list" {$item_add_back_list} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" id="backButton{$id}" >
+							Volver a la lista			</a>
+</span>
+{END back_button}
+	 
+		{BEGIN cancel_button}
+<span data-itemtype="add_cancel" data-itemid="add_cancel" {$item_add_cancel} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" id="cancelButton{$id}" >
+							Cancelar			</a>
+</span>
+{END cancel_button}
+	</div>					</div>
+	</div>		
+{END below-grid_block}
+			</div>
+		{$footer}
+	{END body}
+	</body>
+</html>

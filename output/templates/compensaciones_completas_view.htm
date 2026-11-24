@@ -1,0 +1,355 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+				<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pagetitle}</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<base href="{$projectPath}">
+		<link REL="stylesheet" href="styles/default.css?{$wizardBuildKey}" type="text/css">
+	{BEGIN rtlCSS}
+	<link REL="stylesheet" href="styles/defaultRTL.css?{$wizardBuildKey}" type="text/css">
+	{END rtlCSS}
+	{BEGIN styleCSSFiles}
+	<link REL="stylesheet" href="{$stylepath}" type="text/css">
+	{END styleCSSFiles}
+			
+	</head>
+
+	<body class="{$stylename} function-view" >
+	{BEGIN body}
+		{$header}
+		<style>
+			{$containerCss}
+		</style>
+		{$locking}
+		<div class="r-small-page" 
+			data-body-align="center"
+			data-body-width="standard"
+		>
+							{BEGIN top_block}
+<div class="r-form" data-location="top" id="form_top_{$pageid}" data-makeup="small" {$form_top} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="top_c1" data-pageid="{$pageid}"	{$cell_top_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		<h2 data-itemtype="view_header" data-itemid="view_header" {$item_view_header} data-pageid="{$pageid}" >{$pagetitlelabel public_compensaciones_completas view}</h2>
+	</div>					</div>
+	</div>		
+{END top_block}
+									{BEGIN above-grid_block}
+<div class="r-form" data-location="above-grid" id="form_above-grid_{$pageid}" data-makeup="small" {$form_above-grid} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="above-grid_c1" data-pageid="{$pageid}"	{$cell_above-grid_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	</div>					</div>
+	</div>		
+{END above-grid_block}
+									{BEGIN grid_block}
+
+
+
+
+ 
+	 
+												<table 
+	data-body-align="center"
+	data-location="grid" id="form_grid_{$pageid}" data-makeup="small" {$form_grid} data-pageid="{$pageid}" 
+	class="r-edit-form" cellpadding="0" cellspacing="0" 
+	{$grid_hiddenattr} 
+		data-form-width="1"
+		
+		data-v-width="4"
+	>
+	<tbody>
+										<tr {$row_grid_0} >
+										
+
+{BEGIN cellblock_grid_c3}
+<td
+	{$cell_grid_c3}
+	class=" r-ori-vert"
+	
+				data-fullwidth
+		
+			data-cellId="grid_c3" data-pageid="{$pageid}"
+		data-v-cell="4"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN com_cod_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_cod}  r-vertical-field" data-fieldname="com_cod" data-signal-error-for="com_cod{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field" {$item_integrated_edit_field} data-pageid="{$pageid}" data-field="com_cod" data-fieldname="com_cod" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_com_cod}">
+		
+		{BEGIN com_cod_label}{$label public_compensaciones_completas com_cod }{END com_cod_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$com_cod_value}	</div>
+
+		
+</div>
+
+
+{END com_cod_fieldblock}
+											
+{BEGIN com_cod_personal_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_cod_personal}  r-vertical-field" data-fieldname="com_cod_personal" data-signal-error-for="com_cod_personal{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field1" {$item_integrated_edit_field1} data-pageid="{$pageid}" data-field="com_cod_personal" data-fieldname="com_cod_personal" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_com_cod_personal}">
+		
+		{BEGIN com_cod_personal_label}{$label public_compensaciones_completas com_cod_personal }{END com_cod_personal_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$com_cod_personal_value}	</div>
+
+		
+</div>
+
+
+{END com_cod_personal_fieldblock}
+											
+{BEGIN com_fecha_generacion_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_fecha_generacion}  r-vertical-field" data-fieldname="com_fecha_generacion" data-signal-error-for="com_fecha_generacion{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field2" {$item_integrated_edit_field2} data-pageid="{$pageid}" data-field="com_fecha_generacion" data-fieldname="com_fecha_generacion" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_com_fecha_generacion}">
+		
+		{BEGIN com_fecha_generacion_label}{$label public_compensaciones_completas com_fecha_generacion }{END com_fecha_generacion_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$com_fecha_generacion_value}	</div>
+
+		
+</div>
+
+
+{END com_fecha_generacion_fieldblock}
+											
+{BEGIN com_mes_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_mes}  r-vertical-field" data-fieldname="com_mes" data-signal-error-for="com_mes{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field3" {$item_integrated_edit_field3} data-pageid="{$pageid}" data-field="com_mes" data-fieldname="com_mes" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_com_mes}">
+		
+		{BEGIN com_mes_label}{$label public_compensaciones_completas com_mes }{END com_mes_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$com_mes_value}	</div>
+
+		
+</div>
+
+
+{END com_mes_fieldblock}
+											
+{BEGIN com_anio_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_anio}  r-vertical-field" data-fieldname="com_anio" data-signal-error-for="com_anio{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field4" {$item_integrated_edit_field4} data-pageid="{$pageid}" data-field="com_anio" data-fieldname="com_anio" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_com_anio}">
+		
+		{BEGIN com_anio_label}{$label public_compensaciones_completas com_anio }{END com_anio_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$com_anio_value}	</div>
+
+		
+</div>
+
+
+{END com_anio_fieldblock}
+											
+{BEGIN com_horas_a_compensar_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_horas_a_compensar}  r-vertical-field" data-fieldname="com_horas_a_compensar" data-signal-error-for="com_horas_a_compensar{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field5" {$item_integrated_edit_field5} data-pageid="{$pageid}" data-field="com_horas_a_compensar" data-fieldname="com_horas_a_compensar" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_com_horas_a_compensar}">
+		
+		{BEGIN com_horas_a_compensar_label}{$label public_compensaciones_completas com_horas_a_compensar }{END com_horas_a_compensar_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$com_horas_a_compensar_value}	</div>
+
+		
+</div>
+
+
+{END com_horas_a_compensar_fieldblock}
+											
+{BEGIN com_horas_compensadas_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_horas_compensadas}  r-vertical-field" data-fieldname="com_horas_compensadas" data-signal-error-for="com_horas_compensadas{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field6" {$item_integrated_edit_field6} data-pageid="{$pageid}" data-field="com_horas_compensadas" data-fieldname="com_horas_compensadas" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_com_horas_compensadas}">
+		
+		{BEGIN com_horas_compensadas_label}{$label public_compensaciones_completas com_horas_compensadas }{END com_horas_compensadas_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$com_horas_compensadas_value}	</div>
+
+		
+</div>
+
+
+{END com_horas_compensadas_fieldblock}
+											
+{BEGIN com_estado_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_estado}  r-vertical-field" data-fieldname="com_estado" data-signal-error-for="com_estado{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field7" {$item_integrated_edit_field7} data-pageid="{$pageid}" data-field="com_estado" data-fieldname="com_estado" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_com_estado}">
+		
+		{BEGIN com_estado_label}{$label public_compensaciones_completas com_estado }{END com_estado_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$com_estado_value}	</div>
+
+		
+</div>
+
+
+{END com_estado_fieldblock}
+											
+{BEGIN com_cod_ocurrencia_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_cod_ocurrencia}  r-vertical-field" data-fieldname="com_cod_ocurrencia" data-signal-error-for="com_cod_ocurrencia{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field8" {$item_integrated_edit_field8} data-pageid="{$pageid}" data-field="com_cod_ocurrencia" data-fieldname="com_cod_ocurrencia" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_com_cod_ocurrencia}">
+		
+		{BEGIN com_cod_ocurrencia_label}{$label public_compensaciones_completas com_cod_ocurrencia }{END com_cod_ocurrencia_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$com_cod_ocurrencia_value}	</div>
+
+		
+</div>
+
+
+{END com_cod_ocurrencia_fieldblock}
+											
+{BEGIN com_ultimo_dia_compensado_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_ultimo_dia_compensado}  r-vertical-field" data-fieldname="com_ultimo_dia_compensado" data-signal-error-for="com_ultimo_dia_compensado{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field9" {$item_integrated_edit_field9} data-pageid="{$pageid}" data-field="com_ultimo_dia_compensado" data-fieldname="com_ultimo_dia_compensado" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_com_ultimo_dia_compensado}">
+		
+		{BEGIN com_ultimo_dia_compensado_label}{$label public_compensaciones_completas com_ultimo_dia_compensado }{END com_ultimo_dia_compensado_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$com_ultimo_dia_compensado_value}	</div>
+
+		
+</div>
+
+
+{END com_ultimo_dia_compensado_fieldblock}
+											
+{BEGIN com_minutos_pendientes_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_com_minutos_pendientes}  r-vertical-field" data-fieldname="com_minutos_pendientes" data-signal-error-for="com_minutos_pendientes{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field10" {$item_integrated_edit_field10} data-pageid="{$pageid}" data-field="com_minutos_pendientes" data-fieldname="com_minutos_pendientes" data-compact >
+
+	
+	<label class="col-md-offset-3 col-md-6" for="{$labelfor_com_minutos_pendientes}">
+		
+		{BEGIN com_minutos_pendientes_label}{$label public_compensaciones_completas com_minutos_pendientes }{END com_minutos_pendientes_label}
+	</label>
+	<div class="col-md-offset-3 col-md-6" >
+		{$com_minutos_pendientes_value}	</div>
+
+		
+</div>
+
+
+{END com_minutos_pendientes_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c3}
+								</tr>
+			</tbody></table>
+{END grid_block}
+									{BEGIN below-grid_block}
+<div class="r-form" data-location="below-grid" id="form_below-grid_{$pageid}" data-makeup="small" {$form_below-grid} data-pageid="{$pageid}"
+		data-v-width="4"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="below-grid_c1" data-pageid="{$pageid}"	{$cell_below-grid_c1}
+	class="			col-md-6
+	">
+	 
+		{BEGIN back_button}
+<span data-itemtype="view_back_list" data-itemid="view_back_list" {$item_view_back_list} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$backbutton_attrs} >
+							Volver a la lista			</a>
+</span>
+{END back_button}
+	 
+		{BEGIN close_button}
+<span data-itemtype="view_close" data-itemid="view_close" {$item_view_close} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" href="#" {$closebutton_attrs} >
+							Cerrar ventana			</a>
+</span>
+{END close_button}
+	</div>			 
+				<div 
+	data-cellId="below-grid_c2" data-pageid="{$pageid}"	{$cell_below-grid_c2}
+	class="r-align-right r-ori-vert			col-md-6
+	">
+	 
+		<span data-itemtype="hamburger" data-itemid="hamburger" {$item_hamburger} data-pageid="{$pageid}" data-small data-button-item>
+</span>
+	</div>					</div>
+	</div>		
+{END below-grid_block}
+			</div>
+		{$footer}
+	{END body}
+	</body>
+</html>

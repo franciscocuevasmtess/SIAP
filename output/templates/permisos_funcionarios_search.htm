@@ -1,0 +1,1448 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+				<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pagetitle}</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<base href="{$projectPath}">
+		<link REL="stylesheet" href="styles/default.css?{$wizardBuildKey}" type="text/css">
+	{BEGIN rtlCSS}
+	<link REL="stylesheet" href="styles/defaultRTL.css?{$wizardBuildKey}" type="text/css">
+	{END rtlCSS}
+	{BEGIN styleCSSFiles}
+	<link REL="stylesheet" href="{$stylepath}" type="text/css">
+	{END styleCSSFiles}
+			
+	</head>
+
+	<body class="{$stylename} function-search" >
+	{BEGIN body}
+		{$header}
+		<style>
+			{$containerCss}
+		</style>
+		{$locking}
+		<div class="r-small-page" 
+			data-body-align="center"
+			data-body-width="standard"
+		>
+							{BEGIN top_block}
+<div class="r-form" data-location="top" id="form_top_{$pageid}" data-makeup="small" {$form_top} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="top_c1" data-pageid="{$pageid}"	{$cell_top_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		<h2 data-itemtype="search_header" data-itemid="search_header" {$item_search_header} data-pageid="{$pageid}" >{$pagetitlelabel rrhh_permisos_permisos_funcionarios search}</h2>
+	</div>					</div>
+	</div>		
+{END top_block}
+									{BEGIN above-grid_block}
+<div class="r-form" data-location="above-grid" id="form_above-grid_{$pageid}" data-makeup="small" {$form_above-grid} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="above-grid_c1" data-pageid="{$pageid}"	{$cell_above-grid_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	</div>					</div>
+	</div>		
+{END above-grid_block}
+									{BEGIN grid_block}
+
+
+
+
+ 
+	 
+												<table 
+	data-body-align="center"
+	data-location="grid" id="form_grid_{$pageid}" data-makeup="small" {$form_grid} data-pageid="{$pageid}" 
+	class="r-edit-form" cellpadding="0" cellspacing="0" 
+	{$grid_hiddenattr} 
+		data-form-width="1"
+		
+		data-v-width="6"
+	>
+	<tbody>
+										<tr {$row_grid_0} >
+										
+
+{BEGIN cellblock_grid_c3}
+<td
+	{$cell_grid_c3}
+	class=" r-ori-vert"
+	
+				data-fullwidth
+		
+			data-cellId="grid_c3" data-pageid="{$pageid}"
+		data-v-cell="6"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN id_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_id}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="id{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field" {$item_integrated_search_field} data-pageid="{$pageid}" data-field="id" data-fieldname="id" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_id}">
+		{$label rrhh_permisos_permisos_funcionarios id }	</label>
+	<div class="r-search-option">
+		{$searchtype_id}
+	</div>
+	<div class="r-search-field">
+		{$id_editcontrol}	</div>
+	<div class="r-search-field">
+		{$id_editcontrol1}
+	</div>
+	
+</div>
+
+{END id_fieldblock}
+											
+{BEGIN id_funcionario_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_id_funcionario}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="id_funcionario{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field1" {$item_integrated_search_field1} data-pageid="{$pageid}" data-field="id_funcionario" data-fieldname="id_funcionario" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_id_funcionario}">
+		{$label rrhh_permisos_permisos_funcionarios id_funcionario }	</label>
+	<div class="r-search-option">
+		{$searchtype_id_funcionario}
+	</div>
+	<div class="r-search-field">
+		{$id_funcionario_editcontrol}	</div>
+	<div class="r-search-field">
+		{$id_funcionario_editcontrol1}
+	</div>
+	
+</div>
+
+{END id_funcionario_fieldblock}
+											
+{BEGIN tipo_vinculacion_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_tipo_vinculacion}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="tipo_vinculacion{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field2" {$item_integrated_search_field2} data-pageid="{$pageid}" data-field="tipo_vinculacion" data-fieldname="tipo_vinculacion" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_tipo_vinculacion}">
+		{$label rrhh_permisos_permisos_funcionarios tipo_vinculacion }	</label>
+	<div class="r-search-option">
+		{$searchtype_tipo_vinculacion}
+	</div>
+	<div class="r-search-field">
+		{$tipo_vinculacion_editcontrol}	</div>
+	<div class="r-search-field">
+		{$tipo_vinculacion_editcontrol1}
+	</div>
+	
+</div>
+
+{END tipo_vinculacion_fieldblock}
+											
+{BEGIN dependencia_id_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_dependencia_id}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="dependencia_id{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field3" {$item_integrated_search_field3} data-pageid="{$pageid}" data-field="dependencia_id" data-fieldname="dependencia_id" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_dependencia_id}">
+		{$label rrhh_permisos_permisos_funcionarios dependencia_id }	</label>
+	<div class="r-search-option">
+		{$searchtype_dependencia_id}
+	</div>
+	<div class="r-search-field">
+		{$dependencia_id_editcontrol}	</div>
+	<div class="r-search-field">
+		{$dependencia_id_editcontrol1}
+	</div>
+	
+</div>
+
+{END dependencia_id_fieldblock}
+											
+{BEGIN fecha_desde_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_fecha_desde}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="fecha_desde{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field4" {$item_integrated_search_field4} data-pageid="{$pageid}" data-field="fecha_desde" data-fieldname="fecha_desde" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_fecha_desde}">
+		{$label rrhh_permisos_permisos_funcionarios fecha_desde }	</label>
+	<div class="r-search-option">
+		{$searchtype_fecha_desde}
+	</div>
+	<div class="r-search-field">
+		{$fecha_desde_editcontrol}	</div>
+	<div class="r-search-field">
+		{$fecha_desde_editcontrol1}
+	</div>
+	
+</div>
+
+{END fecha_desde_fieldblock}
+											
+{BEGIN hora_desde_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_hora_desde}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="hora_desde{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field5" {$item_integrated_search_field5} data-pageid="{$pageid}" data-field="hora_desde" data-fieldname="hora_desde" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_hora_desde}">
+		{$label rrhh_permisos_permisos_funcionarios hora_desde }	</label>
+	<div class="r-search-option">
+		{$searchtype_hora_desde}
+	</div>
+	<div class="r-search-field">
+		{$hora_desde_editcontrol}	</div>
+	<div class="r-search-field">
+		{$hora_desde_editcontrol1}
+	</div>
+	
+</div>
+
+{END hora_desde_fieldblock}
+											
+{BEGIN fecha_hasta_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_fecha_hasta}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="fecha_hasta{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field6" {$item_integrated_search_field6} data-pageid="{$pageid}" data-field="fecha_hasta" data-fieldname="fecha_hasta" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_fecha_hasta}">
+		{$label rrhh_permisos_permisos_funcionarios fecha_hasta }	</label>
+	<div class="r-search-option">
+		{$searchtype_fecha_hasta}
+	</div>
+	<div class="r-search-field">
+		{$fecha_hasta_editcontrol}	</div>
+	<div class="r-search-field">
+		{$fecha_hasta_editcontrol1}
+	</div>
+	
+</div>
+
+{END fecha_hasta_fieldblock}
+											
+{BEGIN hora_hasta_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_hora_hasta}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="hora_hasta{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field7" {$item_integrated_search_field7} data-pageid="{$pageid}" data-field="hora_hasta" data-fieldname="hora_hasta" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_hora_hasta}">
+		{$label rrhh_permisos_permisos_funcionarios hora_hasta }	</label>
+	<div class="r-search-option">
+		{$searchtype_hora_hasta}
+	</div>
+	<div class="r-search-field">
+		{$hora_hasta_editcontrol}	</div>
+	<div class="r-search-field">
+		{$hora_hasta_editcontrol1}
+	</div>
+	
+</div>
+
+{END hora_hasta_fieldblock}
+											
+{BEGIN motivo_id_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_motivo_id}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="motivo_id{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field8" {$item_integrated_search_field8} data-pageid="{$pageid}" data-field="motivo_id" data-fieldname="motivo_id" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_motivo_id}">
+		{$label rrhh_permisos_permisos_funcionarios motivo_id }	</label>
+	<div class="r-search-option">
+		{$searchtype_motivo_id}
+	</div>
+	<div class="r-search-field">
+		{$motivo_id_editcontrol}	</div>
+	<div class="r-search-field">
+		{$motivo_id_editcontrol1}
+	</div>
+	
+</div>
+
+{END motivo_id_fieldblock}
+											
+{BEGIN comision_servicios_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_comision_servicios}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="comision_servicios{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field9" {$item_integrated_search_field9} data-pageid="{$pageid}" data-field="comision_servicios" data-fieldname="comision_servicios" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_comision_servicios}">
+		{$label rrhh_permisos_permisos_funcionarios comision_servicios }	</label>
+	<div class="r-search-option">
+		{$searchtype_comision_servicios}
+	</div>
+	<div class="r-search-field">
+		{$comision_servicios_editcontrol}	</div>
+	<div class="r-search-field">
+		{$comision_servicios_editcontrol1}
+	</div>
+	
+</div>
+
+{END comision_servicios_fieldblock}
+											
+{BEGIN comision_servicios_descripcion_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_comision_servicios_descripcion}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="comision_servicios_descripcion{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field10" {$item_integrated_search_field10} data-pageid="{$pageid}" data-field="comision_servicios_descripcion" data-fieldname="comision_servicios_descripcion" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_comision_servicios_descripcion}">
+		{$label rrhh_permisos_permisos_funcionarios comision_servicios_descripcion }	</label>
+	<div class="r-search-option">
+		{$searchtype_comision_servicios_descripcion}
+	</div>
+	<div class="r-search-field">
+		{$comision_servicios_descripcion_editcontrol}	</div>
+	<div class="r-search-field">
+		{$comision_servicios_descripcion_editcontrol1}
+	</div>
+	
+</div>
+
+{END comision_servicios_descripcion_fieldblock}
+											
+{BEGIN observacion_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_observacion}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="observacion{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field11" {$item_integrated_search_field11} data-pageid="{$pageid}" data-field="observacion" data-fieldname="observacion" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_observacion}">
+		{$label rrhh_permisos_permisos_funcionarios observacion }	</label>
+	<div class="r-search-option">
+		{$searchtype_observacion}
+	</div>
+	<div class="r-search-field">
+		{$observacion_editcontrol}	</div>
+	<div class="r-search-field">
+		{$observacion_editcontrol1}
+	</div>
+	
+</div>
+
+{END observacion_fieldblock}
+											
+{BEGIN estado_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_estado}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="estado{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field12" {$item_integrated_search_field12} data-pageid="{$pageid}" data-field="estado" data-fieldname="estado" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_estado}">
+		{$label rrhh_permisos_permisos_funcionarios estado }	</label>
+	<div class="r-search-option">
+		{$searchtype_estado}
+	</div>
+	<div class="r-search-field">
+		{$estado_editcontrol}	</div>
+	<div class="r-search-field">
+		{$estado_editcontrol1}
+	</div>
+	
+</div>
+
+{END estado_fieldblock}
+											
+{BEGIN fecha_actualizacion_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_fecha_actualizacion}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="fecha_actualizacion{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field13" {$item_integrated_search_field13} data-pageid="{$pageid}" data-field="fecha_actualizacion" data-fieldname="fecha_actualizacion" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_fecha_actualizacion}">
+		{$label rrhh_permisos_permisos_funcionarios fecha_actualizacion }	</label>
+	<div class="r-search-option">
+		{$searchtype_fecha_actualizacion}
+	</div>
+	<div class="r-search-field">
+		{$fecha_actualizacion_editcontrol}	</div>
+	<div class="r-search-field">
+		{$fecha_actualizacion_editcontrol1}
+	</div>
+	
+</div>
+
+{END fecha_actualizacion_fieldblock}
+											
+{BEGIN archivo_adjunto_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_archivo_adjunto}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="archivo_adjunto{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field14" {$item_integrated_search_field14} data-pageid="{$pageid}" data-field="archivo_adjunto" data-fieldname="archivo_adjunto" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_archivo_adjunto}">
+		{$label rrhh_permisos_permisos_funcionarios archivo_adjunto }	</label>
+	<div class="r-search-option">
+		{$searchtype_archivo_adjunto}
+	</div>
+	<div class="r-search-field">
+		{$archivo_adjunto_editcontrol}	</div>
+	<div class="r-search-field">
+		{$archivo_adjunto_editcontrol1}
+	</div>
+	
+</div>
+
+{END archivo_adjunto_fieldblock}
+											
+{BEGIN solicitado_por_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_solicitado_por}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="solicitado_por{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field15" {$item_integrated_search_field15} data-pageid="{$pageid}" data-field="solicitado_por" data-fieldname="solicitado_por" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_solicitado_por}">
+		{$label rrhh_permisos_permisos_funcionarios solicitado_por }	</label>
+	<div class="r-search-option">
+		{$searchtype_solicitado_por}
+	</div>
+	<div class="r-search-field">
+		{$solicitado_por_editcontrol}	</div>
+	<div class="r-search-field">
+		{$solicitado_por_editcontrol1}
+	</div>
+	
+</div>
+
+{END solicitado_por_fieldblock}
+											
+{BEGIN fecha_solicitud_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_fecha_solicitud}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="fecha_solicitud{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field16" {$item_integrated_search_field16} data-pageid="{$pageid}" data-field="fecha_solicitud" data-fieldname="fecha_solicitud" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_fecha_solicitud}">
+		{$label rrhh_permisos_permisos_funcionarios fecha_solicitud }	</label>
+	<div class="r-search-option">
+		{$searchtype_fecha_solicitud}
+	</div>
+	<div class="r-search-field">
+		{$fecha_solicitud_editcontrol}	</div>
+	<div class="r-search-field">
+		{$fecha_solicitud_editcontrol1}
+	</div>
+	
+</div>
+
+{END fecha_solicitud_fieldblock}
+											
+{BEGIN fecha_decision_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_fecha_decision}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="fecha_decision{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field17" {$item_integrated_search_field17} data-pageid="{$pageid}" data-field="fecha_decision" data-fieldname="fecha_decision" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_fecha_decision}">
+		{$label rrhh_permisos_permisos_funcionarios fecha_decision }	</label>
+	<div class="r-search-option">
+		{$searchtype_fecha_decision}
+	</div>
+	<div class="r-search-field">
+		{$fecha_decision_editcontrol}	</div>
+	<div class="r-search-field">
+		{$fecha_decision_editcontrol1}
+	</div>
+	
+</div>
+
+{END fecha_decision_fieldblock}
+											
+{BEGIN decidido_por_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_decidido_por}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="decidido_por{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field18" {$item_integrated_search_field18} data-pageid="{$pageid}" data-field="decidido_por" data-fieldname="decidido_por" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_decidido_por}">
+		{$label rrhh_permisos_permisos_funcionarios decidido_por }	</label>
+	<div class="r-search-option">
+		{$searchtype_decidido_por}
+	</div>
+	<div class="r-search-field">
+		{$decidido_por_editcontrol}	</div>
+	<div class="r-search-field">
+		{$decidido_por_editcontrol1}
+	</div>
+	
+</div>
+
+{END decidido_por_fieldblock}
+											
+{BEGIN resultado_decision_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_resultado_decision}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="resultado_decision{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field19" {$item_integrated_search_field19} data-pageid="{$pageid}" data-field="resultado_decision" data-fieldname="resultado_decision" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_resultado_decision}">
+		{$label rrhh_permisos_permisos_funcionarios resultado_decision }	</label>
+	<div class="r-search-option">
+		{$searchtype_resultado_decision}
+	</div>
+	<div class="r-search-field">
+		{$resultado_decision_editcontrol}	</div>
+	<div class="r-search-field">
+		{$resultado_decision_editcontrol1}
+	</div>
+	
+</div>
+
+{END resultado_decision_fieldblock}
+											
+{BEGIN horas_compensar_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_horas_compensar}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="horas_compensar{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field20" {$item_integrated_search_field20} data-pageid="{$pageid}" data-field="horas_compensar" data-fieldname="horas_compensar" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_horas_compensar}">
+		{$label rrhh_permisos_permisos_funcionarios horas_compensar }	</label>
+	<div class="r-search-option">
+		{$searchtype_horas_compensar}
+	</div>
+	<div class="r-search-field">
+		{$horas_compensar_editcontrol}	</div>
+	<div class="r-search-field">
+		{$horas_compensar_editcontrol1}
+	</div>
+	
+</div>
+
+{END horas_compensar_fieldblock}
+											
+{BEGIN acompensar_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_acompensar}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="acompensar{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field21" {$item_integrated_search_field21} data-pageid="{$pageid}" data-field="acompensar" data-fieldname="acompensar" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_acompensar}">
+		{$label rrhh_permisos_permisos_funcionarios acompensar }	</label>
+	<div class="r-search-option">
+		{$searchtype_acompensar}
+	</div>
+	<div class="r-search-field">
+		{$acompensar_editcontrol}	</div>
+	<div class="r-search-field">
+		{$acompensar_editcontrol1}
+	</div>
+	
+</div>
+
+{END acompensar_fieldblock}
+											
+{BEGIN rrhh_decidido_por_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_rrhh_decidido_por}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="rrhh_decidido_por{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field22" {$item_integrated_search_field22} data-pageid="{$pageid}" data-field="rrhh_decidido_por" data-fieldname="rrhh_decidido_por" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_rrhh_decidido_por}">
+		{$label rrhh_permisos_permisos_funcionarios rrhh_decidido_por }	</label>
+	<div class="r-search-option">
+		{$searchtype_rrhh_decidido_por}
+	</div>
+	<div class="r-search-field">
+		{$rrhh_decidido_por_editcontrol}	</div>
+	<div class="r-search-field">
+		{$rrhh_decidido_por_editcontrol1}
+	</div>
+	
+</div>
+
+{END rrhh_decidido_por_fieldblock}
+											
+{BEGIN rrhh_fecha_decision_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_rrhh_fecha_decision}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="rrhh_fecha_decision{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field23" {$item_integrated_search_field23} data-pageid="{$pageid}" data-field="rrhh_fecha_decision" data-fieldname="rrhh_fecha_decision" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_rrhh_fecha_decision}">
+		{$label rrhh_permisos_permisos_funcionarios rrhh_fecha_decision }	</label>
+	<div class="r-search-option">
+		{$searchtype_rrhh_fecha_decision}
+	</div>
+	<div class="r-search-field">
+		{$rrhh_fecha_decision_editcontrol}	</div>
+	<div class="r-search-field">
+		{$rrhh_fecha_decision_editcontrol1}
+	</div>
+	
+</div>
+
+{END rrhh_fecha_decision_fieldblock}
+											
+{BEGIN rrhh_resultado_decision_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_rrhh_resultado_decision}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="rrhh_resultado_decision{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field24" {$item_integrated_search_field24} data-pageid="{$pageid}" data-field="rrhh_resultado_decision" data-fieldname="rrhh_resultado_decision" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_rrhh_resultado_decision}">
+		{$label rrhh_permisos_permisos_funcionarios rrhh_resultado_decision }	</label>
+	<div class="r-search-option">
+		{$searchtype_rrhh_resultado_decision}
+	</div>
+	<div class="r-search-field">
+		{$rrhh_resultado_decision_editcontrol}	</div>
+	<div class="r-search-field">
+		{$rrhh_resultado_decision_editcontrol1}
+	</div>
+	
+</div>
+
+{END rrhh_resultado_decision_fieldblock}
+											
+{BEGIN rrhh_motivo_rechazo_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_rrhh_motivo_rechazo}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="rrhh_motivo_rechazo{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field25" {$item_integrated_search_field25} data-pageid="{$pageid}" data-field="rrhh_motivo_rechazo" data-fieldname="rrhh_motivo_rechazo" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_rrhh_motivo_rechazo}">
+		{$label rrhh_permisos_permisos_funcionarios rrhh_motivo_rechazo }	</label>
+	<div class="r-search-option">
+		{$searchtype_rrhh_motivo_rechazo}
+	</div>
+	<div class="r-search-field">
+		{$rrhh_motivo_rechazo_editcontrol}	</div>
+	<div class="r-search-field">
+		{$rrhh_motivo_rechazo_editcontrol1}
+	</div>
+	
+</div>
+
+{END rrhh_motivo_rechazo_fieldblock}
+											
+{BEGIN nombre_completo_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_nombre_completo}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="nombre_completo{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field26" {$item_integrated_search_field26} data-pageid="{$pageid}" data-field="nombre_completo" data-fieldname="nombre_completo" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_nombre_completo}">
+		{$label rrhh_permisos_permisos_funcionarios nombre_completo }	</label>
+	<div class="r-search-option">
+		{$searchtype_nombre_completo}
+	</div>
+	<div class="r-search-field">
+		{$nombre_completo_editcontrol}	</div>
+	<div class="r-search-field">
+		{$nombre_completo_editcontrol1}
+	</div>
+	
+</div>
+
+{END nombre_completo_fieldblock}
+											
+{BEGIN descripcion_tipo_funcionario_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_descripcion_tipo_funcionario}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="descripcion_tipo_funcionario{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field27" {$item_integrated_search_field27} data-pageid="{$pageid}" data-field="descripcion_tipo_funcionario" data-fieldname="descripcion_tipo_funcionario" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_descripcion_tipo_funcionario}">
+		{$label rrhh_permisos_permisos_funcionarios descripcion_tipo_funcionario }	</label>
+	<div class="r-search-option">
+		{$searchtype_descripcion_tipo_funcionario}
+	</div>
+	<div class="r-search-field">
+		{$descripcion_tipo_funcionario_editcontrol}	</div>
+	<div class="r-search-field">
+		{$descripcion_tipo_funcionario_editcontrol1}
+	</div>
+	
+</div>
+
+{END descripcion_tipo_funcionario_fieldblock}
+											
+{BEGIN descripcion_dependencia_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_descripcion_dependencia}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="descripcion_dependencia{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field28" {$item_integrated_search_field28} data-pageid="{$pageid}" data-field="descripcion_dependencia" data-fieldname="descripcion_dependencia" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_descripcion_dependencia}">
+		{$label rrhh_permisos_permisos_funcionarios descripcion_dependencia }	</label>
+	<div class="r-search-option">
+		{$searchtype_descripcion_dependencia}
+	</div>
+	<div class="r-search-field">
+		{$descripcion_dependencia_editcontrol}	</div>
+	<div class="r-search-field">
+		{$descripcion_dependencia_editcontrol1}
+	</div>
+	
+</div>
+
+{END descripcion_dependencia_fieldblock}
+											
+{BEGIN motivo_id_descripcion_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_motivo_id_descripcion}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="motivo_id_descripcion{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field29" {$item_integrated_search_field29} data-pageid="{$pageid}" data-field="motivo_id_descripcion" data-fieldname="motivo_id_descripcion" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_motivo_id_descripcion}">
+		{$label rrhh_permisos_permisos_funcionarios motivo_id_descripcion }	</label>
+	<div class="r-search-option">
+		{$searchtype_motivo_id_descripcion}
+	</div>
+	<div class="r-search-field">
+		{$motivo_id_descripcion_editcontrol}	</div>
+	<div class="r-search-field">
+		{$motivo_id_descripcion_editcontrol1}
+	</div>
+	
+</div>
+
+{END motivo_id_descripcion_fieldblock}
+											
+{BEGIN decidido_por_nombre_completo_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_decidido_por_nombre_completo}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="decidido_por_nombre_completo{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field30" {$item_integrated_search_field30} data-pageid="{$pageid}" data-field="decidido_por_nombre_completo" data-fieldname="decidido_por_nombre_completo" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_decidido_por_nombre_completo}">
+		{$label rrhh_permisos_permisos_funcionarios decidido_por_nombre_completo }	</label>
+	<div class="r-search-option">
+		{$searchtype_decidido_por_nombre_completo}
+	</div>
+	<div class="r-search-field">
+		{$decidido_por_nombre_completo_editcontrol}	</div>
+	<div class="r-search-field">
+		{$decidido_por_nombre_completo_editcontrol1}
+	</div>
+	
+</div>
+
+{END decidido_por_nombre_completo_fieldblock}
+											
+{BEGIN fecha_decision2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_fecha_decision2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="fecha_decision2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field31" {$item_integrated_search_field31} data-pageid="{$pageid}" data-field="fecha_decision2" data-fieldname="fecha_decision2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_fecha_decision2}">
+		{$label rrhh_permisos_permisos_funcionarios fecha_decision2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_fecha_decision2}
+	</div>
+	<div class="r-search-field">
+		{$fecha_decision2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$fecha_decision2_editcontrol1}
+	</div>
+	
+</div>
+
+{END fecha_decision2_fieldblock}
+											
+{BEGIN resultado_decision2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_resultado_decision2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="resultado_decision2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field32" {$item_integrated_search_field32} data-pageid="{$pageid}" data-field="resultado_decision2" data-fieldname="resultado_decision2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_resultado_decision2}">
+		{$label rrhh_permisos_permisos_funcionarios resultado_decision2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_resultado_decision2}
+	</div>
+	<div class="r-search-field">
+		{$resultado_decision2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$resultado_decision2_editcontrol1}
+	</div>
+	
+</div>
+
+{END resultado_decision2_fieldblock}
+											
+{BEGIN per_ci_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_per_ci}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="per_ci{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field33" {$item_integrated_search_field33} data-pageid="{$pageid}" data-field="per_ci" data-fieldname="per_ci" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_per_ci}">
+		{$label rrhh_permisos_permisos_funcionarios per_ci }	</label>
+	<div class="r-search-option">
+		{$searchtype_per_ci}
+	</div>
+	<div class="r-search-field">
+		{$per_ci_editcontrol}	</div>
+	<div class="r-search-field">
+		{$per_ci_editcontrol1}
+	</div>
+	
+</div>
+
+{END per_ci_fieldblock}
+											
+{BEGIN ocu_sin_horas_extras_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_sin_horas_extras}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_sin_horas_extras{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field34" {$item_integrated_search_field34} data-pageid="{$pageid}" data-field="ocu_sin_horas_extras" data-fieldname="ocu_sin_horas_extras" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_sin_horas_extras}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_sin_horas_extras }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_sin_horas_extras}
+	</div>
+	<div class="r-search-field">
+		{$ocu_sin_horas_extras_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_sin_horas_extras_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_sin_horas_extras_fieldblock}
+											
+{BEGIN ocu_asueto_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_asueto}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_asueto{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field35" {$item_integrated_search_field35} data-pageid="{$pageid}" data-field="ocu_asueto" data-fieldname="ocu_asueto" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_asueto}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_asueto }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_asueto}
+	</div>
+	<div class="r-search-field">
+		{$ocu_asueto_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_asueto_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_asueto_fieldblock}
+											
+{BEGIN ocu_compensar_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_compensar}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_compensar{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field36" {$item_integrated_search_field36} data-pageid="{$pageid}" data-field="ocu_compensar" data-fieldname="ocu_compensar" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_compensar}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_compensar }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_compensar}
+	</div>
+	<div class="r-search-field">
+		{$ocu_compensar_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_compensar_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_compensar_fieldblock}
+											
+{BEGIN ocu_horas_compensacion_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_horas_compensacion}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_horas_compensacion{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field37" {$item_integrated_search_field37} data-pageid="{$pageid}" data-field="ocu_horas_compensacion" data-fieldname="ocu_horas_compensacion" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_horas_compensacion}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_horas_compensacion }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_horas_compensacion}
+	</div>
+	<div class="r-search-field">
+		{$ocu_horas_compensacion_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_horas_compensacion_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_horas_compensacion_fieldblock}
+											
+{BEGIN ocu_compensa_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_compensa}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_compensa{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field38" {$item_integrated_search_field38} data-pageid="{$pageid}" data-field="ocu_compensa" data-fieldname="ocu_compensa" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_compensa}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_compensa }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_compensa}
+	</div>
+	<div class="r-search-field">
+		{$ocu_compensa_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_compensa_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_compensa_fieldblock}
+											
+{BEGIN ocu_dia_completo_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_dia_completo}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_dia_completo{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field39" {$item_integrated_search_field39} data-pageid="{$pageid}" data-field="ocu_dia_completo" data-fieldname="ocu_dia_completo" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_dia_completo}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_dia_completo }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_dia_completo}
+	</div>
+	<div class="r-search-field">
+		{$ocu_dia_completo_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_dia_completo_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_dia_completo_fieldblock}
+											
+{BEGIN ocu_horas_estaticas_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_horas_estaticas}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_horas_estaticas{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field40" {$item_integrated_search_field40} data-pageid="{$pageid}" data-field="ocu_horas_estaticas" data-fieldname="ocu_horas_estaticas" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_horas_estaticas}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_horas_estaticas }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_horas_estaticas}
+	</div>
+	<div class="r-search-field">
+		{$ocu_horas_estaticas_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_horas_estaticas_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_horas_estaticas_fieldblock}
+											
+{BEGIN ocu_horas_extras_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_horas_extras}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_horas_extras{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field41" {$item_integrated_search_field41} data-pageid="{$pageid}" data-field="ocu_horas_extras" data-fieldname="ocu_horas_extras" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_horas_extras}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_horas_extras }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_horas_extras}
+	</div>
+	<div class="r-search-field">
+		{$ocu_horas_extras_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_horas_extras_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_horas_extras_fieldblock}
+											
+{BEGIN ocu_horas_adicionales_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_horas_adicionales}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_horas_adicionales{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field42" {$item_integrated_search_field42} data-pageid="{$pageid}" data-field="ocu_horas_adicionales" data-fieldname="ocu_horas_adicionales" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_horas_adicionales}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_horas_adicionales }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_horas_adicionales}
+	</div>
+	<div class="r-search-field">
+		{$ocu_horas_adicionales_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_horas_adicionales_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_horas_adicionales_fieldblock}
+											
+{BEGIN ocu_horas_adicionales_100_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_horas_adicionales_100}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_horas_adicionales_100{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field43" {$item_integrated_search_field43} data-pageid="{$pageid}" data-field="ocu_horas_adicionales_100" data-fieldname="ocu_horas_adicionales_100" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_horas_adicionales_100}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_horas_adicionales_100 }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_horas_adicionales_100}
+	</div>
+	<div class="r-search-field">
+		{$ocu_horas_adicionales_100_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_horas_adicionales_100_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_horas_adicionales_100_fieldblock}
+											
+{BEGIN fecha_solicitud2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_fecha_solicitud2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="fecha_solicitud2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field44" {$item_integrated_search_field44} data-pageid="{$pageid}" data-field="fecha_solicitud2" data-fieldname="fecha_solicitud2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_fecha_solicitud2}">
+		{$label rrhh_permisos_permisos_funcionarios fecha_solicitud2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_fecha_solicitud2}
+	</div>
+	<div class="r-search-field">
+		{$fecha_solicitud2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$fecha_solicitud2_editcontrol1}
+	</div>
+	
+</div>
+
+{END fecha_solicitud2_fieldblock}
+											
+{BEGIN ocu_sin_horas_extras2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_sin_horas_extras2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_sin_horas_extras2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field45" {$item_integrated_search_field45} data-pageid="{$pageid}" data-field="ocu_sin_horas_extras2" data-fieldname="ocu_sin_horas_extras2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_sin_horas_extras2}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_sin_horas_extras2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_sin_horas_extras2}
+	</div>
+	<div class="r-search-field">
+		{$ocu_sin_horas_extras2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_sin_horas_extras2_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_sin_horas_extras2_fieldblock}
+											
+{BEGIN ocu_compensar2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_compensar2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_compensar2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field46" {$item_integrated_search_field46} data-pageid="{$pageid}" data-field="ocu_compensar2" data-fieldname="ocu_compensar2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_compensar2}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_compensar2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_compensar2}
+	</div>
+	<div class="r-search-field">
+		{$ocu_compensar2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_compensar2_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_compensar2_fieldblock}
+											
+{BEGIN ocu_compensa2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_compensa2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_compensa2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field47" {$item_integrated_search_field47} data-pageid="{$pageid}" data-field="ocu_compensa2" data-fieldname="ocu_compensa2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_compensa2}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_compensa2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_compensa2}
+	</div>
+	<div class="r-search-field">
+		{$ocu_compensa2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_compensa2_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_compensa2_fieldblock}
+											
+{BEGIN ocu_asueto2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_asueto2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_asueto2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field48" {$item_integrated_search_field48} data-pageid="{$pageid}" data-field="ocu_asueto2" data-fieldname="ocu_asueto2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_asueto2}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_asueto2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_asueto2}
+	</div>
+	<div class="r-search-field">
+		{$ocu_asueto2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_asueto2_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_asueto2_fieldblock}
+											
+{BEGIN ocu_dia_completo2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_dia_completo2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_dia_completo2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field49" {$item_integrated_search_field49} data-pageid="{$pageid}" data-field="ocu_dia_completo2" data-fieldname="ocu_dia_completo2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_dia_completo2}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_dia_completo2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_dia_completo2}
+	</div>
+	<div class="r-search-field">
+		{$ocu_dia_completo2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_dia_completo2_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_dia_completo2_fieldblock}
+											
+{BEGIN ocu_horas_estaticas2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_horas_estaticas2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_horas_estaticas2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field50" {$item_integrated_search_field50} data-pageid="{$pageid}" data-field="ocu_horas_estaticas2" data-fieldname="ocu_horas_estaticas2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_horas_estaticas2}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_horas_estaticas2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_horas_estaticas2}
+	</div>
+	<div class="r-search-field">
+		{$ocu_horas_estaticas2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_horas_estaticas2_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_horas_estaticas2_fieldblock}
+											
+{BEGIN ocu_horas_extras2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_horas_extras2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_horas_extras2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field51" {$item_integrated_search_field51} data-pageid="{$pageid}" data-field="ocu_horas_extras2" data-fieldname="ocu_horas_extras2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_horas_extras2}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_horas_extras2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_horas_extras2}
+	</div>
+	<div class="r-search-field">
+		{$ocu_horas_extras2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_horas_extras2_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_horas_extras2_fieldblock}
+											
+{BEGIN ocu_horas_adicionales2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_horas_adicionales2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_horas_adicionales2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field52" {$item_integrated_search_field52} data-pageid="{$pageid}" data-field="ocu_horas_adicionales2" data-fieldname="ocu_horas_adicionales2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_horas_adicionales2}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_horas_adicionales2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_horas_adicionales2}
+	</div>
+	<div class="r-search-field">
+		{$ocu_horas_adicionales2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_horas_adicionales2_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_horas_adicionales2_fieldblock}
+											
+{BEGIN ocu_horas_adicionales_1002_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_horas_adicionales_1002}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_horas_adicionales_1002{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field53" {$item_integrated_search_field53} data-pageid="{$pageid}" data-field="ocu_horas_adicionales_1002" data-fieldname="ocu_horas_adicionales_1002" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_horas_adicionales_1002}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_horas_adicionales_1002 }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_horas_adicionales_1002}
+	</div>
+	<div class="r-search-field">
+		{$ocu_horas_adicionales_1002_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_horas_adicionales_1002_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_horas_adicionales_1002_fieldblock}
+											
+{BEGIN ocu_horas_compensacion2_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_ocu_horas_compensacion2}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="ocu_horas_compensacion2{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field54" {$item_integrated_search_field54} data-pageid="{$pageid}" data-field="ocu_horas_compensacion2" data-fieldname="ocu_horas_compensacion2" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_ocu_horas_compensacion2}">
+		{$label rrhh_permisos_permisos_funcionarios ocu_horas_compensacion2 }	</label>
+	<div class="r-search-option">
+		{$searchtype_ocu_horas_compensacion2}
+	</div>
+	<div class="r-search-field">
+		{$ocu_horas_compensacion2_editcontrol}	</div>
+	<div class="r-search-field">
+		{$ocu_horas_compensacion2_editcontrol1}
+	</div>
+	
+</div>
+
+{END ocu_horas_compensacion2_fieldblock}
+											
+{BEGIN antiguedad_laboral_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_antiguedad_laboral}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="antiguedad_laboral{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field55" {$item_integrated_search_field55} data-pageid="{$pageid}" data-field="antiguedad_laboral" data-fieldname="antiguedad_laboral" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_antiguedad_laboral}">
+		{$label rrhh_permisos_permisos_funcionarios antiguedad_laboral }	</label>
+	<div class="r-search-option">
+		{$searchtype_antiguedad_laboral}
+	</div>
+	<div class="r-search-field">
+		{$antiguedad_laboral_editcontrol}	</div>
+	<div class="r-search-field">
+		{$antiguedad_laboral_editcontrol1}
+	</div>
+	
+</div>
+
+{END antiguedad_laboral_fieldblock}
+											
+{BEGIN car_descri_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_car_descri}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="car_descri{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field56" {$item_integrated_search_field56} data-pageid="{$pageid}" data-field="car_descri" data-fieldname="car_descri" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_car_descri}">
+		{$label rrhh_permisos_permisos_funcionarios car_descri }	</label>
+	<div class="r-search-option">
+		{$searchtype_car_descri}
+	</div>
+	<div class="r-search-field">
+		{$car_descri_editcontrol}	</div>
+	<div class="r-search-field">
+		{$car_descri_editcontrol1}
+	</div>
+	
+</div>
+
+{END car_descri_fieldblock}
+											
+{BEGIN sed_descripcion_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_sed_descripcion}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="sed_descripcion{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field57" {$item_integrated_search_field57} data-pageid="{$pageid}" data-field="sed_descripcion" data-fieldname="sed_descripcion" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_sed_descripcion}">
+		{$label rrhh_permisos_permisos_funcionarios sed_descripcion }	</label>
+	<div class="r-search-option">
+		{$searchtype_sed_descripcion}
+	</div>
+	<div class="r-search-field">
+		{$sed_descripcion_editcontrol}	</div>
+	<div class="r-search-field">
+		{$sed_descripcion_editcontrol1}
+	</div>
+	
+</div>
+
+{END sed_descripcion_fieldblock}
+											
+{BEGIN cantidad_permisos_mes_fieldblock}
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_cantidad_permisos_mes}  r-horizontal-field form-horizontal" 	
+	data-signal-error-for="cantidad_permisos_mes{$id}" 
+	data-itemtype="integrated_search_field" data-itemid="integrated_search_field58" {$item_integrated_search_field58} data-pageid="{$pageid}" data-field="cantidad_permisos_mes" data-fieldname="cantidad_permisos_mes" >
+
+
+	<label class="r-search-label control-label" for="{$labelfor_cantidad_permisos_mes}">
+		{$label rrhh_permisos_permisos_funcionarios cantidad_permisos_mes }	</label>
+	<div class="r-search-option">
+		{$searchtype_cantidad_permisos_mes}
+	</div>
+	<div class="r-search-field">
+		{$cantidad_permisos_mes_editcontrol}	</div>
+	<div class="r-search-field">
+		{$cantidad_permisos_mes_editcontrol1}
+	</div>
+	
+</div>
+
+{END cantidad_permisos_mes_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c3}
+								</tr>
+			</tbody></table>
+{END grid_block}
+									{BEGIN below-grid_block}
+<div class="r-form" data-location="below-grid" id="form_below-grid_{$pageid}" data-makeup="small" {$form_below-grid} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="1"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="below-grid_c1" data-pageid="{$pageid}"	{$cell_below-grid_c1}
+	class="			col-md-12
+	">
+	 
+		<span data-itemtype="search_search" data-itemid="search_search" {$item_search_search} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-primary   
+	" {$searchbutton_attrs} data-page=undefined >
+							Buscar			</a>
+</span>
+	 
+		<span data-itemtype="search_reset" data-itemid="search_reset" {$item_search_reset} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$resetbutton_attrs} >
+							Reiniciar			</a>
+</span>
+	 
+		{BEGIN back_button}
+<span data-itemtype="search_back_list" data-itemid="search_back_list" {$item_search_back_list} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$backbutton_attrs} >
+							Volver a la lista			</a>
+</span>
+{END back_button}
+	 
+		{BEGIN cancel_button}
+<span data-itemtype="search_cancel" data-itemid="search_cancel" {$item_search_cancel} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" id="cancelButton{$id}" >
+							Cancelar			</a>
+</span>
+{END cancel_button}
+	</div>					</div>
+	</div>		
+{END below-grid_block}
+			</div>
+		{$footer}
+	{END body}
+	</body>
+</html>

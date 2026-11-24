@@ -1,0 +1,2 @@
+
+Runner.pages.PageSettings.addPageEvent('contratos',Runner.pages.constants.PAGE_LIST,"afterPageReady",function(pageObj,proxy,pageid,inlineRow,inlineObject,row){$.fn.modal.Constructor.prototype.enforceFocus=function(){};$.fn.select2.defaults.set("theme","bootstrap");});Runner.pages.PageSettings.addPageEvent('contratos',Runner.pages.constants.PAGE_ADD,"afterPageReady",function(pageObj,proxy,pageid,inlineRow,inlineObject,row){$("#value_con_cod_personal_"+pageid).select2({tags:false,placeholder:'Seleccionar Funcionario',allowClear:true,multiple:false,language:'es'});;});

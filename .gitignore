@@ -1,0 +1,8 @@
+plugins/
+libs/
+fonts/
+images/
+styles/
+templates_c/
+*.zip
+*.rar

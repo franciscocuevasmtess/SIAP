@@ -1,0 +1,2 @@
+
+Runner.pages.PageSettings.addPageEvent('public.observaciones_comisionamiento',Runner.pages.constants.PAGE_ADD,"afterPageReady",function(pageObj,proxy,pageid,inlineRow,inlineObject,row){$.fn.select2.defaults.set("theme","bootstrap");$('#value_obs_funcionario_'+pageid).select2({tags:false,placeholder:'Seleccionar Personal',allowClear:true,multiple:false,language:"es",});;});

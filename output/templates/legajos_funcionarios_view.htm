@@ -1,0 +1,538 @@
+<!doctype html>
+<html  {$html_attrs}>
+	<head>
+				<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{$pagetitle}</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<base href="{$projectPath}">
+		<link REL="stylesheet" href="styles/default.css?{$wizardBuildKey}" type="text/css">
+	{BEGIN rtlCSS}
+	<link REL="stylesheet" href="styles/defaultRTL.css?{$wizardBuildKey}" type="text/css">
+	{END rtlCSS}
+	{BEGIN styleCSSFiles}
+	<link REL="stylesheet" href="{$stylepath}" type="text/css">
+	{END styleCSSFiles}
+			
+	</head>
+
+	<body class="{$stylename} function-view" >
+	{BEGIN body}
+		{$header}
+		<style>
+			{$containerCss}
+		</style>
+		{$locking}
+		<div class="r-small-page" 
+			data-body-align="center"
+			data-body-width="standard"
+		>
+							{BEGIN top_block}
+<div class="r-form" data-location="top" id="form_top_{$pageid}" data-makeup="small" {$form_top} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="0"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="top_c1" data-pageid="{$pageid}"	{$cell_top_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		<h2 data-itemtype="view_header" data-itemid="view_header" {$item_view_header} data-pageid="{$pageid}" >{$pagetitlelabel public_legajos_funcionarios view}</h2>
+	</div>					</div>
+	</div>		
+{END top_block}
+									{BEGIN above-grid_block}
+<div class="r-form" data-location="above-grid" id="form_above-grid_{$pageid}" data-makeup="small" {$form_above-grid} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="0"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="above-grid_c1" data-pageid="{$pageid}"	{$cell_above-grid_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	</div>					</div>
+	</div>		
+{END above-grid_block}
+									{BEGIN grid_block}
+
+
+
+
+ 
+	 
+												<table 
+	data-body-align="center"
+	data-location="grid" id="form_grid_{$pageid}" data-makeup="small" {$form_grid} data-pageid="{$pageid}" 
+	class="r-edit-form" cellpadding="0" cellspacing="0" 
+	{$grid_hiddenattr} 
+		data-form-width="3"
+		
+		data-v-width="6"
+	>
+	<tbody>
+										<tr {$row_grid_0} >
+										
+
+{BEGIN cellblock_grid_c}
+<td
+	{$cell_grid_c}
+	class=" r-ori-vert"
+	
+			
+			data-cellId="grid_c" data-pageid="{$pageid}"
+		data-v-cell="2"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN nombre_completo_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_nombre_completo}  r-vertical-field" data-fieldname="nombre_completo" data-signal-error-for="nombre_completo{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field2" {$item_integrated_edit_field2} data-pageid="{$pageid}" data-field="nombre_completo" data-fieldname="nombre_completo" data-compact >
+
+		<div class="col-md-12">
+	
+	<label class="" for="{$labelfor_nombre_completo}">
+		
+		{BEGIN nombre_completo_label}{$label public_legajos_funcionarios nombre_completo }{END nombre_completo_label}
+	</label>
+	<div class="" >
+		{$nombre_completo_value}	</div>
+
+		</div>
+		
+</div>
+
+
+{END nombre_completo_fieldblock}
+											
+{BEGIN leg_fecha_creacion_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_leg_fecha_creacion}  r-vertical-field" data-fieldname="leg_fecha_creacion" data-signal-error-for="leg_fecha_creacion{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field1" {$item_integrated_edit_field1} data-pageid="{$pageid}" data-field="leg_fecha_creacion" data-fieldname="leg_fecha_creacion" data-compact >
+
+		<div class="col-md-12">
+	
+	<label class="" for="{$labelfor_leg_fecha_creacion}">
+		
+		{BEGIN leg_fecha_creacion_label}{$label public_legajos_funcionarios leg_fecha_creacion }{END leg_fecha_creacion_label}
+	</label>
+	<div class="" >
+		{$leg_fecha_creacion_value}	</div>
+
+		</div>
+		
+</div>
+
+
+{END leg_fecha_creacion_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c}
+			 
+																
+
+{BEGIN cellblock_grid_c1}
+<td
+	{$cell_grid_c1}
+	class=" r-ori-vert"
+	
+			data-single
+			
+	ocolspan="2"		data-cellId="grid_c1" data-pageid="{$pageid}"
+		data-v-cell="4"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN dependencias_descripcion_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_dependencias_descripcion}  r-vertical-field" data-fieldname="dependencias_descripcion" data-signal-error-for="dependencias_descripcion{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field7" {$item_integrated_edit_field7} data-pageid="{$pageid}" data-field="dependencias_descripcion" data-fieldname="dependencias_descripcion" data-compact >
+
+		<div class="col-md-12">
+	
+	<label class="" for="{$labelfor_dependencias_descripcion}">
+		
+		{BEGIN dependencias_descripcion_label}{$label public_legajos_funcionarios dependencias_descripcion }{END dependencias_descripcion_label}
+	</label>
+	<div class="" >
+		{$dependencias_descripcion_value}	</div>
+
+		</div>
+		
+</div>
+
+
+{END dependencias_descripcion_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c1}
+								</tr>
+	 
+	 
+														<tr {$row_grid_1} >
+										
+
+{BEGIN cellblock_grid_c4}
+<td
+	{$cell_grid_c4}
+	class="r-align-center r-ori-vert"
+	
+			data-single
+				data-fullwidth
+		
+	ocolspan="3"		data-cellId="grid_c4" data-pageid="{$pageid}"
+		data-v-cell="6"
+		
+>
+	<div edit-form-cell class="clearfix">
+				<span data-itemtype="text" data-itemid="text" {$item_text} data-pageid="{$pageid}" data-small > 
+	📝 DATOS DE LA SOLICITUD DE LEGAJO</span>
+	
+								</td>
+			{END cellblock_grid_c4}
+								</tr>
+	 
+	 
+														<tr {$row_grid_2} >
+										
+
+{BEGIN cellblock_grid_c5}
+<td
+	{$cell_grid_c5}
+	class=" r-ori-vert"
+	
+			
+			data-cellId="grid_c5" data-pageid="{$pageid}"
+		data-v-cell="2"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN leg_cod_tipo_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_leg_cod_tipo}  r-vertical-field" data-fieldname="leg_cod_tipo" data-signal-error-for="leg_cod_tipo{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field4" {$item_integrated_edit_field4} data-pageid="{$pageid}" data-field="leg_cod_tipo" data-fieldname="leg_cod_tipo" data-compact >
+
+		<div class="col-md-12">
+	
+	<label class="" for="{$labelfor_leg_cod_tipo}">
+		
+		{BEGIN leg_cod_tipo_label}{$label public_legajos_funcionarios leg_cod_tipo }{END leg_cod_tipo_label}
+	</label>
+	<div class="" >
+		{$leg_cod_tipo_value}	</div>
+
+		</div>
+		
+</div>
+
+
+{END leg_cod_tipo_fieldblock}
+											
+{BEGIN leg_descripcion_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_leg_descripcion}  r-vertical-field" data-fieldname="leg_descripcion" data-signal-error-for="leg_descripcion{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field3" {$item_integrated_edit_field3} data-pageid="{$pageid}" data-field="leg_descripcion" data-fieldname="leg_descripcion" data-compact >
+
+		<div class="col-md-12">
+	
+	<label class="" for="{$labelfor_leg_descripcion}">
+		
+		{BEGIN leg_descripcion_label}{$label public_legajos_funcionarios leg_descripcion }{END leg_descripcion_label}
+	</label>
+	<div class="" >
+		{$leg_descripcion_value}	</div>
+
+		</div>
+		
+</div>
+
+
+{END leg_descripcion_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c5}
+			 
+																
+
+{BEGIN cellblock_grid_c6}
+<td
+	{$cell_grid_c6}
+	class=" r-ori-vert"
+	
+			
+			data-cellId="grid_c6" data-pageid="{$pageid}"
+		data-v-cell="2"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN leg_anho_legajo_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_leg_anho_legajo}  r-vertical-field" data-fieldname="leg_anho_legajo" data-signal-error-for="leg_anho_legajo{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field8" {$item_integrated_edit_field8} data-pageid="{$pageid}" data-field="leg_anho_legajo" data-fieldname="leg_anho_legajo" data-compact >
+
+		<div class="col-md-12">
+	
+	<label class="" for="{$labelfor_leg_anho_legajo}">
+		
+		{BEGIN leg_anho_legajo_label}{$label public_legajos_funcionarios leg_anho_legajo }{END leg_anho_legajo_label}
+	</label>
+	<div class="" >
+		{$leg_anho_legajo_value}	</div>
+
+		</div>
+		
+</div>
+
+
+{END leg_anho_legajo_fieldblock}
+											
+{BEGIN leg_cantidad_horas_legajo_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_leg_cantidad_horas_legajo}  r-vertical-field" data-fieldname="leg_cantidad_horas_legajo" data-signal-error-for="leg_cantidad_horas_legajo{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field10" {$item_integrated_edit_field10} data-pageid="{$pageid}" data-field="leg_cantidad_horas_legajo" data-fieldname="leg_cantidad_horas_legajo" data-compact >
+
+		<div class="col-md-12">
+	
+	<label class="" for="{$labelfor_leg_cantidad_horas_legajo}">
+		
+		{BEGIN leg_cantidad_horas_legajo_label}{$label public_legajos_funcionarios leg_cantidad_horas_legajo }{END leg_cantidad_horas_legajo_label}
+	</label>
+	<div class="" >
+		{$leg_cantidad_horas_legajo_value}	</div>
+
+		</div>
+		
+</div>
+
+
+{END leg_cantidad_horas_legajo_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c6}
+			 
+																
+
+{BEGIN cellblock_grid_c11}
+<td
+	{$cell_grid_c11}
+	class=" r-ori-vert"
+	
+			data-single
+			
+			data-cellId="grid_c11" data-pageid="{$pageid}"
+		data-v-cell="2"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN leg_archivo_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_leg_archivo}  r-vertical-field" data-fieldname="leg_archivo" data-signal-error-for="leg_archivo{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field9" {$item_integrated_edit_field9} data-pageid="{$pageid}" data-field="leg_archivo" data-fieldname="leg_archivo" data-compact >
+
+		<div class="col-md-12">
+	
+	<label class="" for="{$labelfor_leg_archivo}">
+		
+		{BEGIN leg_archivo_label}{$label public_legajos_funcionarios leg_archivo }{END leg_archivo_label}
+	</label>
+	<div class="" >
+		{$leg_archivo_value}	</div>
+
+		</div>
+		
+</div>
+
+
+{END leg_archivo_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c11}
+								</tr>
+	 
+	 
+														<tr {$row_grid_3} >
+										
+
+{BEGIN cellblock_grid_c8}
+<td
+	{$cell_grid_c8}
+	class="r-align-center r-ori-vert"
+	
+			data-single
+				data-fullwidth
+		
+	ocolspan="3"		data-cellId="grid_c8" data-pageid="{$pageid}"
+		data-v-cell="6"
+		
+>
+	<div edit-form-cell class="clearfix">
+				<span data-itemtype="text" data-itemid="text1" {$item_text1} data-pageid="{$pageid}" data-small > 
+	📌 ESTADO DE LA SOLICITUD</span>
+	
+								</td>
+			{END cellblock_grid_c8}
+								</tr>
+	 
+	 
+														<tr {$row_grid_4} >
+										
+
+{BEGIN cellblock_grid_c7}
+<td
+	{$cell_grid_c7}
+	class="r-align-center r-ori-vert"
+	
+			data-single
+			
+			data-cellId="grid_c7" data-pageid="{$pageid}"
+		data-v-cell="2"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN legajo_estado_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_legajo_estado}  r-vertical-field" data-fieldname="legajo_estado" data-signal-error-for="legajo_estado{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field" {$item_integrated_edit_field} data-pageid="{$pageid}" data-field="legajo_estado" data-fieldname="legajo_estado" data-compact >
+
+		<div class="col-md-12">
+	
+	<label class="" for="{$labelfor_legajo_estado}">
+		
+		{BEGIN legajo_estado_label}{$label public_legajos_funcionarios legajo_estado }{END legajo_estado_label}
+	</label>
+	<div class="" >
+		{$legajo_estado_value}	</div>
+
+		</div>
+		
+</div>
+
+
+{END legajo_estado_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c7}
+			 
+																
+
+{BEGIN cellblock_grid_c9}
+<td
+	{$cell_grid_c9}
+	class="r-align-center r-ori-vert"
+	
+			data-single
+			
+			data-cellId="grid_c9" data-pageid="{$pageid}"
+		data-v-cell="2"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN leg_fecha_modificacion_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_leg_fecha_modificacion}  r-vertical-field" data-fieldname="leg_fecha_modificacion" data-signal-error-for="leg_fecha_modificacion{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field6" {$item_integrated_edit_field6} data-pageid="{$pageid}" data-field="leg_fecha_modificacion" data-fieldname="leg_fecha_modificacion" data-compact >
+
+		<div class="col-md-12">
+	
+	<label class="" for="{$labelfor_leg_fecha_modificacion}">
+		
+		{BEGIN leg_fecha_modificacion_label}{$label public_legajos_funcionarios leg_fecha_modificacion }{END leg_fecha_modificacion_label}
+	</label>
+	<div class="" >
+		{$leg_fecha_modificacion_value}	</div>
+
+		</div>
+		
+</div>
+
+
+{END leg_fecha_modificacion_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c9}
+			 
+																
+
+{BEGIN cellblock_grid_c10}
+<td
+	{$cell_grid_c10}
+	class="r-align-center r-ori-vert"
+	
+			data-single
+			
+			data-cellId="grid_c10" data-pageid="{$pageid}"
+		data-v-cell="2"
+		
+>
+	<div edit-form-cell class="clearfix">
+				
+{BEGIN leg_observacion_admin_fieldblock}
+
+
+<div class="r-integrated-field form-group clearfix {$fielddispclass_leg_observacion_admin}  r-vertical-field" data-fieldname="leg_observacion_admin" data-signal-error-for="leg_observacion_admin{$id}" data-itemtype="integrated_edit_field" data-itemid="integrated_edit_field5" {$item_integrated_edit_field5} data-pageid="{$pageid}" data-field="leg_observacion_admin" data-fieldname="leg_observacion_admin" data-compact >
+
+		<div class="col-md-12">
+	
+	<label class="" for="{$labelfor_leg_observacion_admin}">
+		
+		{BEGIN leg_observacion_admin_label}{$label public_legajos_funcionarios leg_observacion_admin }{END leg_observacion_admin_label}
+	</label>
+	<div class="" >
+		{$leg_observacion_admin_value}	</div>
+
+		</div>
+		
+</div>
+
+
+{END leg_observacion_admin_fieldblock}
+	
+								</td>
+			{END cellblock_grid_c10}
+								</tr>
+			</tbody></table>
+{END grid_block}
+									{BEGIN below-grid_block}
+<div class="r-form" data-location="below-grid" id="form_below-grid_{$pageid}" data-makeup="small" {$form_below-grid} data-pageid="{$pageid}"
+		data-v-width="6"
+	data-v-margin="0"
+	
+>		
+	 
+		<div class="row">
+			 
+				<div 
+	data-cellId="below-grid_c1" data-pageid="{$pageid}"	{$cell_below-grid_c1}
+	class=" r-ori-vert			col-md-12
+	">
+	 
+		{BEGIN back_button}
+<span data-itemtype="view_back_list" data-itemid="view_back_list" {$item_view_back_list} data-pageid="{$pageid}" data-small data-button-item>
+	<a type="button" title="" class="btn btn-default   
+	" {$backbutton_attrs} >
+							Volver a la lista			</a>
+</span>
+{END back_button}
+	</div>					</div>
+	</div>		
+{END below-grid_block}
+			</div>
+		{$footer}
+	{END body}
+	</body>
+</html>

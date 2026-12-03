@@ -10,17 +10,27 @@
 require_once __DIR__ . '/include/dbcommon.php';
 require_once __DIR__ . '/include/re_ra_config_core.php';
 
+/* 
+ * Seguridad: Verificar sesión y usuario logueado.
+ * Debe estar logueado para acceder al módulo.
+*/
 if (!Security::hasLogin() || !Security::isLoggedIn()) {
 	header('Location: login.php');
 	exit;
 }
 
+/** 
+ * Verificar si el usuario tiene permiso para acceder a la tabla y permiso.
+*/
 function reRaPuede($tabla, $permiso)
 {
 	$permisos = Security::getPermissions('siap_calculo.' . $tabla);
 	return !empty($permisos[$permiso]);
 }
 
+/**
+ * Exigir que el usuario tenga permiso para acceder a la tabla y permiso.
+*/
 function reRaExigir($tabla, $permiso)
 {
 	if (!reRaPuede($tabla, $permiso)) {
@@ -28,30 +38,43 @@ function reRaExigir($tabla, $permiso)
 	}
 }
 
+/**
+ * Ejecutar una consulta.
+*/
 function reRaQuery($plantilla, $argumentos = array())
 {
 	$sql = call_user_func_array(array('DB', 'PrepareSQL'), array_merge(array($plantilla), $argumentos));
 	$rs = DB::Query($sql);
+	
 	if ($rs === false || $rs === null) {
 		$detalleBd = (string)DB::LastError();
 		error_log('SIAP RE/RA configuración: ' . $detalleBd);
+
 		if (stripos($detalleBd, 'vigencia_daterange_excl') !== false) {
 			throw new InvalidArgumentException('El rango de fechas elegido se superpone con otra vigencia ya registrada.');
 		}
+
 		if (stripos($detalleBd, 'Faltan parámetros obligatorios') !== false) {
 			throw new InvalidArgumentException('Faltan parámetros obligatorios antes de publicar la versión.');
 		}
+
 		if (stripos($detalleBd, 'Faltan decisiones validadas') !== false) {
 			throw new InvalidArgumentException('Faltan respuestas confirmadas por RRHH antes de publicar la versión.');
 		}
+
 		if (stripos($detalleBd, 'La vigencia requiere una versión publicada') !== false) {
 			throw new InvalidArgumentException('Solo se puede asignar vigencia a una versión PUBLICADA.');
 		}
+
 		throw new RuntimeException('No se pudo completar la operación. Revise la instalación y los permisos de la conexión.');
 	}
+
 	return $rs;
 }
 
+/**
+ * Ejecutar una transacción.
+*/
 function reRaExec($sql)
 {
 	if (!DB::Exec($sql)) {
@@ -60,6 +83,9 @@ function reRaExec($sql)
 	}
 }
 
+/**
+ * Obtener filas de un resultado de consulta.
+*/
 function reRaFilas($rs)
 {
 	$filas = array();
@@ -69,32 +95,46 @@ function reRaFilas($rs)
 	return $filas;
 }
 
+/**
+ * Escapar un valor.
+*/
 function reRaEsc($valor)
 {
 	return htmlspecialchars((string)$valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+/**
+ * Convertir un valor a booleano.
+*/
 function reRaBool($valor)
 {
 	return $valor === true || $valor === 1 || $valor === '1' || $valor === 't' || $valor === 'true';
 }
 
+/**
+ * Convertir un valor a fecha.
+*/
 function reRaFecha($valor, $nombre, $obligatoria = true)
 {
 	$texto = reRaTexto($valor, $nombre, 10, $obligatoria);
+
 	if ($texto === '') {
 		return '';
 	}
+
 	if (!preg_match('/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/D', $texto, $m) || !checkdate((int)$m[2], (int)$m[3], (int)$m[1])) {
 		throw new InvalidArgumentException($nombre . ': ingrese una fecha válida (AAAA-MM-DD).');
 	}
+
 	return $texto;
 }
 
+/**
+ * Conservar el valor de un campo.
+*/
 function reRaConservar($accion, $codigo, $campo, $anterior)
 {
-	if (
-		$_SERVER['REQUEST_METHOD'] === 'POST'
+	if ($_SERVER['REQUEST_METHOD'] === 'POST'
 		&& isset($_POST['accion'], $_POST['codigo'])
 		&& $_POST['accion'] === $accion
 		&& $_POST['codigo'] === $codigo
@@ -106,20 +146,29 @@ function reRaConservar($accion, $codigo, $campo, $anterior)
 	return $anterior;
 }
 
+/**
+ * Las versiones en estado BORRADOR son las que se pueden modificar.
+ * Verificar si una versión está en borrador.
+*/
 function reRaBorrador($id)
 {
 	reRaExigir('version_reglas', 'E');
+
 	$fila = reRaQuery(
 		"SELECT id,estado 
 		FROM siap_calculo.version_reglas 
 		WHERE id = ':1'::bigint FOR UPDATE",
 		array($id)
 	)->fetchAssoc();
+	
 	if (!$fila || $fila['estado'] !== 'BORRADOR') {
 		throw new InvalidArgumentException('Solo pueden modificarse versiones en borrador.');
 	}
 }
 
+/**
+ * Mostrar el valor de un parámetro.
+*/
 function reRaValorVisible($fila)
 {
 	switch ($fila['tipo']) {
@@ -136,6 +185,10 @@ function reRaValorVisible($fila)
 	}
 }
 
+
+/*
+ * Verificar que el usuario tenga permiso para acceder a la tabla y permiso.
+*/
 foreach (array('version_reglas', 'valor_parametro', 'decision_regla', 'parametro_definicion', 'regla_definicion') as $tabla) {
 	if (!reRaPuede($tabla, 'S')) {
 		http_response_code(403);
@@ -143,11 +196,14 @@ foreach (array('version_reglas', 'valor_parametro', 'decision_regla', 'parametro
 	}
 }
 
+// Establecer conexión a la base de datos.
 DB::SetConnection(DB::ConnectionByTable('siap_calculo.version_reglas'));
 
+// Token CSRF para seguridad.
 if (empty($_SESSION['re_ra_csrf'])) {
 	$_SESSION['re_ra_csrf'] = bin2hex(random_bytes(32));
 }
+
 $csrf = $_SESSION['re_ra_csrf'];
 
 $mensaje = isset($_SESSION['re_ra_flash']) ? $_SESSION['re_ra_flash'] : '';
@@ -156,24 +212,36 @@ unset($_SESSION['re_ra_flash']);
 $error = '';
 $id = null;
 
+
+/**
+ * Determinar qué panel mostrar según la acción y el código.
+ */
 function reRaPanel($accion, $codigo)
 {
 	if ($accion === 'publicar' || $accion === 'vigencia') {
 		return 'publicacion-vigencia';
 	}
+
 	if (!is_string($codigo) || !preg_match('/^[A-Za-z0-9_]{1,100}$/D', $codigo)) {
 		return '';
 	}
+
 	if ($accion === 'parametro') {
 		return 'param-' . $codigo;
 	}
+
 	if ($accion === 'decision') {
 		return 'regla-' . $codigo;
 	}
+
 	return '';
 }
 
+
+
 try {
+	
+	// Si version es distinto de NULL es porque se seleccionó una versión de la grilla.
 	if (isset($_GET['version']) && $_GET['version'] !== '') {
 		$id = reRaId($_GET['version']);
 	}
@@ -184,22 +252,30 @@ try {
 		$accion = '';
 
 		try {
+
+			// Verificar token CSRF.
 			if (!isset($_POST['csrf']) || !is_string($_POST['csrf']) || !hash_equals($csrf, $_POST['csrf'])) {
 				throw new InvalidArgumentException('La sesión del formulario venció. Recargue la página.');
 			}
 
+			// Obtener acción y actor.
 			$accion = reRaTexto(isset($_POST['accion']) ? $_POST['accion'] : '', 'Acción', 30);
 			$actor = reRaTexto(Security::getUserName(), 'Usuario de sesión', 200);
 
-			reRaExec('BEGIN');
-			$iniciada = true;
-			reRaQuery("SELECT set_config('siap.actor',':1',true)", array($actor));
+			// Iniciar transacción.
+			reRaExec('BEGIN'); // PHP abre una transacción
+			$iniciada = true; // Se define una variable para controlar si se inició una transacción
+			reRaQuery("SELECT set_config('siap.actor',':1',true)", array($actor)); // Registra el usuario logueado en PostgreSQL con set_config.
 
 			if ($accion === 'crear') {
-				reRaExigir('version_reglas', 'A');
-				reRaExigir('decision_regla', 'A');
+				// Si la accion es crear, se debe exigir que el usuario 
+				// tenga permiso para alta en version_reglas y decision_regla.
+				
+				reRaExigir('version_reglas', 'A'); // version_reglas: Alta
+				reRaExigir('decision_regla', 'A'); // decision_regla: Alta
 				$nombre = reRaTexto(isset($_POST['nombre']) ? $_POST['nombre'] : '', 'Nombre de versión', 200);
-
+				
+				// Insertar versión de reglas.
 				$fila = reRaQuery(
 					"INSERT INTO siap_calculo.version_reglas(nombre,creada_por) 
 					VALUES(':1',':2') RETURNING id",
@@ -207,6 +283,7 @@ try {
 				)->fetchAssoc();
 				$id = reRaId($fila['id']);
 
+				// Insertar decisiones de reglas.
 				reRaQuery(
 					"INSERT INTO siap_calculo.decision_regla(version_id,codigo)
 					SELECT ':1'::bigint,codigo 
@@ -216,12 +293,21 @@ try {
 				);
 				$mensaje = 'Borrador creado. Los parámetros quedan sin valor y las decisiones quedan pendientes.';
 			} elseif ($accion === 'duplicar') {
+				/*
+				 * Duplicar version actual crea una nueva version en estado BORRADOR, pero 
+				 * copia los 8 parametros y las 7 respuestas de la vesion que se tiene 
+				 * abierta.
+				 * 
+				 * Si la accion es duplicar, se debe exigir que el usuario tenga permiso 
+				 * para alta en version_reglas, valor_parametro y decision_regla.
+				*/
 				reRaExigir('version_reglas', 'A');
 				reRaExigir('valor_parametro', 'A');
 				reRaExigir('decision_regla', 'A');
 				$idOrigen = reRaId(isset($_POST['version_origen_id']) ? $_POST['version_origen_id'] : '');
 				$nombre = reRaTexto(isset($_POST['nombre']) ? $_POST['nombre'] : '', 'Nombre del nuevo borrador', 200);
 
+				// Duplicar versión de reglas.
 				$fila = reRaQuery(
 					"SELECT siap_calculo.duplicar_version_reglas_dev(':1'::bigint, ':2') AS id",
 					array($idOrigen, $nombre)
@@ -229,24 +315,40 @@ try {
 				$id = reRaId($fila['id']);
 				$mensaje = 'Nuevo borrador N.º ' . $id . ' creado a partir de la versión N.º ' . $idOrigen . '.';
 			} elseif ($accion === 'parametro') {
+				/*
+				 * Guarda o actualiza el valor de un parámetro en la versión actual:
+				 * 1. Valida CSRF, permisos y que la versión esté en estado BORRADOR.
+				 * 2. Obtiene el tipo de dato desde `parametro_definicion` (ej. DURACION, 
+				 * HORA, NUMERO).
+				 * 3. Normaliza el valor (ej. convierte duraciones a segundos 
+				 * vía `reRaDuracion()`) para evitar errores de redondeo.
+				 * 4. Inserta o actualiza el registro en `valor_parametro` (UPSERT).
+				 * 5. El trigger `auditar_parametro` registra el cambio automáticamente 
+				 * en `auditoria` con el usuario y fecha/hora.
+				*/
 				$id = reRaId(isset($_POST['version_id']) ? $_POST['version_id'] : '');
 				reRaBorrador($id);
 				$codigo = reRaTexto(isset($_POST['codigo']) ? $_POST['codigo'] : '', 'Parámetro', 100);
 
+				// Si la accion es parametro, se debe exigir que el usuario tenga 
+				//permiso para actualizar en valor_parametro.
 				$def = reRaQuery(
 					"SELECT codigo,tipo,editable_rrhh 
 					FROM siap_calculo.parametro_definicion 
 					WHERE codigo = ':1'",
 					array($codigo)
 				)->fetchAssoc();
+				
 				if (!$def || !reRaBool($def['editable_rrhh'])) {
 					throw new InvalidArgumentException('Este parámetro no admite edición desde el formulario.');
 				}
 
+				// Verificar si el parámetro existe en la versión actual.
 				$previo = reRaQuery(
 					"SELECT codigo 
 					FROM siap_calculo.valor_parametro
-					WHERE version_id = ':1'::bigint AND codigo = ':2'",
+					WHERE version_id = ':1'::bigint 
+					AND codigo = ':2'",
 					array($id, $codigo)
 				)->fetchAssoc();
 				reRaExigir('valor_parametro', $previo ? 'E' : 'A');
@@ -254,6 +356,7 @@ try {
 				$valor = isset($_POST['valor']) ? $_POST['valor'] : '';
 				$referencia = reRaTexto(isset($_POST['referencia']) ? $_POST['referencia'] : '', 'Documento o criterio de respaldo', 2000);
 
+				// Asignar valor al parámetro según su tipo.
 				$columnas = array('duracion_seg' => 'NULL', 'numero' => 'NULL', 'hora' => 'NULL', 'bandera' => 'NULL', 'texto' => 'NULL');
 				$dato = '';
 				switch ($def['tipo']) {
@@ -288,7 +391,7 @@ try {
 				}
 
 				$sql = "INSERT INTO siap_calculo.valor_parametro(version_id,codigo,tipo,referencia,duracion_seg,numero,hora,bandera,texto)
-					VALUES (':1'::bigint,':2',':3',':4'," . implode(',', $columnas) . ")
+						VALUES (':1'::bigint,':2',':3',':4'," . implode(',', $columnas) . ")
 						ON CONFLICT(version_id,codigo) DO UPDATE SET
 						referencia=EXCLUDED.referencia,duracion_seg=EXCLUDED.duracion_seg,numero=EXCLUDED.numero,
 						hora=EXCLUDED.hora,bandera=EXCLUDED.bandera,texto=EXCLUDED.texto 
@@ -296,6 +399,14 @@ try {
 				reRaQuery($sql, array($id, $codigo, $def['tipo'], $referencia, $dato));
 				$mensaje = 'Parámetro guardado en el borrador.';
 			} elseif ($accion === 'decision') {
+				/*
+				* Define la respuesta de una regla para la versión actual.
+				* 1. Valida CSRF, permisos y que la versión esté en estado BORRADOR.
+				* 2. Obtiene las opciones permitidas desde `regla_definicion`.
+				* 3. Valida que la opción seleccionada sea una de las permitidas.
+				* 4. Inserta o actualiza el registro en `decision_regla`.
+				* 5. El trigger `auditar_decision` registra el cambio automáticamente en `auditoria`.
+				*/
 				$id = reRaId(isset($_POST['version_id']) ? $_POST['version_id'] : '');
 				reRaBorrador($id);
 				$codigo = reRaTexto(isset($_POST['codigo']) ? $_POST['codigo'] : '', 'Regla', 100);
@@ -330,7 +441,8 @@ try {
 				$previo = reRaQuery(
 					"SELECT detalle::text AS detalle 
 					FROM siap_calculo.decision_regla
-					WHERE version_id = ':1'::bigint AND codigo = ':2'",
+					WHERE version_id = ':1'::bigint 
+					AND codigo = ':2'",
 					array($id, $codigo)
 				)->fetchAssoc();
 				reRaExigir('decision_regla', $previo ? 'E' : 'A');
@@ -356,6 +468,14 @@ try {
 				);
 				$mensaje = 'Respuesta guardada en el borrador.';
 			} elseif ($accion === 'publicar') {
+				/*
+				 * Finaliza la edición del borrador y lo convierte en una versión **PUBLISHED**.
+				 * 1. Valida CSRF, permisos y que la versión esté en estado BORRADOR.
+				 * 2. Verifica que todas las reglas estén confirmadas (estado = VALIDADA).
+				 * 3. Inserta el registro en la tabla `version_reglas_pub`.
+				 * 4. Actualiza el estado de la versión en `version_reglas` a PUBLISHED.
+				 * 5. El trigger `auditar_publicar_version` registra el cambio en `auditoria`.
+				*/
 				$id = reRaId(isset($_POST['version_id']) ? $_POST['version_id'] : '');
 				reRaBorrador($id);
 				$refPub = reRaTexto(isset($_POST['referencia_aprobacion']) ? $_POST['referencia_aprobacion'] : '', 'Referencia de aprobación', 2000);
@@ -367,6 +487,14 @@ try {
 				);
 				$mensaje = 'Versión N.º ' . $id . ' publicada e inmutable. Ahora puede asignarle un período de vigencia.';
 			} elseif ($accion === 'vigencia') {
+				/*
+				* Establece el período de vigencia para una versión publicada.
+				* 1. Valida CSRF, permisos y que la versión esté en estado PUBLISHED.
+				* 2. Valida que la fecha `desde` sea válida y que `hasta` (si existe) sea mayor que `desde`.
+				* 3. Inserta el registro en `vigencia_reglas` con los datos proporcionados.
+				* 4. Si se proporciona fecha `hasta`, cierra la vigencia anterior (si existía) actualizando su `fecha_hasta`.
+				* 5. El trigger `auditar_vigencia` registra el cambio en `auditoria`.
+				*/
 				reRaExigir('version_reglas', 'E');
 				$id = reRaId(isset($_POST['version_id']) ? $_POST['version_id'] : '');
 				$desde = reRaFecha(isset($_POST['desde']) ? $_POST['desde'] : '', 'Fecha desde', true);
@@ -374,6 +502,7 @@ try {
 				if ($hasta !== '' && $hasta <= $desde) {
 					throw new InvalidArgumentException('La fecha hasta (exclusiva) debe ser posterior a la fecha desde.');
 				}
+				
 				$motivoVig = reRaTexto(isset($_POST['motivo']) ? $_POST['motivo'] : '', 'Motivo de vigencia', 2000);
 
 				$vigCreada = reRaQuery(
@@ -381,9 +510,7 @@ try {
 					array($id, $desde, $hasta, $motivoVig)
 				)->fetchAssoc();
 
-				$extraCerrada = !empty($vigCreada['vigencia_anterior_cerrada_id'])
-					? ' Se cerró automáticamente la vigencia abierta anterior en ' . $desde . '.'
-					: '';
+				$extraCerrada = !empty($vigCreada['vigencia_anterior_cerrada_id']) ? ' Se cerró automáticamente la vigencia abierta anterior en ' . $desde . '.' : '';
 				$mensaje = 'Vigencia registrada desde ' . $desde . ($hasta !== '' ? ' hasta ' . $hasta . ' (exclusivo).' : ' (abierta).') . $extraCerrada;
 			} else {
 				throw new InvalidArgumentException('Acción no permitida.');
@@ -395,20 +522,19 @@ try {
 
 			$destino = reRaPanel($accion, isset($codigo) ? $codigo : '');
 			$ubicacion = 're_ra_configuracion.php?version=' . rawurlencode($id);
-			$ubicacion .= $destino !== ''
-				? '&panel=' . rawurlencode($destino) . '#' . rawurlencode($destino)
-				: '';
+			$ubicacion .= $destino !== '' ? '&panel=' . rawurlencode($destino) . '#' . rawurlencode($destino) : '';
 			header('Location: ' . $ubicacion);
 			exit;
 		} catch (Throwable $e) {
 			if ($iniciada) {
 				DB::Exec('ROLLBACK');
 			}
+
 			if ($accion === 'crear' || $accion === 'duplicar') {
 				$id = $idAnterior;
 			}
-			$error = $e instanceof InvalidArgumentException ? $e->getMessage()
-				: 'No se guardó el cambio. Revise la instalación, los permisos de la conexión y el registro de errores de PHP.';
+
+			$error = $e instanceof InvalidArgumentException ? $e->getMessage() : 'No se guardó el cambio. Revise la instalación, los permisos de la conexión y el registro de errores de PHP.';
 		}
 	}
 
@@ -443,6 +569,7 @@ try {
 			WHERE id = ':1'::bigint",
 			array($id)
 		)->fetchAssoc();
+
 		if (!$version) {
 			throw new InvalidArgumentException('La versión seleccionada no existe.');
 		}
@@ -469,8 +596,7 @@ try {
 	}
 } catch (Throwable $e) {
 	http_response_code(400);
-	$error = $e instanceof InvalidArgumentException ? $e->getMessage()
-		: 'No se pudo abrir la configuración. Revise la instalación, los permisos de la conexión y el registro de errores de PHP.';
+	$error = $e instanceof InvalidArgumentException ? $e->getMessage() : 'No se pudo abrir la configuración. Revise la instalación, los permisos de la conexión y el registro de errores de PHP.';
 	$versiones = isset($versiones) ? $versiones : array();
 	$vigencias = isset($vigencias) ? $vigencias : array();
 	$version = null;
@@ -543,6 +669,7 @@ $etiquetas = array(
 	'RECORTADA_AL_MES' => 'Solo los días de la semana que pertenecen al mes'
 );
 
+
 function reRaOrdenarPresentacion($filas, $orden)
 {
 	$porCodigo = array_column($filas, null, 'codigo');
@@ -589,11 +716,13 @@ foreach ($reglas as $r) {
 	if ($r['estado'] === 'VALIDADA') {
 		$reglasConfirmadas++;
 	}
+
 	$ficha = 'regla-' . $r['codigo'];
 	$paneles[$ficha] = true;
 	if (!reRaBool($r['obligatoria'])) {
 		continue;
 	}
+
 	$faltantes = array();
 	if ($r['estado'] !== 'VALIDADA') {
 		$faltantes[] = 'Falta registrar la confirmación de RRHH.';
@@ -603,13 +732,16 @@ foreach ($reglas as $r) {
 		if (!is_array($opcionesRevision) || !is_string($r['opcion']) || !in_array($r['opcion'], $opcionesRevision, true)) {
 			$faltantes[] = 'Falta seleccionar un criterio disponible.';
 		}
+
 		if (!is_object($detalleRevision) || !isset($detalleRevision->respuesta_rrhh) || !is_string($detalleRevision->respuesta_rrhh) || trim($detalleRevision->respuesta_rrhh) === '') {
 			$faltantes[] = 'Falta escribir la respuesta.';
 		}
+
 		if (trim((string)$r['referencia_respuesta']) === '') {
 			$faltantes[] = 'Falta indicar su fuente.';
 		}
 	}
+
 	if ($faltantes) {
 		$titulo = isset($ayudaReglas[$r['codigo']]) ? $ayudaReglas[$r['codigo']][0] : $r['descripcion'];
 		$respuestasPendientes[] = array('titulo' => $titulo, 'ficha' => $ficha, 'faltantes' => $faltantes);
@@ -628,6 +760,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $alertaEnPanel = isset($paneles[$panel]);
 $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['nombre']) ? $_POST['nombre'] : '';
 ?>
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -686,9 +819,12 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 </head>
 <body>
 	<main>
-		<a href="menu.php" class="back">← Volver al SIAP</a>
+		<a href="personales_list.php" class="back">← Volver al SIAP</a>
 		<h1>Configuración de RE y RA</h1>
-		<p class="intro">Administra versiones de parámetros, criterios validados por RRHH, publicación inmutable y rangos de vigencia.</p>
+		<p class="intro">
+			Administra versiones de parámetros, criterios validados por RRHH, publicación 
+			inmutable y rangos de vigencia.
+		</p>
 
 		<?php 
 		if (!$alertaEnPanel && $mensaje !== '') { 
@@ -703,10 +839,13 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 			<?php 
 		} 
 		?>
-
+		
 		<section class="seccion" aria-labelledby="paso-version">
 			<h2 id="paso-version">1. Elegir o crear una versión de trabajo</h2>
-			<p>Una versión publicada es inmutable. Para modificar parámetros aprobados, duplica la versión hacia un nuevo borrador.</p>
+			<p>
+				Una versión publicada es inmutable. Para modificar parámetros aprobados, 
+				duplica la versión hacia un nuevo borrador.
+			</p>
 			<?php 
 			if ($versiones) { 
 				?>
@@ -716,13 +855,14 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 						<select id="version" name="version">
 							<?php 
 							if (!$version) { 
-								?><option value="" selected disabled>Selecciona una versión</option><?php } ?>
+								?><option value="" selected disabled>Selecciona una versión</option><?php 
+							} 
+							 
+							foreach ($versiones as $v) { 
+								?>
+								<option value="<?= reRaEsc($v['id']) ?>" <?= $version && (string)$v['id'] === (string)$version['id'] ? 'selected' : '' ?>><?= reRaEsc($v['nombre']) ?> · N.º <?= reRaEsc($v['id']) ?> · <?= reRaEsc($v['estado'] === 'BORRADOR' ? 'Borrador' : 'Publicada') ?></option>
 								<?php 
-								foreach ($versiones as $v) { 
-									?>
-									<option value="<?= reRaEsc($v['id']) ?>" <?= $version && (string)$v['id'] === (string)$version['id'] ? 'selected' : '' ?>><?= reRaEsc($v['nombre']) ?> · N.º <?= reRaEsc($v['id']) ?> · <?= reRaEsc($v['estado'] === 'BORRADOR' ? 'Borrador' : 'Publicada') ?></option>
-									<?php 
-								} 
+							} 
 							?>
 						</select>
 					</div>
@@ -788,11 +928,14 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 		</section>
 
 		<?php 
-		if ($version) { 
+		if ($version) {
 			?>
 			<section class="seccion" id="valores" aria-labelledby="paso-valores">
 				<h2 id="paso-valores">2. Cargar los valores</h2>
-				<p>Abre el parámetro que quieres completar. Escribe el valor y la fuente que lo respalda.</p>
+				<p>
+					Abre el parámetro que quieres completar. Escribe el valor y 
+					la fuente que lo respalda.
+				</p>
 				<div class="lista">
 					<?php 
 					foreach ($parametros as $p) {
@@ -805,6 +948,7 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 						$refFormulario = reRaConservar('parametro', $codigo, 'referencia', $p['referencia']);
 						$etiquetaValor = 'Valor';
 						$formato = '';
+
 						if ($p['tipo'] === 'DURACION') {
 							$etiquetaValor = 'Duración (HH:MM:SS)';
 							$formato = 'Escribe horas, minutos y segundos. Ejemplo: 02:00:00 = 2 horas.';
@@ -857,16 +1001,13 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 											<input class="valor" id="p_<?= reRaEsc($codigo) ?>" name="valor" required value="<?= reRaEsc($valorFormulario) ?>" <?= $formato !== '' ? 'aria-describedby="formato_' . reRaEsc($codigo) . '"' : '' ?>
 											<?php 
 											if ($p['tipo'] === 'HORA') { 
-												?>type="time" step="1"
-												<?php 
-											} elseif ($p['tipo'] === 'DURACION') { 
-												?>type="text" maxlength="12" placeholder="Ej.: 02:00:00" pattern="[0-9]{1,6}:[0-5][0-9]:[0-5][0-9]"
-												<?php 
+												?>type="time" step="1" <?php 
+											} elseif ($p['tipo'] === 'DURACION') {
+												?>type="text" maxlength="12" placeholder="Ej.: 02:00:00" pattern="[0-9]{1,6}:[0-5][0-9]:[0-5][0-9]" <?php 
 											} elseif ($codigo === 'COMP_PLAZO_HABILES') { 
-												?>type="text" inputmode="numeric" maxlength="9" pattern="(0|[1-9][0-9]{0,8})"
-												<?php 
+												?>type="text" inputmode="numeric" maxlength="9" pattern="(0|[1-9][0-9]{0,8})" <?php 
 											} else { 
-												?>type="text" maxlength="2000"<?php 
+												?>type="text" maxlength="2000" <?php 
 											} ?>>
 											<?php 
 										} 
@@ -899,7 +1040,10 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 
 			<section class="seccion" id="criterios" aria-labelledby="paso-criterios">
 				<h2 id="paso-criterios">3. Registrar las respuestas de RRHH</h2>
-				<p>Para confirmar una respuesta, selecciona el criterio, escribe la explicación y anota su respaldo.</p>
+				<p>
+					Para confirmar una respuesta, selecciona el criterio, escribe la explicación 
+					y anota su respaldo.
+				</p>
 				<div class="lista">
 					<?php 
 					foreach ($reglas as $r) {
@@ -1016,7 +1160,7 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 										</li>
 										<?php 
 									} 
-								?>
+									?>
 								</ul>
 								<?php 
 							} else { 
@@ -1036,11 +1180,15 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 				<h2 id="paso-publicacion">5. Publicar versión y gestionar vigencias</h2>
 				<?php 
 				if ($panel === 'publicacion-vigencia' && $mensaje !== '') { 
-					?><div role="status" class="mensaje"><?= reRaEsc($mensaje) ?></div><?php 
+					?>
+					<div role="status" class="mensaje"><?= reRaEsc($mensaje) ?></div>
+					<?php 
 				} 
 				
 				if ($panel === 'publicacion-vigencia' && $error !== '') { 
-					?><div role="alert" class="error"><?= reRaEsc($error) ?></div><?php 
+					?>
+					<div role="alert" class="error"><?= reRaEsc($error) ?></div>
+					<?php 
 				} 
 		
 				if ($version['estado'] === 'BORRADOR') { 
@@ -1063,7 +1211,14 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 							</form>
 							<?php 
 						} else { 
-							?><p class="aviso">Para habilitar la publicación, completá todos los parámetros y confirmá todas las respuestas obligatorias en el paso 4 (Pendientes actuales: <?= count($valoresPendientes) ?> valores y <?= count($respuestasPendientes) ?> respuestas).</p><?php 
+							?>
+							<p class="aviso">
+								Para habilitar la publicación, completá todos los parámetros y confirmá 
+								todas las respuestas obligatorias en el paso 4 
+								(Pendientes actuales: <?= count($valoresPendientes) ?> valores 
+								y <?= count($respuestasPendientes) ?> respuestas).
+							</p>
+							<?php 
 						} 
 						?>
 					</div>

@@ -1,0 +1,24 @@
+[30-Nov-2026 12:37:48 America/New_York] PHP Warning:  pg_connect(): Unable to connect to PostgreSQL server: could not connect to server: Connection timed out (0x0000274C/10060)
+	Is the server running on host &quot;192.168.123.51&quot; and accepting
+	TCP/IP connections on port 5432? in C:\xampp\htdocs\SIAP\output\connections\PostgreConnection.php on line 62
+[30-Nov-2026 12:37:48 America/New_York] PHP Fatal error:  Unable to connect in C:\xampp\htdocs\SIAP\output\connections\Connection.php on line 668
+[30-Nov-2026 12:53:48 America/New_York] PHP Warning:  pg_connect(): Unable to connect to PostgreSQL server: could not connect to server: Connection timed out (0x0000274C/10060)
+	Is the server running on host &quot;192.168.123.51&quot; and accepting
+	TCP/IP connections on port 5432? in C:\xampp\htdocs\SIAP\output\connections\PostgreConnection.php on line 62
+[30-Nov-2026 12:53:48 America/New_York] PHP Fatal error:  Unable to connect in C:\xampp\htdocs\SIAP\output\connections\Connection.php on line 668
+[30-Nov-2026 12:54:48 America/New_York] PHP Warning:  pg_connect(): Unable to connect to PostgreSQL server: could not connect to server: Connection timed out (0x0000274C/10060)
+	Is the server running on host &quot;192.168.123.51&quot; and accepting
+	TCP/IP connections on port 5432? in C:\xampp\htdocs\SIAP\output\connections\PostgreConnection.php on line 62
+[30-Nov-2026 12:54:48 America/New_York] PHP Fatal error:  Unable to connect in C:\xampp\htdocs\SIAP\output\connections\Connection.php on line 668
+[01-Dec-2026 06:24:48 America/New_York] PHP Warning:  pg_connect(): Unable to connect to PostgreSQL server: could not connect to server: Connection timed out (0x0000274C/10060)
+	Is the server running on host &quot;192.168.123.51&quot; and accepting
+	TCP/IP connections on port 5432? in C:\xampp\htdocs\SIAP\output\connections\PostgreConnection.php on line 62
+[01-Dec-2026 06:24:48 America/New_York] PHP Fatal error:  Unable to connect in C:\xampp\htdocs\SIAP\output\connections\Connection.php on line 668
+[01-Dec-2026 06:25:48 America/New_York] PHP Warning:  pg_connect(): Unable to connect to PostgreSQL server: could not connect to server: Connection timed out (0x0000274C/10060)
+	Is the server running on host &quot;192.168.123.51&quot; and accepting
+	TCP/IP connections on port 5432? in C:\xampp\htdocs\SIAP\output\connections\PostgreConnection.php on line 62
+[01-Dec-2026 06:25:48 America/New_York] PHP Fatal error:  Unable to connect in C:\xampp\htdocs\SIAP\output\connections\Connection.php on line 668
+[01-Dec-2026 06:26:48 America/New_York] PHP Warning:  pg_connect(): Unable to connect to PostgreSQL server: could not connect to server: Connection timed out (0x0000274C/10060)
+	Is the server running on host &quot;192.168.123.51&quot; and accepting
+	TCP/IP connections on port 5432? in C:\xampp\htdocs\SIAP\output\connections\PostgreConnection.php on line 62
+[01-Dec-2026 06:26:48 America/New_York] PHP Fatal error:  Unable to connect in C:\xampp\htdocs\SIAP\output\connections\Connection.php on line 668

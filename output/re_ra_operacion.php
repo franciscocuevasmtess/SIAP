@@ -36,24 +36,32 @@ function reRaOpQuery($plantilla, $argumentos = array())
 {
 	$sql = call_user_func_array(array('DB', 'PrepareSQL'), array_merge(array($plantilla), $argumentos));
 	$rs = DB::Query($sql);
+
 	if ($rs === false || $rs === null) {
 		$detalleBd = (string)DB::LastError();
+		
 		error_log('SIAP RE/RA operación: ' . $detalleBd);
+		
 		if (stripos($detalleBd, 'Falta asignar una versión PUBLICADA') !== false) {
 			throw new InvalidArgumentException('No hay una versión PUBLICADA con vigencia cubriendo todos los días de ese mes. Asigná una vigencia en Configuración RE/RA.');
 		}
+
 		if (stripos($detalleBd, 'no existen en el padrón') !== false) {
 			throw new InvalidArgumentException('Uno o más códigos de funcionario no existen en el padrón (public.personales).');
 		}
+
 		if (stripos($detalleBd, 'La clave de solicitud ya corresponde') !== false) {
 			throw new InvalidArgumentException('Esa clave de solicitud ya se utilizó para otra ejecución con datos o motivo distinto.');
 		}
+
 		if (stripos($detalleBd, 'Hay bloqueos de publicación') !== false) {
 			throw new InvalidArgumentException('No se puede publicar: la edición contiene días en estado BLOQUEADO u observaciones bloqueantes.');
 		}
+
 		if (stripos($detalleBd, 'Cobertura mensual incompleta') !== false) {
 			throw new InvalidArgumentException('No se puede publicar: la cobertura mensual de fuentes o resultados está incompleta.');
 		}
+
 		throw new RuntimeException('No se pudo completar la operación en la base de datos.');
 	}
 	return $rs;
@@ -86,18 +94,22 @@ function reRaOpDur($segundos)
 	if ($segundos === null || $segundos === '') {
 		return '—';
 	}
+
 	return reRaMostrarDuracion($segundos);
 }
 
 function reRaOpParseMes($valor)
 {
 	$texto = reRaTexto($valor, 'Período (Mes)', 10);
+	
 	if (preg_match('/^([0-9]{4})-(0[1-9]|1[0-2])$/D', $texto, $m)) {
 		return $m[1] . '-' . $m[2] . '-01';
 	}
+
 	if (preg_match('/^([0-9]{4})-(0[1-9]|1[0-2])-01$/D', $texto)) {
 		return $texto;
 	}
+
 	throw new InvalidArgumentException('Seleccione un mes válido (AAAA-MM).');
 }
 
@@ -106,16 +118,20 @@ function reRaOpParsePersonas($valor)
 	$texto = reRaTexto($valor, 'Códigos de funcionarios', 2000);
 	$partes = preg_split('/[\s,;]+/', $texto, -1, PREG_SPLIT_NO_EMPTY);
 	$unicos = array();
+	
 	foreach ($partes as $p) {
 		if (!preg_match('/^[1-9][0-9]{0,9}$/D', $p)) {
 			throw new InvalidArgumentException('Código de funcionario inválido: ' . $p . '. Ingrese números separados por coma (ej.: 12, 17, 373).');
 		}
 		$unicos[(int)$p] = (int)$p;
 	}
+	
 	if (count($unicos) === 0) {
 		throw new InvalidArgumentException('Ingrese al menos un código de funcionario.');
 	}
+	
 	ksort($unicos);
+	
 	return '{' . implode(',', array_values($unicos)) . '}';
 }
 
@@ -129,6 +145,7 @@ DB::SetConnection(DB::ConnectionByTable('siap_calculo.version_reglas'));
 if (empty($_SESSION['re_ra_op_csrf'])) {
 	$_SESSION['re_ra_op_csrf'] = bin2hex(random_bytes(32));
 }
+
 $csrf = $_SESSION['re_ra_op_csrf'];
 
 $mensaje = isset($_SESSION['re_ra_op_flash']) ? $_SESSION['re_ra_op_flash'] : '';
@@ -323,37 +340,43 @@ try {
 			}
 
 			$sqlDiarioBase = "SELECT r.persona_id,
-			        r.fecha,
-			        CASE extract(isodow FROM r.fecha)::integer
-			            WHEN 1 THEN 'LUNES'
-			            WHEN 2 THEN 'MARTES'
-			            WHEN 3 THEN 'MIÉRCOLES'
-			            WHEN 4 THEN 'JUEVES'
-			            WHEN 5 THEN 'VIERNES'
-			            WHEN 6 THEN 'SÁBADO'
-			            WHEN 7 THEN 'DOMINGO'
-			        END AS dia_semana,
-			        (SELECT min(m->>'reg_hora')
-			         FROM jsonb_array_elements(COALESCE(f.entrada_json->'marcaciones', '[]'::jsonb)) AS m
-			         WHERE m->>'reg_hora' IS NOT NULL) AS hora_entrada,
-			        (SELECT CASE WHEN count(*) >= 2 THEN max(m->>'reg_hora') END
-			         FROM jsonb_array_elements(COALESCE(f.entrada_json->'marcaciones', '[]'::jsonb)) AS m
-			         WHERE m->>'reg_hora' IS NOT NULL) AS hora_salida,
-			        NULLIF(concat_ws(' · ',
-			            (SELECT string_agg(COALESCE(fer.fer_descripcion, jf->>'tif_descripcion', 'Feriado'), ', ')
-			             FROM jsonb_array_elements(COALESCE(f.entrada_json#>'{calendario,feriados_registrados}', '[]'::jsonb)) AS jf
-			             LEFT JOIN public.feriados AS fer ON fer.fer_cod = (jf->>'fer_cod')::integer),
-			            (SELECT string_agg(COALESCE(jo->>'tip_descripcion', jo->>'tip_codigo', 'Ocurrencia'), ', ')
-			             FROM jsonb_array_elements(COALESCE(f.entrada_json->'ocurrencias_candidatas', '[]'::jsonb)) AS jo)
-			        ), '') AS observacion,
-			        r.estado, r.trabajadas_seg, r.retraso_seg,
-			        r.compensada_seg, r.re_seg, r.ra_seg, r.ra80_seg, r.ra100_seg,
-			        r.traza_json->>'motivo' AS motivo_traza
-			FROM siap_calculo.resultado_dia AS r
-			LEFT JOIN siap_calculo.fuente_dia AS f
-			  ON f.ejecucion_id = r.ejecucion_id
-			 AND f.persona_id = r.persona_id
-			 AND f.fecha = r.fecha";
+			        					r.fecha,
+										CASE extract(isodow FROM r.fecha)::integer
+											WHEN 1 THEN 'LUNES'
+											WHEN 2 THEN 'MARTES'
+											WHEN 3 THEN 'MIÉRCOLES'
+											WHEN 4 THEN 'JUEVES'
+											WHEN 5 THEN 'VIERNES'
+											WHEN 6 THEN 'SÁBADO'
+											WHEN 7 THEN 'DOMINGO'
+										END AS dia_semana,
+			        					(SELECT min(m->>'reg_hora')
+			         						FROM jsonb_array_elements(COALESCE(f.entrada_json->'marcaciones', '[]'::jsonb)) AS m
+			         						WHERE m->>'reg_hora' IS NOT NULL) AS hora_entrada,
+			        					(SELECT CASE WHEN count(*) >= 2 THEN max(m->>'reg_hora') END
+			         						FROM jsonb_array_elements(COALESCE(f.entrada_json->'marcaciones', '[]'::jsonb)) AS m
+			         						WHERE m->>'reg_hora' IS NOT NULL) AS hora_salida,
+										NULLIF(concat_ws(' · ',
+											(SELECT string_agg(COALESCE(fer.fer_descripcion, jf->>'tif_descripcion', 'Feriado'), ', ')
+											FROM jsonb_array_elements(COALESCE(f.entrada_json#>'{calendario,feriados_registrados}', '[]'::jsonb)) AS jf
+											LEFT JOIN public.feriados AS fer ON fer.fer_cod = (jf->>'fer_cod')::integer),
+											(SELECT string_agg(COALESCE(jo->>'tip_descripcion', jo->>'tip_codigo', 'Ocurrencia'), ', ')
+											FROM jsonb_array_elements(COALESCE(f.entrada_json->'ocurrencias_candidatas', '[]'::jsonb)) AS jo)
+										), '') AS observacion,
+			        					r.estado, 
+										r.trabajadas_seg, 
+										r.retraso_seg,
+			        					r.compensada_seg, 
+										r.re_seg, 
+										r.ra_seg, 
+										r.ra80_seg, 
+										r.ra100_seg,
+			        					r.traza_json->>'motivo' AS motivo_traza
+								FROM siap_calculo.resultado_dia AS r
+									LEFT JOIN siap_calculo.fuente_dia AS f 
+										ON f.ejecucion_id = r.ejecucion_id
+								AND f.persona_id = r.persona_id
+								AND f.fecha = r.fecha";
 
 			if ($personaFiltro !== null) {
 				$detalleDiario = reRaOpFilas(
@@ -445,7 +468,7 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 <main>
 	<div class="topbar">
 		<div>
-			<a href="menu.php">← Volver al SIAP</a> · <a href="re_ra_configuracion.php">Configuración RE/RA</a> · <a href="re_ra_simulacion_dev.php">Simulación</a>
+			<a href="personales_list.php">← Volver al SIAP</a> · <a href="re_ra_configuracion.php">Configuración RE/RA</a> · <a href="re_ra_simulacion_dev.php">Simulación</a>
 		</div>
 		<span class="badge b-info">Entorno: dbtalentos2</span>
 	</div>

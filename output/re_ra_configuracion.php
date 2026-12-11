@@ -156,8 +156,9 @@ function reRaBorrador($id)
 
 	$fila = reRaQuery(
 		"SELECT id,estado 
-		FROM siap_calculo.version_reglas 
-		WHERE id = ':1'::bigint FOR UPDATE",
+			FROM siap_calculo.version_reglas 
+			WHERE id = ':1'::bigint 
+			FOR UPDATE",
 		array($id)
 	)->fetchAssoc();
 	
@@ -263,12 +264,13 @@ try {
 			$actor = reRaTexto(Security::getUserName(), 'Usuario de sesión', 200);
 
 			// Iniciar transacción.
-			reRaExec('BEGIN');
-			$iniciada = true;
-			reRaQuery("SELECT set_config('siap.actor',':1',true)", array($actor));
+			reRaExec('BEGIN'); // PHP abre una transacción
+			$iniciada = true; // Se define una variable para controlar si se inició una transacción
+			reRaQuery("SELECT set_config('siap.actor',':1',true)", array($actor)); // Registra el usuario logueado en PostgreSQL con set_config.
 
 			if ($accion === 'crear') {
-				// Si la accion es crear, se debe exigir que el usuario tenga permiso para alta en version_reglas y decision_regla.
+				// Si la accion es crear, se debe exigir que el usuario 
+				// tenga permiso para alta en version_reglas y decision_regla.
 				
 				reRaExigir('version_reglas', 'A'); // version_reglas: Alta
 				reRaExigir('decision_regla', 'A'); // decision_regla: Alta
@@ -292,7 +294,14 @@ try {
 				);
 				$mensaje = 'Borrador creado. Los parámetros quedan sin valor y las decisiones quedan pendientes.';
 			} elseif ($accion === 'duplicar') {
-				// Si la accion es duplicar, se debe exigir que el usuario tenga permiso para alta en version_reglas, valor_parametro y decision_regla.
+				/*
+				 * Duplicar version actual crea una nueva version en estado BORRADOR, pero 
+				 * copia los 8 parametros y las 7 respuestas de la vesion que se tiene 
+				 * abierta.
+				 * 
+				 * Si la accion es duplicar, se debe exigir que el usuario tenga permiso 
+				 * para alta en version_reglas, valor_parametro y decision_regla.
+				*/
 				reRaExigir('version_reglas', 'A');
 				reRaExigir('valor_parametro', 'A');
 				reRaExigir('decision_regla', 'A');
@@ -307,18 +316,30 @@ try {
 				$id = reRaId($fila['id']);
 				$mensaje = 'Nuevo borrador N.º ' . $id . ' creado a partir de la versión N.º ' . $idOrigen . '.';
 			} elseif ($accion === 'parametro') {
-				// Si la accion es parametro, se debe exigir que el usuario tenga permiso para actualizar en valor_parametro.
+				/*
+				 * Guarda o actualiza el valor de un parámetro en la versión actual:
+				 * 1. Valida CSRF, permisos y que la versión esté en estado BORRADOR.
+				 * 2. Obtiene el tipo de dato desde `parametro_definicion` (ej. DURACION, 
+				 * HORA, NUMERO).
+				 * 3. Normaliza el valor (ej. convierte duraciones a segundos 
+				 * vía `reRaDuracion()`) para evitar errores de redondeo.
+				 * 4. Inserta o actualiza el registro en `valor_parametro` (UPSERT).
+				 * 5. El trigger `auditar_parametro` registra el cambio automáticamente 
+				 * en `auditoria` con el usuario y fecha/hora.
+				*/
 				$id = reRaId(isset($_POST['version_id']) ? $_POST['version_id'] : '');
 				reRaBorrador($id);
 				$codigo = reRaTexto(isset($_POST['codigo']) ? $_POST['codigo'] : '', 'Parámetro', 100);
 
+				// Si la accion es parametro, se debe exigir que el usuario tenga 
+				//permiso para actualizar en valor_parametro.
 				$def = reRaQuery(
 					"SELECT codigo,tipo,editable_rrhh 
-					FROM siap_calculo.parametro_definicion 
-					WHERE codigo = ':1'",
+						FROM siap_calculo.parametro_definicion 
+						WHERE codigo = ':1'",
 					array($codigo)
 				)->fetchAssoc();
-
+				
 				if (!$def || !reRaBool($def['editable_rrhh'])) {
 					throw new InvalidArgumentException('Este parámetro no admite edición desde el formulario.');
 				}
@@ -379,14 +400,22 @@ try {
 				reRaQuery($sql, array($id, $codigo, $def['tipo'], $referencia, $dato));
 				$mensaje = 'Parámetro guardado en el borrador.';
 			} elseif ($accion === 'decision') {
+				/*
+				* Define la respuesta de una regla para la versión actual.
+				* 1. Valida CSRF, permisos y que la versión esté en estado BORRADOR.
+				* 2. Obtiene las opciones permitidas desde `regla_definicion`.
+				* 3. Valida que la opción seleccionada sea una de las permitidas.
+				* 4. Inserta o actualiza el registro en `decision_regla`.
+				* 5. El trigger `auditar_decision` registra el cambio automáticamente en `auditoria`.
+				*/
 				$id = reRaId(isset($_POST['version_id']) ? $_POST['version_id'] : '');
 				reRaBorrador($id);
 				$codigo = reRaTexto(isset($_POST['codigo']) ? $_POST['codigo'] : '', 'Regla', 100);
 
 				$def = reRaQuery(
 					"SELECT codigo,to_json(opciones)::text AS opciones 
-					FROM siap_calculo.regla_definicion
-					WHERE codigo = ':1'",
+						FROM siap_calculo.regla_definicion
+						WHERE codigo = ':1'",
 					array($codigo)
 				)->fetchAssoc();
 				if (!$def) {
@@ -412,9 +441,9 @@ try {
 
 				$previo = reRaQuery(
 					"SELECT detalle::text AS detalle 
-					FROM siap_calculo.decision_regla
-					WHERE version_id = ':1'::bigint 
-					AND codigo = ':2'",
+						FROM siap_calculo.decision_regla
+						WHERE version_id = ':1'::bigint 
+						AND codigo = ':2'",
 					array($id, $codigo)
 				)->fetchAssoc();
 				reRaExigir('decision_regla', $previo ? 'E' : 'A');
@@ -440,6 +469,14 @@ try {
 				);
 				$mensaje = 'Respuesta guardada en el borrador.';
 			} elseif ($accion === 'publicar') {
+				/*
+				 * Finaliza la edición del borrador y lo convierte en una versión **PUBLISHED**.
+				 * 1. Valida CSRF, permisos y que la versión esté en estado BORRADOR.
+				 * 2. Verifica que todas las reglas estén confirmadas (estado = VALIDADA).
+				 * 3. Inserta el registro en la tabla `version_reglas_pub`.
+				 * 4. Actualiza el estado de la versión en `version_reglas` a PUBLISHED.
+				 * 5. El trigger `auditar_publicar_version` registra el cambio en `auditoria`.
+				*/
 				$id = reRaId(isset($_POST['version_id']) ? $_POST['version_id'] : '');
 				reRaBorrador($id);
 				$refPub = reRaTexto(isset($_POST['referencia_aprobacion']) ? $_POST['referencia_aprobacion'] : '', 'Referencia de aprobación', 2000);
@@ -451,6 +488,14 @@ try {
 				);
 				$mensaje = 'Versión N.º ' . $id . ' publicada e inmutable. Ahora puede asignarle un período de vigencia.';
 			} elseif ($accion === 'vigencia') {
+				/*
+				* Establece el período de vigencia para una versión publicada.
+				* 1. Valida CSRF, permisos y que la versión esté en estado PUBLISHED.
+				* 2. Valida que la fecha `desde` sea válida y que `hasta` (si existe) sea mayor que `desde`.
+				* 3. Inserta el registro en `vigencia_reglas` con los datos proporcionados.
+				* 4. Si se proporciona fecha `hasta`, cierra la vigencia anterior (si existía) actualizando su `fecha_hasta`.
+				* 5. El trigger `auditar_vigencia` registra el cambio en `auditoria`.
+				*/
 				reRaExigir('version_reglas', 'E');
 				$id = reRaId(isset($_POST['version_id']) ? $_POST['version_id'] : '');
 				$desde = reRaFecha(isset($_POST['desde']) ? $_POST['desde'] : '', 'Fecha desde', true);
@@ -1116,7 +1161,7 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 										</li>
 										<?php 
 									} 
-								?>
+									?>
 								</ul>
 								<?php 
 							} else { 
@@ -1136,11 +1181,15 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 				<h2 id="paso-publicacion">5. Publicar versión y gestionar vigencias</h2>
 				<?php 
 				if ($panel === 'publicacion-vigencia' && $mensaje !== '') { 
-					?><div role="status" class="mensaje"><?= reRaEsc($mensaje) ?></div><?php 
+					?>
+					<div role="status" class="mensaje"><?= reRaEsc($mensaje) ?></div>
+					<?php 
 				} 
 				
 				if ($panel === 'publicacion-vigencia' && $error !== '') { 
-					?><div role="alert" class="error"><?= reRaEsc($error) ?></div><?php 
+					?>
+					<div role="alert" class="error"><?= reRaEsc($error) ?></div>
+					<?php 
 				} 
 		
 				if ($version['estado'] === 'BORRADOR') { 
@@ -1163,7 +1212,14 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 							</form>
 							<?php 
 						} else { 
-							?><p class="aviso">Para habilitar la publicación, completá todos los parámetros y confirmá todas las respuestas obligatorias en el paso 4 (Pendientes actuales: <?= count($valoresPendientes) ?> valores y <?= count($respuestasPendientes) ?> respuestas).</p><?php 
+							?>
+							<p class="aviso">
+								Para habilitar la publicación, completá todos los parámetros y confirmá 
+								todas las respuestas obligatorias en el paso 4 
+								(Pendientes actuales: <?= count($valoresPendientes) ?> valores 
+								y <?= count($respuestasPendientes) ?> respuestas).
+							</p>
+							<?php 
 						} 
 						?>
 					</div>

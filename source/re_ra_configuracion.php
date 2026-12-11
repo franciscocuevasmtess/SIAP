@@ -156,8 +156,9 @@ function reRaBorrador($id)
 
 	$fila = reRaQuery(
 		"SELECT id,estado 
-		FROM siap_calculo.version_reglas 
-		WHERE id = ':1'::bigint FOR UPDATE",
+			FROM siap_calculo.version_reglas 
+			WHERE id = ':1'::bigint 
+			FOR UPDATE",
 		array($id)
 	)->fetchAssoc();
 	
@@ -334,8 +335,8 @@ try {
 				//permiso para actualizar en valor_parametro.
 				$def = reRaQuery(
 					"SELECT codigo,tipo,editable_rrhh 
-					FROM siap_calculo.parametro_definicion 
-					WHERE codigo = ':1'",
+						FROM siap_calculo.parametro_definicion 
+						WHERE codigo = ':1'",
 					array($codigo)
 				)->fetchAssoc();
 				
@@ -413,8 +414,8 @@ try {
 
 				$def = reRaQuery(
 					"SELECT codigo,to_json(opciones)::text AS opciones 
-					FROM siap_calculo.regla_definicion
-					WHERE codigo = ':1'",
+						FROM siap_calculo.regla_definicion
+						WHERE codigo = ':1'",
 					array($codigo)
 				)->fetchAssoc();
 				if (!$def) {
@@ -440,9 +441,9 @@ try {
 
 				$previo = reRaQuery(
 					"SELECT detalle::text AS detalle 
-					FROM siap_calculo.decision_regla
-					WHERE version_id = ':1'::bigint 
-					AND codigo = ':2'",
+						FROM siap_calculo.decision_regla
+						WHERE version_id = ':1'::bigint 
+						AND codigo = ':2'",
 					array($id, $codigo)
 				)->fetchAssoc();
 				reRaExigir('decision_regla', $previo ? 'E' : 'A');

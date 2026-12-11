@@ -5701,6 +5701,9 @@ $proto77["m_columns"][] = "vac_dias_pedidos";
 $proto77["m_columns"][] = "vac_periodo_solicitado";
 $proto77["m_columns"][] = "jefe_motivo_rechazo";
 $proto77["m_columns"][] = "intentos_correccion_jefatura";
+$proto77["m_columns"][] = "vacacion_excepcional";
+$proto77["m_columns"][] = "vacacion_excepcional_motivo";
+$proto77["m_columns"][] = "vacacion_excepcional_archivo";
 $obj = new SQLTable($proto77);
 
 $proto76["m_table"] = $obj;

@@ -14,24 +14,43 @@
 require_once __DIR__ . '/include/dbcommon.php';
 require_once __DIR__ . '/include/re_ra_config_core.php';
 
+
+/* 
+ * Seguridad: Verificar sesión y usuario logueado.
+ * Debe estar logueado para acceder al módulo.
+*/
 if (!Security::hasLogin() || !Security::isLoggedIn()) {
 	header('Location: login.php');
 	exit;
 }
 
+/*
+ * Verifica si el usuario tiene permisos para realizar una acción específica.
+ * @param string $permiso Permiso a verificar (ej.: 'E', 'R', 'P').
+ * @return bool True si el usuario tiene permiso, false en caso contrario.
+ */
 function reRaOpPuede($permiso)
 {
 	$permisos = Security::getPermissions('siap_calculo.version_reglas');
 	return !empty($permisos[$permiso]);
 }
 
+/*
+ * Exigir que el usuario tenga permiso para acceder a la tabla.
+ * */
 function reRaOpExigir($permiso)
 {
 	if (!reRaOpPuede($permiso)) {
-		throw new InvalidArgumentException('Su usuario no tiene permiso para ejecutar esta acción.');
+		throw new InvalidArgumentException('Su usuario no tiene permiso para ejecutar esta operación.');
 	}
 }
 
+/*
+ * Ejecuta una consulta SQL y devuelve el resultado.
+ * @param string $plantilla Plantilla SQL a ejecutar.
+ * @param array $argumentos Argumentos de la plantilla.
+ * @return resource Resultado de la consulta.
+ * */
 function reRaOpQuery($plantilla, $argumentos = array())
 {
 	$sql = call_user_func_array(array('DB', 'PrepareSQL'), array_merge(array($plantilla), $argumentos));
@@ -67,6 +86,9 @@ function reRaOpQuery($plantilla, $argumentos = array())
 	return $rs;
 }
 
+/*
+ * Ejecutar una transacción. 
+ */
 function reRaOpExec($sql)
 {
 	if (!DB::Exec($sql)) {
@@ -75,6 +97,11 @@ function reRaOpExec($sql)
 	}
 }
 
+/*
+ * Convierte el resultado de una consulta en un array de filas.
+ * @param resource $rs Resultado de la consulta.
+ * @return array Array de filas.
+ */
 function reRaOpFilas($rs)
 {
 	$filas = array();
@@ -84,20 +111,35 @@ function reRaOpFilas($rs)
 	return $filas;
 }
 
+/*
+ * Escapa un valor para su uso en HTML.
+ * @param string $valor Valor a escapar.
+ * @return string Valor escapado.
+ */
 function reRaOpEsc($valor)
 {
 	return htmlspecialchars((string)$valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+/*
+ * Formatea la duración en segundos a un formato legible.
+ * @param int $segundos Duración en segundos.
+ * @return string Duración en formato legible.
+ */
 function reRaOpDur($segundos)
 {
 	if ($segundos === null || $segundos === '') {
 		return '—';
 	}
 
-	return reRaMostrarDuracion($segundos);
+	return reRaMostrarDuracion($segundos); // Se llama a la función que esta en re_ra_operacion.php
 }
 
+/*
+ * Parsea un valor de fecha en formato AAAA-MM-DD.
+ * @param string $valor Valor a parsear.
+ * @return string Fecha en formato AAAA-MM-DD.
+ */
 function reRaOpParseMes($valor)
 {
 	$texto = reRaTexto($valor, 'Período (Mes)', 10);
@@ -113,6 +155,11 @@ function reRaOpParseMes($valor)
 	throw new InvalidArgumentException('Seleccione un mes válido (AAAA-MM).');
 }
 
+/*
+ * Parsea un valor de personas en formato AAAA-MM-DD.
+ * @param string $valor Valor a parsear.
+ * @return string Fecha en formato AAAA-MM-DD.
+ */
 function reRaOpParsePersonas($valor)
 {
 	$texto = reRaTexto($valor, 'Códigos de funcionarios', 2000);
@@ -135,13 +182,20 @@ function reRaOpParsePersonas($valor)
 	return '{' . implode(',', array_values($unicos)) . '}';
 }
 
+/*
+ * Verifica si el usuario tiene permisos para realizar una acción específica.
+ * @param string $permiso Permiso a verificar (ej.: 'E', 'R', 'P').
+ * @return bool True si el usuario tiene permiso, false en caso contrario.
+ */
 if (!reRaOpPuede('S')) {
 	http_response_code(403);
 	exit('Acceso no habilitado. Solicite permisos del módulo RE/RA.');
 }
 
+// Establecer conexión a la base de datos.
 DB::SetConnection(DB::ConnectionByTable('siap_calculo.version_reglas'));
 
+// Token CSRF para seguridad.
 if (empty($_SESSION['re_ra_op_csrf'])) {
 	$_SESSION['re_ra_op_csrf'] = bin2hex(random_bytes(32));
 }
@@ -156,24 +210,30 @@ $ejecucionId = null;
 $personaFiltro = null;
 
 try {
+	// Verifica que la operación esté habilitada en el entorno correcto.
 	$entorno = reRaOpQuery('SELECT current_database() AS base')->fetchAssoc();
-	
+
+	// Si no está en el entorno correcto, muestra un mensaje de error.
 	if (!$entorno || ($entorno['base'] ?? '') !== 'dbtalentos2') {
 		http_response_code(403);
 		exit('La operación de prueba está habilitada únicamente en dbtalentos2.');
 	}
 
+	// Si se está filtrando por ejecución, obtiene el ID de la ejecución.
 	if (isset($_GET['ejecucion']) && $_GET['ejecucion'] !== '') {
 		$ejecucionId = reRaId($_GET['ejecucion']);
 	}
 
+	// Si se está filtrando por persona, obtiene el ID de la persona.
 	if (isset($_GET['persona']) && $_GET['persona'] !== '') {
 		$personaFiltro = reRaId($_GET['persona']);
 	}
 
+	// Maneja las solicitudes POST.
 	if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		$iniciada = false;
 		try {
+			// Valida el token CSRF.
 			if (!isset($_POST['csrf']) || !is_string($_POST['csrf']) || !hash_equals($csrf, $_POST['csrf'])) {
 				throw new InvalidArgumentException('La sesión del formulario venció. Recargue la página.');
 			}
@@ -182,6 +242,14 @@ try {
 			$actor = reRaTexto(Security::getUserName(), 'Usuario de sesión', 200);
 
 			if ($accion === 'generar') {
+				/*
+				 * Valida que el usuario tenga permisos de Editor.
+				 * Parsea el mes, las personas y el motivo.
+				 * Genera una clave única para la ejecución.
+				 * Inicia una transacción.
+				 * Establece el actor.
+				 * 
+				 */
 				reRaOpExigir('E');
 				$mesFecha = reRaOpParseMes(isset($_POST['mes']) ? $_POST['mes'] : '');
 				$personasPg = reRaOpParsePersonas(isset($_POST['personas']) ? $_POST['personas'] : '');
@@ -468,19 +536,25 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 <main>
 	<div class="topbar">
 		<div>
-			<a href="personales_list.php">← Volver al SIAP</a> · <a href="re_ra_configuracion.php">Configuración RE/RA</a> · <a href="re_ra_simulacion_dev.php">Simulación</a>
+			<a href="personales_list.php">← Volver al SIAP</a> 
+			· <a href="re_ra_configuracion.php">Configuración RE/RA</a> 
+			· <a href="re_ra_simulacion_dev.php">Simulación</a>
 		</div>
 		<span class="badge b-info">Entorno: dbtalentos2</span>
 	</div>
 	<h1>Operación Mensual RE y RA</h1>
-	<p class="intro">Generá ediciones mensuales congeladas con la versión vigente, revisá Entrada/Salida, totales semanales y mensuales, y publicá cierres o rectificaciones inmutables.</p>
+	<p class="intro">
+		Generá ediciones mensuales congeladas con la versión vigente, revisá 
+		Entrada/Salida, totales semanales y mensuales, y publicá cierres o 
+		rectificaciones inmutables.
+	</p>
 
 	<?php 
 	if ($mensaje !== '') { 
 		?>
 		<div role="status" class="mensaje"><?= reRaOpEsc($mensaje) ?></div>
 		<?php 
-	} 
+	}
 	 
 	if ($error !== '') { 
 		?>
@@ -495,7 +569,11 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 			<?php 
 			if (!$vigenciasActivas) { 
 				?>
-				<div class="aviso">Todavía no hay ninguna versión publicada con vigencia asignada. Primero completá un borrador, publicalo y asignale vigencia en <a href="re_ra_configuracion.php">Configuración RE/RA</a>.</div>
+				<div class="aviso">
+					Todavía no hay ninguna versión publicada con vigencia asignada. Primero 
+					completá un borrador, publicalo y asignale vigencia en 
+					<a href="re_ra_configuracion.php">Configuración RE/RA</a>.
+				</div>
 				<?php 
 			} else { 
 				?>
@@ -534,9 +612,7 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 				</form>
 				<?php 
 			} else { 
-				?>
-				<p class="muted" style="margin-top:10px">Tu usuario tiene acceso de solo consulta.</p>
-				<?php 
+				?><p class="muted" style="margin-top:10px">Tu usuario tiene acceso de solo consulta.</p><?php 
 			} 
 			?>
 		</div>
@@ -571,7 +647,9 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 									<td>#<?= reRaOpEsc($e['id']) ?></td>
 									<td><strong><?= reRaOpEsc($e['mes_label']) ?></strong> <span class="muted">(<?= reRaOpEsc($e['estado_periodo']) ?>)</span></td>
 									<td>Ed. <?= reRaOpEsc($e['edicion']) ?></td>
-									<td><span class="badge <?= $e['estado_ejecucion'] === 'CALCULADA' ? 'b-ok' : 'b-pend' ?>"><?= reRaOpEsc($e['estado_ejecucion']) ?></span></td>
+									<td>
+										<span class="badge <?= $e['estado_ejecucion'] === 'CALCULADA' ? 'b-ok' : 'b-pend' ?>"><?= reRaOpEsc($e['estado_ejecucion']) ?></span>
+									</td>
 									<td>
 										<?php 
 										if ($e['publicacion_id']) { 
@@ -588,7 +666,9 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 									<td><?= reRaOpEsc($e['personas_lista']) ?></td>
 									<td><?= reRaOpEsc($e['dias_calculados']) ?> / <?= (int)$e['dias_bloqueados'] > 0 ? '<strong style="color:#8a1722">' . reRaOpEsc($e['dias_bloqueados']) . '</strong>' : '0' ?></td>
 									<td class="wrap"><?= reRaOpEsc($e['motivo']) ?></td>
-									<td><a href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($e['id'])) ?>#revision">Revisar</a></td>
+									<td>
+										<a href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($e['id'])) ?>#revision">Revisar</a>
+									</td>
 								</tr>
 								<?php 
 							} 
@@ -599,7 +679,10 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 				<?php 
 			} else { 
 				?>
-				<p class="muted">Todavía no hay ejecuciones generadas en esta base. Usá el formulario del paso 1 para generar la primera.</p>
+				<p class="muted">
+					Todavía no hay ejecuciones generadas en esta base. Usá el 
+					formulario del paso 1 para generar la primera.
+				</p>
 				<?php 
 			} 
 			?>
@@ -617,13 +700,21 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 						<?php 
 						if ($ejActual['publicacion_id']) { 
 							?>
-							<span class="badge b-ok">OFICIAL · <?= reRaOpEsc($ejActual['publicacion_accion']) ?> N.º <?= reRaOpEsc($ejActual['publicacion_numero']) ?></span>
-							<p class="muted" style="margin-top:4px">Aprobación: <?= reRaOpEsc($ejActual['referencia_aprobacion']) ?> · Publicada por <?= reRaOpEsc($ejActual['publicada_por']) ?></p>
+							<span class="badge b-ok">
+								OFICIAL · <?= reRaOpEsc($ejActual['publicacion_accion']) ?> N.º <?= reRaOpEsc($ejActual['publicacion_numero']) ?>
+							</span>
+							<p class="muted" style="margin-top:4px">
+								Aprobación: <?= reRaOpEsc($ejActual['referencia_aprobacion']) ?> · Publicada por <?= reRaOpEsc($ejActual['publicada_por']) ?>
+							</p>
 							<?php 
 						} else { 
 							?>
-							<span class="badge b-pend">BORRADOR EN REVISIÓN (NO PUBLICADA)</span>
-							<p class="muted" style="margin-top:4px">Corte de fuentes: <?= reRaOpEsc($ejActual['corte_fuentes']) ?></p>
+							<span class="badge b-pend">
+								BORRADOR EN REVISIÓN (NO PUBLICADA)
+							</span>
+							<p class="muted" style="margin-top:4px">
+								Corte de fuentes: <?= reRaOpEsc($ejActual['corte_fuentes']) ?>
+							</p>
 							<?php 
 						} 
 						?>
@@ -718,7 +809,11 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 						<?php 
 						if ((int)$ejActual['dias_bloqueados'] > 0) { 
 							?>
-							<p class="error" style="margin-top:0">Esta edición tiene <strong><?= reRaOpEsc($ejActual['dias_bloqueados']) ?> día(s) en estado BLOQUEADO</strong> (ej. marca única o turno inconsistente). Revisá las filas en rojo abajo, corregí el origen y generá una nueva edición antes de cerrar.</p>
+							<p class="error" style="margin-top:0">
+								Esta edición tiene <strong><?= reRaOpEsc($ejActual['dias_bloqueados']) ?> día(s) en 
+								estado BLOQUEADO</strong> (ej. marca única o turno inconsistente). Revisá las 
+								filas en rojo abajo, corregí el origen y generá una nueva edición antes de cerrar.
+							</p>
 							<?php 
 						} else {
 							$accionEsperada = ($ejActual['estado_periodo'] === 'ABIERTO') ? 'Cerrar período (Publicación de CIERRE)' : 'Publicar RECTIFICACIÓN del período';
@@ -851,7 +946,10 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 				<?php 
 			} else { 
 				?>
-				<p class="muted">Todavía no hay períodos cerrados en el histórico oficial. Al publicar una edición desde el paso 3 aparecerá automáticamente aquí.</p>
+				<p class="muted">
+					Todavía no hay períodos cerrados en el histórico oficial. Al publicar 
+					una edición desde el paso 3 aparecerá automáticamente aquí.
+				</p>
 				<?php 
 			} 
 			?>

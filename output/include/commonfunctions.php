@@ -3702,86 +3702,86 @@ function GetUserPermissionsStatic( $table )
 	{
 		if( $sUserGroup=="1" )
 		{
-						return "ADESPI".$extraPerm;
+						return "AES".$extraPerm;
 		}
 		if( $sUserGroup=="2" )
 		{
-						return "ADESPI".$extraPerm;
+						return "S".$extraPerm;
 		}
 		if( $sUserGroup=="3" )
 		{
-						return "ADESPI".$extraPerm;
+						return "".$extraPerm;
 		}
 //	default permissions
-		return "ADESPI".$extraPerm;
+		return "".$extraPerm;
 	}
 	if( $table=="siap_calculo.valor_parametro" )
 	{
 		if( $sUserGroup=="1" )
 		{
-						return "ADESPI".$extraPerm;
+						return "AES".$extraPerm;
 		}
 		if( $sUserGroup=="2" )
 		{
-						return "ADESPI".$extraPerm;
+						return "S".$extraPerm;
 		}
 		if( $sUserGroup=="3" )
 		{
-						return "ADESPI".$extraPerm;
+						return "".$extraPerm;
 		}
 //	default permissions
-		return "ADESPI".$extraPerm;
+		return "".$extraPerm;
 	}
 	if( $table=="siap_calculo.decision_regla" )
 	{
 		if( $sUserGroup=="1" )
 		{
-						return "ADESPI".$extraPerm;
+						return "AES".$extraPerm;
 		}
 		if( $sUserGroup=="2" )
 		{
-						return "ADESPI".$extraPerm;
+						return "S".$extraPerm;
 		}
 		if( $sUserGroup=="3" )
 		{
-						return "ADESPI".$extraPerm;
+						return "".$extraPerm;
 		}
 //	default permissions
-		return "ADESPI".$extraPerm;
+		return "".$extraPerm;
 	}
 	if( $table=="siap_calculo.parametro_definicion" )
 	{
 		if( $sUserGroup=="1" )
 		{
-						return "ADESPI".$extraPerm;
+						return "S".$extraPerm;
 		}
 		if( $sUserGroup=="2" )
 		{
-						return "ADESPI".$extraPerm;
+						return "S".$extraPerm;
 		}
 		if( $sUserGroup=="3" )
 		{
-						return "ADESPI".$extraPerm;
+						return "".$extraPerm;
 		}
 //	default permissions
-		return "ADESPI".$extraPerm;
+		return "".$extraPerm;
 	}
 	if( $table=="siap_calculo.regla_definicion" )
 	{
 		if( $sUserGroup=="1" )
 		{
-						return "ADESPI".$extraPerm;
+						return "S".$extraPerm;
 		}
 		if( $sUserGroup=="2" )
 		{
-						return "ADESPI".$extraPerm;
+						return "S".$extraPerm;
 		}
 		if( $sUserGroup=="3" )
 		{
-						return "ADESPI".$extraPerm;
+						return "".$extraPerm;
 		}
 //	default permissions
-		return "ADESPI".$extraPerm;
+		return "".$extraPerm;
 	}
 	// grant nothing by default
 	return "";

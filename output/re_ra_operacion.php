@@ -3,7 +3,7 @@
 /**
  * Módulo de Operación Mensual RE/RA:
  *  - Generación de ediciones mensuales sobre todo el padrón activo con turno vigente en el mes
- *  - Revisión de borradores de ejecución (totales por funcionario, filtro rápido de bloqueados, resumen semanal y detalle diario)
+ *  - Revisión de borradores (totales por funcionario, alertas no bloqueantes, bloqueos estructurales, resumen semanal y detalle diario)
  *  - Cierre de período y Rectificaciones numeradas
  *  - Consulta del Histórico Oficial (vistas siap_calculo.reporte_mensual y reporte_diario)
  *
@@ -47,19 +47,19 @@ function reRaOpQuery($plantilla, $argumentos = array())
 		if (stripos($detalleBd, 'Falta asignar una versión PUBLICADA') !== false) {
 			throw new InvalidArgumentException('No hay una versión PUBLICADA con vigencia cubriendo todos los días de ese mes. Asigná una vigencia en Configuración RE/RA.');
 		}
-
+		
 		if (stripos($detalleBd, 'La clave de solicitud ya corresponde') !== false) {
 			throw new InvalidArgumentException('Esa clave de solicitud ya se utilizó para otra ejecución con datos o motivo distinto.');
 		}
-
+		
 		if (stripos($detalleBd, 'Hay bloqueos de publicación') !== false) {
 			throw new InvalidArgumentException('No se puede publicar: la edición contiene días en estado BLOQUEADO u observaciones bloqueantes.');
 		}
-
+		
 		if (stripos($detalleBd, 'Cobertura mensual incompleta') !== false) {
 			throw new InvalidArgumentException('No se puede publicar: la cobertura mensual de fuentes o resultados está incompleta.');
 		}
-
+		
 		throw new RuntimeException('No se pudo completar la operación en la base de datos.');
 	}
 
@@ -98,6 +98,41 @@ function reRaOpDur($segundos)
 	return reRaMostrarDuracion($segundos);
 }
 
+function reRaOpSqlNombrePorCi($columnaSql)
+{
+	return "COALESCE(
+		(SELECT NULLIF(btrim(COALESCE(per.per_nombre, '') || ' ' || COALESCE(per.per_apellido, '')), '')
+		 FROM public.personales AS per
+		 WHERE btrim(COALESCE(per.per_ci::text, '')) <> ''
+		   AND (
+		       btrim(per.per_ci::text) = btrim(COALESCE(" . $columnaSql . ", ''))
+		       OR (
+		           btrim(COALESCE(" . $columnaSql . ", '')) ~ '^[0-9]+$'
+		           AND regexp_replace(per.per_ci::text, '[^0-9]', '', 'g') = btrim(" . $columnaSql . ")
+		       )
+		   )
+		 ORDER BY CASE WHEN btrim(COALESCE(per.per_estado::text, '')) = '1' THEN 0 ELSE 1 END, per.per_cod DESC
+		 LIMIT 1),
+		''
+	)";
+}
+
+function reRaOpFormatearActor($nombre, $cedula)
+{
+	$nom = trim((string)$nombre);
+	$ci = trim((string)$cedula);
+	
+	if ($nom !== '' && $ci !== '') {
+		return $nom . ' (CI ' . $ci . ')';
+	}
+	
+	if ($nom !== '') {
+		return $nom;
+	}
+	
+	return $ci !== '' ? $ci : '—';
+}
+
 function reRaOpParseMes($valor)
 {
 	$texto = reRaTexto($valor, 'Período (Mes)', 10);
@@ -105,40 +140,14 @@ function reRaOpParseMes($valor)
 	if (preg_match('/^([0-9]{4})-(0[1-9]|1[0-2])$/D', $texto, $m)) {
 		return $m[1] . '-' . $m[2] . '-01';
 	}
-
+	
 	if (preg_match('/^([0-9]{4})-(0[1-9]|1[0-2])-01$/D', $texto)) {
 		return $texto;
 	}
-
+	
 	throw new InvalidArgumentException('Seleccione un mes válido (AAAA-MM).');
 }
 
-//function reRaOpObtenerPadronMes($mesFecha)
-//{
-//	$filas = reRaOpFilas(
-//		reRaOpQuery(
-//			"SELECT DISTINCT p.per_cod
-//				FROM public.personales AS p
-//				WHERE p.per_estado::text = 'A'
-//			  	AND EXISTS (
-//			    	SELECT 1
-//			      	FROM public.turnos AS t
-//			      	WHERE t.tur_cod_personal = p.per_cod
-//			        AND t.tur_estado::text = 'A'
-//			        AND t.tur_fecha_desde <= ((':1'::date + INTERVAL '1 month')::date - 1)
-//			        AND (t.tur_fecha_hasta IS NULL OR t.tur_fecha_hasta >= ':1'::date)
-//			  	)
-//				ORDER BY p.per_cod",
-//			array($mesFecha)
-//		)
-//	);
-
-//	if (count($filas) === 0) {
-//		throw new InvalidArgumentException('No se encontraron funcionarios activos con turno vigente para ese mes.');
-//	}
-
-//	return array_map(function ($f) { return (int)$f['per_cod']; }, $filas);
-//}
 function reRaOpObtenerPadronMes($mesFecha)
 {
 	$inicioMes = $mesFecha;
@@ -149,14 +158,14 @@ function reRaOpObtenerPadronMes($mesFecha)
 			"SELECT DISTINCT p.per_cod
 			FROM public.personales AS p
 			WHERE btrim(p.per_estado::text) = '1'
-			AND EXISTS (
-			    SELECT 1
-			    FROM public.turnos AS t
-			    WHERE t.tur_cod_personal = p.per_cod
-			    AND btrim(t.tur_estado::text) = '1'
-			    AND (t.tur_fecha_hasta IS NULL OR t.tur_fecha_hasta >= CAST(':1' AS date))
-			    AND t.tur_fecha_desde <= CAST(':2' AS date)
-			)
+			  AND EXISTS (
+			      SELECT 1
+			      FROM public.turnos AS t
+			      WHERE t.tur_cod_personal = p.per_cod
+			        AND btrim(t.tur_estado::text) = '1'
+			        AND (t.tur_fecha_hasta IS NULL OR t.tur_fecha_hasta >= CAST(':1' AS date))
+			        AND t.tur_fecha_desde <= CAST(':2' AS date)
+			  )
 			ORDER BY p.per_cod",
 			array($inicioMes, $finMes)
 		)
@@ -176,7 +185,7 @@ function reRaOpObtenerPadronMes($mesFecha)
 			. ', usuario_bd=' . ($diag['usr_bd'] ?? '?') . ').'
 		);
 	}
-	
+
 	return array_map(function ($f) { return (int)$f['per_cod']; }, $filas);
 }
 
@@ -190,7 +199,6 @@ DB::SetConnection(DB::ConnectionByTable('siap_calculo.version_reglas'));
 if (empty($_SESSION['re_ra_op_csrf'])) {
 	$_SESSION['re_ra_op_csrf'] = bin2hex(random_bytes(32));
 }
-
 $csrf = $_SESSION['re_ra_op_csrf'];
 
 $mensaje = isset($_SESSION['re_ra_op_flash']) ? $_SESSION['re_ra_op_flash'] : '';
@@ -200,6 +208,7 @@ $error = '';
 $ejecucionId = null;
 $personaFiltro = null;
 $soloBloqueados = !empty($_GET['solo_bloqueados']);
+$soloAlertas = !$soloBloqueados && !empty($_GET['solo_alertas']);
 
 try {
 	$entorno = reRaOpQuery('SELECT current_database() AS base')->fetchAssoc();
@@ -288,9 +297,9 @@ try {
 	$vigenciasActivas = reRaOpFilas(
 		reRaOpQuery(
 			"SELECT g.id, g.version_id, v.nombre AS version_nombre, g.desde, g.hasta
-				FROM siap_calculo.vigencia AS g
-					JOIN siap_calculo.version_reglas AS v ON v.id = g.version_id
-				ORDER BY g.desde DESC, g.id DESC"
+			FROM siap_calculo.vigencia AS g
+			JOIN siap_calculo.version_reglas AS v ON v.id = g.version_id
+			ORDER BY g.desde DESC, g.id DESC"
 		)
 	);
 
@@ -302,12 +311,13 @@ try {
 			        e.solicitada_por, e.motivo, e.iniciada_en, e.finalizada_en,
 			        pub.id AS publicacion_id, pub.numero AS publicacion_numero, pub.accion AS publicacion_accion,
 			        (SELECT count(*) FROM siap_calculo.resultado_dia r WHERE r.ejecucion_id = e.id AND r.estado = 'BLOQUEADO') AS dias_bloqueados,
-			        (SELECT count(*) FROM siap_calculo.resultado_dia r WHERE r.ejecucion_id = e.id AND r.estado = 'CALCULADO') AS dias_calculados
-				FROM siap_calculo.ejecucion AS e
-					JOIN siap_calculo.periodo AS p ON p.id = e.periodo_id
-					LEFT JOIN siap_calculo.publicacion AS pub ON pub.ejecucion_id = e.id
-				ORDER BY e.id DESC
-				LIMIT 40"
+			        (SELECT count(*) FROM siap_calculo.resultado_dia r WHERE r.ejecucion_id = e.id AND r.estado = 'CALCULADO') AS dias_calculados,
+			        (SELECT count(*) FROM siap_calculo.observacion o WHERE o.ejecucion_id = e.id AND NOT o.bloquea_publicacion) AS dias_alertas
+			FROM siap_calculo.ejecucion AS e
+			JOIN siap_calculo.periodo AS p ON p.id = e.periodo_id
+			LEFT JOIN siap_calculo.publicacion AS pub ON pub.ejecucion_id = e.id
+			ORDER BY e.id DESC
+			LIMIT 40"
 		)
 	);
 
@@ -321,6 +331,7 @@ try {
 	$personaSemanalId = null;
 	$detalleDiario = array();
 	$detalleOmitidoPorTamano = false;
+	$sqlNombrePub = reRaOpSqlNombrePorCi('pub.publicada_por');
 
 	if ($ejecucionId !== null) {
 		$ejActual = reRaOpQuery(
@@ -328,12 +339,13 @@ try {
 			        e.edicion, e.clave_solicitud, e.estado AS estado_ejecucion, e.personas_esperadas,
 			        e.solicitada_por, e.motivo, e.corte_fuentes, e.finalizada_en, e.validacion_sha256,
 			        pub.id AS publicacion_id, pub.numero AS publicacion_numero, pub.accion AS publicacion_accion,
-			        pub.referencia_aprobacion, pub.publicada_por, pub.publicada_en,
-			        (SELECT count(*) FROM siap_calculo.resultado_dia r WHERE r.ejecucion_id = e.id AND r.estado = 'BLOQUEADO') AS dias_bloqueados
-				FROM siap_calculo.ejecucion AS e
-					JOIN siap_calculo.periodo AS p ON p.id = e.periodo_id
-					LEFT JOIN siap_calculo.publicacion AS pub ON pub.ejecucion_id = e.id
-				WHERE e.id = ':1'::bigint",
+			        pub.referencia_aprobacion, pub.publicada_por, " . $sqlNombrePub . " AS publicada_por_nombre, pub.publicada_en,
+			        (SELECT count(*) FROM siap_calculo.resultado_dia r WHERE r.ejecucion_id = e.id AND r.estado = 'BLOQUEADO') AS dias_bloqueados,
+			        (SELECT count(*) FROM siap_calculo.observacion o WHERE o.ejecucion_id = e.id AND NOT o.bloquea_publicacion) AS dias_alertas
+			FROM siap_calculo.ejecucion AS e
+			JOIN siap_calculo.periodo AS p ON p.id = e.periodo_id
+			LEFT JOIN siap_calculo.publicacion AS pub ON pub.ejecucion_id = e.id
+			WHERE e.id = ':1'::bigint",
 			array($ejecucionId)
 		)->fetchAssoc();
 
@@ -345,6 +357,7 @@ try {
 					        count(*) FILTER (WHERE r.estado = 'CALCULADO') AS dias_calc,
 					        count(*) FILTER (WHERE r.estado = 'BLOQUEADO') AS dias_bloq,
 					        count(*) FILTER (WHERE r.estado = 'SIN_DATOS') AS dias_sin,
+					        count(*) FILTER (WHERE coalesce((r.traza_json->>'alerta_omision')::boolean, false)) AS dias_alerta,
 					        COALESCE(sum(r.trabajadas_seg), 0) AS trabajadas_seg,
 					        COALESCE(sum(r.retraso_seg), 0) AS retraso_seg,
 					        COALESCE(sum(r.compensada_seg), 0) AS compensada_seg,
@@ -352,11 +365,13 @@ try {
 					        COALESCE(sum(r.ra_seg), 0) AS ra_seg,
 					        COALESCE(sum(r.ra80_seg), 0) AS ra80_seg,
 					        COALESCE(sum(r.ra100_seg), 0) AS ra100_seg
-						FROM siap_calculo.resultado_dia AS r
-							LEFT JOIN public.personales AS per ON per.per_cod = r.persona_id
-						WHERE r.ejecucion_id = ':1'::bigint
-						GROUP BY r.persona_id, per.per_nombre, per.per_apellido
-						ORDER BY count(*) FILTER (WHERE r.estado = 'BLOQUEADO') DESC, r.persona_id ASC",
+					FROM siap_calculo.resultado_dia AS r
+					LEFT JOIN public.personales AS per ON per.per_cod = r.persona_id
+					WHERE r.ejecucion_id = ':1'::bigint
+					GROUP BY r.persona_id, per.per_nombre, per.per_apellido
+					ORDER BY count(*) FILTER (WHERE r.estado = 'BLOQUEADO') DESC,
+					         count(*) FILTER (WHERE coalesce((r.traza_json->>'alerta_omision')::boolean, false)) DESC,
+					         r.persona_id ASC",
 					array($ejecucionId)
 				)
 			);
@@ -375,55 +390,51 @@ try {
 						        COALESCE(sum(r.ra80_seg), 0) AS ra80_seg,
 						        COALESCE(sum(r.ra100_seg), 0) AS ra100_seg,
 						        COALESCE(sum(r.ra_seg), 0) AS ra_seg
-							FROM siap_calculo.resultado_dia AS r
-							WHERE r.ejecucion_id = ':1'::bigint AND r.persona_id = ':2'::integer
-							GROUP BY date_trunc('week', r.fecha)::date
-							ORDER BY date_trunc('week', r.fecha)::date",
+						FROM siap_calculo.resultado_dia AS r
+						WHERE r.ejecucion_id = ':1'::bigint AND r.persona_id = ':2'::integer
+						GROUP BY date_trunc('week', r.fecha)::date
+						ORDER BY date_trunc('week', r.fecha)::date",
 						array($ejecucionId, $personaSemanalId)
 					)
 				);
 			}
 
 			$sqlDiarioBase = "SELECT r.persona_id,
-			        					COALESCE(btrim(COALESCE(per.per_nombre, '') || ' ' || COALESCE(per.per_apellido, '')), 'Persona ' || r.persona_id) AS nombre_completo,
-			        					r.fecha,
-			        					CASE extract(isodow FROM r.fecha)::integer
-			            					WHEN 1 THEN 'LUNES'
-			            					WHEN 2 THEN 'MARTES'
-			            					WHEN 3 THEN 'MIÉRCOLES'
-			            					WHEN 4 THEN 'JUEVES'
-			            					WHEN 5 THEN 'VIERNES'
-			            					WHEN 6 THEN 'SÁBADO'
-			            					WHEN 7 THEN 'DOMINGO'
-			        					END AS dia_semana,
-			        					(SELECT min(m->>'reg_hora')
-			         						FROM jsonb_array_elements(COALESCE(f.entrada_json->'marcaciones', '[]'::jsonb)) AS m
-			         						WHERE m->>'reg_hora' IS NOT NULL) AS hora_entrada,
-			        					(SELECT CASE WHEN count(*) >= 2 THEN max(m->>'reg_hora') END
-			         						FROM jsonb_array_elements(COALESCE(f.entrada_json->'marcaciones', '[]'::jsonb)) AS m
-			         						WHERE m->>'reg_hora' IS NOT NULL) AS hora_salida,
-			        					NULLIF(concat_ws(' · ',
-			            					(SELECT string_agg(COALESCE(fer.fer_descripcion, jf->>'tif_descripcion', 'Feriado'), ', ')
-			             						FROM jsonb_array_elements(COALESCE(f.entrada_json#>'{calendario,feriados_registrados}', '[]'::jsonb)) AS jf
-			             							LEFT JOIN public.feriados AS fer ON fer.fer_cod = (jf->>'fer_cod')::integer),
-			            								(SELECT string_agg(COALESCE(jo->>'tip_descripcion', jo->>'tip_codigo', 'Ocurrencia'), ', ')
-			             									FROM jsonb_array_elements(COALESCE(f.entrada_json->'ocurrencias_candidatas', '[]'::jsonb)) AS jo)
-			        					), '') AS observacion,
-			        					r.estado, 
-										r.trabajadas_seg, 
-										r.retraso_seg,
-			        					r.compensada_seg, 
-										r.re_seg, 
-										r.ra_seg, 
-										r.ra80_seg, 
-										r.ra100_seg,
-			        					r.traza_json->>'motivo' AS motivo_traza
-								FROM siap_calculo.resultado_dia AS r
-									LEFT JOIN public.personales AS per ON per.per_cod = r.persona_id
-									LEFT JOIN siap_calculo.fuente_dia AS f
-			  							ON f.ejecucion_id = r.ejecucion_id
-			 							AND f.persona_id = r.persona_id
-			 							AND f.fecha = r.fecha";
+									COALESCE(btrim(COALESCE(per.per_nombre, '') || ' ' || COALESCE(per.per_apellido, '')), 'Persona ' || r.persona_id) AS nombre_completo,
+									r.fecha,
+									CASE extract(isodow FROM r.fecha)::integer
+										WHEN 1 THEN 'LUNES'
+										WHEN 2 THEN 'MARTES'
+										WHEN 3 THEN 'MIÉRCOLES'
+										WHEN 4 THEN 'JUEVES'
+										WHEN 5 THEN 'VIERNES'
+										WHEN 6 THEN 'SÁBADO'
+										WHEN 7 THEN 'DOMINGO'
+									END AS dia_semana,
+									(SELECT min(m->>'reg_hora')
+									FROM jsonb_array_elements(COALESCE(f.entrada_json->'marcaciones', '[]'::jsonb)) AS m
+									WHERE m->>'reg_hora' IS NOT NULL) AS hora_entrada,
+									(SELECT CASE WHEN count(*) >= 2 THEN max(m->>'reg_hora') END
+									FROM jsonb_array_elements(COALESCE(f.entrada_json->'marcaciones', '[]'::jsonb)) AS m
+									WHERE m->>'reg_hora' IS NOT NULL) AS hora_salida,
+									NULLIF(concat_ws(' · ',
+										(SELECT string_agg(COALESCE(fer.fer_descripcion, jf->>'tif_descripcion', 'Feriado'), ', ')
+										FROM jsonb_array_elements(COALESCE(f.entrada_json#>'{calendario,feriados_registrados}', '[]'::jsonb)) AS jf
+										LEFT JOIN public.feriados AS fer ON fer.fer_cod = (jf->>'fer_cod')::integer),
+										(SELECT string_agg(COALESCE(jo->>'tip_descripcion', jo->>'tip_codigo', 'Ocurrencia'), ', ')
+										FROM jsonb_array_elements(COALESCE(f.entrada_json->'ocurrencias_candidatas', '[]'::jsonb)) AS jo)
+									), '') AS observacion,
+									r.estado, r.trabajadas_seg, r.retraso_seg,
+									r.compensada_seg, r.re_seg, r.ra_seg, r.ra80_seg, r.ra100_seg,
+									r.traza_json->>'motivo' AS motivo_traza,
+									coalesce((r.traza_json->>'alerta_omision')::boolean, false) AS es_alerta,
+									r.traza_json->>'observacion_codigo' AS obs_codigo
+							FROM siap_calculo.resultado_dia AS r
+							LEFT JOIN public.personales AS per ON per.per_cod = r.persona_id
+							LEFT JOIN siap_calculo.fuente_dia AS f
+							ON f.ejecucion_id = r.ejecucion_id
+							AND f.persona_id = r.persona_id
+							AND f.fecha = r.fecha";
 
 			if ($personaFiltro !== null) {
 				$detalleDiario = reRaOpFilas(
@@ -436,6 +447,19 @@ try {
 				$detalleDiario = reRaOpFilas(
 					reRaOpQuery(
 						$sqlDiarioBase . " WHERE r.ejecucion_id = ':1'::bigint AND r.estado = 'BLOQUEADO' ORDER BY r.persona_id, r.fecha",
+						array($ejecucionId)
+					)
+				);
+			} elseif ($soloAlertas) {
+				$detalleDiario = reRaOpFilas(
+					reRaOpQuery(
+						$sqlDiarioBase . " WHERE r.ejecucion_id = ':1'::bigint AND EXISTS (
+							SELECT 1 FROM siap_calculo.observacion AS o
+							WHERE o.ejecucion_id = r.ejecucion_id
+							  AND o.persona_id = r.persona_id
+							  AND o.fecha = r.fecha
+							  AND NOT o.bloquea_publicacion
+						) ORDER BY r.fecha, r.persona_id",
 						array($ejecucionId)
 					)
 				);
@@ -455,7 +479,8 @@ try {
 	$historicoOficial = reRaOpFilas(
 		reRaOpQuery(
 			"SELECT to_char(rm.mes, 'YYYY-MM') AS mes_label, rm.publicacion_id, rm.ejecucion_id,
-			        pub.numero, pub.accion, pub.referencia_aprobacion, pub.publicada_por, pub.publicada_en,
+			        pub.numero, pub.accion, pub.referencia_aprobacion, pub.publicada_por,
+			        " . $sqlNombrePub . " AS publicada_por_nombre, pub.publicada_en,
 			        count(DISTINCT rm.persona_id) AS cant_personas,
 			        COALESCE(sum(rm.trabajadas_seg), 0) AS trabajadas_seg,
 			        COALESCE(sum(rm.re_seg), 0) AS re_seg,
@@ -463,7 +488,7 @@ try {
 			        COALESCE(sum(rm.ra100_seg), 0) AS ra100_seg,
 			        COALESCE(sum(rm.ra_seg), 0) AS ra_seg
 			FROM siap_calculo.reporte_mensual AS rm
-				JOIN siap_calculo.publicacion AS pub ON pub.id = rm.publicacion_id
+			JOIN siap_calculo.publicacion AS pub ON pub.id = rm.publicacion_id
 			GROUP BY rm.mes, rm.publicacion_id, rm.ejecucion_id, pub.numero, pub.accion, pub.referencia_aprobacion, pub.publicada_por, pub.publicada_en
 			ORDER BY rm.mes DESC
 			LIMIT 50"
@@ -485,10 +510,9 @@ try {
 }
 
 $puedeOperar = reRaOpPuede('E');
-$mesPost = isset($_POST['mes']) && is_string($_POST['mes']) ? $_POST['mes'] : '2026-04';
+$mesPost = isset($_POST['mes']) && is_string($_POST['mes']) ? $_POST['mes'] : '2026-03';
 $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['motivo'] : '';
 ?>
-
 <!doctype html>
 <html lang="es">
 <head>
@@ -503,8 +527,9 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 		a{color:var(--accent-dark);font-weight:600}
 		.topbar{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:14px}
 		.intro{margin-top:8px;color:var(--muted);max-width:78ch}
-		.aviso,.mensaje,.error{padding:12px 15px;border-radius:9px;margin-top:14px}
+		.aviso,.mensaje,.error,.alerta-box{padding:12px 15px;border-radius:9px;margin-top:14px}
 		.aviso{background:var(--blue);border-left:4px solid #2d6a96}
+		.alerta-box{background:var(--amber);color:#5c4009;border-left:4px solid #c98a18}
 		.mensaje{background:var(--green);color:#124331}.error{background:var(--red);color:#7a2222}
 		.seccion{margin-top:26px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:12px}
 		.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px;align-items:end}
@@ -515,6 +540,7 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 		.btn-cierre{background:var(--teal)}.btn-cierre:hover{background:#00524c}
 		.btn-link{display:inline-block;padding:6px 12px;border-radius:7px;background:#e4eef7;color:var(--accent-dark);text-decoration:none;font-size:.86rem}
 		.btn-link.alerta{background:var(--red);color:#7a2222}
+		.btn-link.aviso-btn{background:var(--amber);color:#5c4009}
 		.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:700}
 		.b-ok{background:var(--green);color:#154935}.b-pend{background:var(--amber);color:#5c4009}.b-err{background:var(--red);color:#7a2222}.b-info{background:#e4eef7;color:#1b4466}
 		.tabla-wrap{overflow-x:auto;margin-top:10px}
@@ -534,34 +560,29 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 <main>
 	<div class="topbar">
 		<div>
-			<a href="menu.php">← Volver al SIAP</a> · <a href="re_ra_configuracion.php">Configuración RE/RA</a>
+			<a href="personales_list.php">← Volver al SIAP</a> 
+			· <a href="re_ra_configuracion.php">Configuración RE/RA</a>
 		</div>
 		<?php 
 		if ($baseActual !== '') { 
-			?>
-			<span class="badge b-info">Base: <?= reRaOpEsc($baseActual) ?></span>
-			<?php 
+			?><span class="badge b-info">Base: <?= reRaOpEsc($baseActual) ?></span><?php 
 		} 
 		?>
 	</div>
 	<h1>Operación Mensual RE y RA</h1>
 	<p class="intro">
-		Generá la edición mensual congelada de todo el padrón activo con la 
-		versión vigente, revisá totales y posibles bloqueos, y publicá 
-		cierres o rectificaciones inmutables.
+		Generá la edición mensual congelada de todo el padrón activo con la versión 
+		vigente, revisá totales, alertas de marcación y posibles bloqueos de turno, 
+		y publicá cierres o rectificaciones inmutables.
 	</p>
 
 	<?php 
 	if ($mensaje !== '') { 
-		?>
-		<div role="status" class="mensaje"><?= reRaOpEsc($mensaje) ?></div>
-		<?php 
+		?><div role="status" class="mensaje"><?= reRaOpEsc($mensaje) ?></div><?php 
 	} 
 	 
 	if ($error !== '') { 
-		?>
-		<div role="alert" class="error"><?= reRaOpEsc($error) ?></div>
-		<?php 
+		?><div role="alert" class="error"><?= reRaOpEsc($error) ?></div><?php 
 	} 
 	?>
 
@@ -572,9 +593,8 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 			if (!$vigenciasActivas) { 
 				?>
 				<div class="aviso">
-					Todavía no hay ninguna versión publicada con vigencia 
-					asignada. Primero completá un borrador, publicalo y 
-					asignale vigencia 
+					Todavía no hay ninguna versión publicada con vigencia asignada. Primero 
+					completá un borrador, publicalo y asignale vigencia 
 					en <a href="re_ra_configuracion.php">Configuración RE/RA</a>.
 				</div>
 				<?php 
@@ -589,7 +609,8 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 						<?php 
 					} 
 					?>
-					· <strong>Alcance automático:</strong> todos los funcionarios activos con turno vigente en el mes.
+					· <strong>Alcance automático:</strong> todos los funcionarios activos 
+					con turno vigente en el mes.
 				</p>
 				<?php 
 			} 
@@ -605,17 +626,22 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 					</div>
 					<div>
 						<label for="motivo">Motivo de la ejecución</label>
-						<input type="text" id="motivo" name="motivo" required value="<?= reRaOpEsc($motivoPost) ?>" placeholder="Ej.: Revisión mensual abril 2026">
+						<input type="text" id="motivo" name="motivo" required value="<?= reRaOpEsc($motivoPost) ?>" placeholder="Ej.: Revisión mensual marzo 2026">
 					</div>
 					<div>
 						<button type="submit" id="btn-generar">Capturar y calcular mes</button>
 					</div>
 				</form>
-				<p id="aviso-procesando" class="muted" style="margin-top:8px" hidden>Capturando fuentes y calculando todo el padrón activo… aguardá unos segundos.</p>
+				<p id="aviso-procesando" class="muted" style="margin-top:8px" hidden>
+					Capturando fuentes y calculando todo el padrón activo… 
+					aguardá unos segundos.
+				</p>
 				<?php 
 			} else { 
 				?>
-				<p class="muted" style="margin-top:10px">Tu usuario tiene acceso de solo consulta.</p>
+				<p class="muted" style="margin-top:10px">
+					Tu usuario tiene acceso de solo consulta.
+				</p>
 				<?php 
 			} 
 			?>
@@ -638,7 +664,7 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 								<th>Estado</th>
 								<th>Publicación</th>
 								<th>Padrón</th>
-								<th>Calculados / Bloq.</th>
+								<th>Calc / Alertas / Bloq.</th>
 								<th>Motivo</th>
 								<th>Acción</th>
 							</tr>
@@ -666,11 +692,13 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 										?>
 									</td>
 									<td><?= reRaOpEsc($e['personas_lista']) ?></td>
-									<td><?= reRaOpEsc($e['dias_calculados']) ?> / <?= (int)$e['dias_bloqueados'] > 0 ? '<strong style="color:#8a1722">' . reRaOpEsc($e['dias_bloqueados']) . '</strong>' : '0' ?></td>
-									<td class="wrap"><?= reRaOpEsc($e['motivo']) ?></td>
 									<td>
-										<a href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($e['id'])) ?>#revision">Revisar</a>
+										<?= reRaOpEsc($e['dias_calculados']) ?> /
+										<?= (int)$e['dias_alertas'] > 0 ? '<strong style="color:#8a5a00">' . reRaOpEsc($e['dias_alertas']) . '</strong>' : '0' ?> /
+										<?= (int)$e['dias_bloqueados'] > 0 ? '<strong style="color:#8a1722">' . reRaOpEsc($e['dias_bloqueados']) . '</strong>' : '0' ?>
 									</td>
+									<td class="wrap"><?= reRaOpEsc($e['motivo']) ?></td>
+									<td><a href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($e['id'])) ?>#revision">Revisar</a></td>
 								</tr>
 								<?php 
 							} 
@@ -703,7 +731,7 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 						if ($ejActual['publicacion_id']) { 
 							?>
 							<span class="badge b-ok">OFICIAL · <?= reRaOpEsc($ejActual['publicacion_accion']) ?> N.º <?= reRaOpEsc($ejActual['publicacion_numero']) ?></span>
-							<p class="muted" style="margin-top:4px">Aprobación: <?= reRaOpEsc($ejActual['referencia_aprobacion']) ?> · Publicada por <?= reRaOpEsc($ejActual['publicada_por']) ?></p>
+							<p class="muted" style="margin-top:4px">Aprobación: <?= reRaOpEsc($ejActual['referencia_aprobacion']) ?> · Publicada por <?= reRaOpEsc(reRaOpFormatearActor($ejActual['publicada_por_nombre'] ?? '', $ejActual['publicada_por'] ?? '')) ?></p>
 							<?php 
 						} else { 
 							?>
@@ -721,7 +749,13 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 							<?php 
 						} 
 						 
-						if ($personaFiltro !== null || $soloBloqueados) { 
+						if ((int)$ejActual['dias_alertas'] > 0) { 
+							?>
+							<a class="btn-link aviso-btn" href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($ejActual['id'])) ?>&amp;solo_alertas=1#grilla-diaria">Ver <?= reRaOpEsc($ejActual['dias_alertas']) ?> alerta(s) de marcación</a>
+							<?php 
+						} 
+						 
+						if ($personaFiltro !== null || $soloBloqueados || $soloAlertas) { 
 							?>
 							<a class="btn-link" href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($ejActual['id'])) ?>#revision">Limpiar filtro</a>
 							<?php 
@@ -743,7 +777,7 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 						<thead>
 							<tr>
 								<th>Funcionario</th>
-								<th>Calc / Bloq / Sin datos</th>
+								<th>Calc / Alertas / Bloq / Sin</th>
 								<th class="num">Trabajadas</th>
 								<th class="num">Retraso</th>
 								<th class="num">Compensadas</th>
@@ -762,6 +796,7 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 									<td><strong><?= reRaOpEsc($rp['persona_id']) ?></strong> · <?= reRaOpEsc($rp['nombre_completo']) ?></td>
 									<td>
 										<?= reRaOpEsc($rp['dias_calc']) ?> /
+										<?= (int)$rp['dias_alerta'] > 0 ? '<strong style="color:#8a5a00">' . reRaOpEsc($rp['dias_alerta']) . '</strong>' : '0' ?> /
 										<?= (int)$rp['dias_bloq'] > 0 ? '<strong style="color:#8a1722">' . reRaOpEsc($rp['dias_bloq']) . '</strong>' : '0' ?> /
 										<?= reRaOpEsc($rp['dias_sin']) ?>
 									</td>
@@ -772,9 +807,7 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 									<td class="num"><?= reRaOpEsc(reRaOpDur($rp['ra80_seg'])) ?></td>
 									<td class="num"><?= reRaOpEsc(reRaOpDur($rp['ra100_seg'])) ?></td>
 									<td class="num"><strong><?= reRaOpEsc(reRaOpDur($rp['ra_seg'])) ?></strong></td>
-									<td>
-										<a href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($ejActual['id'])) ?>&amp;persona=<?= reRaOpEsc(rawurlencode($rp['persona_id'])) ?>#grilla-diaria">Filtrar días</a>
-									</td>
+									<td><a href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($ejActual['id'])) ?>&amp;persona=<?= reRaOpEsc(rawurlencode($rp['persona_id'])) ?>#grilla-diaria">Filtrar días</a></td>
 								</tr>
 								<?php 
 							} 
@@ -825,15 +858,25 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 						if ((int)$ejActual['dias_bloqueados'] > 0) { 
 							?>
 							<p class="error" style="margin-top:0">
-								Esta edición tiene <strong><?= reRaOpEsc($ejActual['dias_bloqueados']) ?> día(s) en estado BLOQUEADO</strong> (ej. marca única o turno inconsistente).
-								<a href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($ejActual['id'])) ?>&amp;solo_bloqueados=1#grilla-diaria" style="color:#7a2222">Ver los días bloqueados</a>, corregí el origen y generá una nueva edición antes de cerrar.
+								Esta edición tiene <strong><?= reRaOpEsc($ejActual['dias_bloqueados']) ?> día(s) en estado BLOQUEADO</strong> por inconsistencia estructural de turno.
+								<a href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($ejActual['id'])) ?>&amp;solo_bloqueados=1#grilla-diaria" style="color:#7a2222">Ver los días bloqueados</a>, corregí el turno en el SIAP y generá una nueva edición antes de cerrar.
 							</p>
 							<?php 
 						} else {
 							$accionEsperada = ($ejActual['estado_periodo'] === 'ABIERTO') ? 'Cerrar período (Publicación de CIERRE)' : 'Publicar RECTIFICACIÓN del período';
 							?>
 							<h3><?= reRaOpEsc($accionEsperada) ?></h3>
-							<p class="muted">No hay días bloqueados. Al confirmar, esta edición quedará inmutable como lectura oficial en <code>siap_calculo.reporte_diario</code> y <code>siap_calculo.reporte_mensual</code>.</p>
+							<p class="muted">No hay bloqueos estructurales. Al confirmar, esta edición quedará inmutable como lectura oficial en <code>siap_calculo.reporte_diario</code> y <code>siap_calculo.reporte_mensual</code>.</p>
+							<?php 
+							if ((int)$ejActual['dias_alertas'] > 0) { 
+								?>
+								<div class="alerta-box" style="margin-top:10px">
+									Atención: hay <strong><?= reRaOpEsc($ejActual['dias_alertas']) ?> día(s) con alerta de marcación</strong> (marca única o duplicada en el mismo segundo) computados como <code>00:00:00</code>. No impiden cerrar el mes, pero conviene
+									<a href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($ejActual['id'])) ?>&amp;solo_alertas=1#grilla-diaria" style="color:#5c4009">revisarlos antes de publicar</a>.
+								</div>
+								<?php 
+							} 
+							?>
 							<form method="post" action="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($ejActual['id'])) ?>" class="form-grid" style="margin-top:10px">
 								<input type="hidden" name="csrf" value="<?= reRaOpEsc($csrf) ?>">
 								<input type="hidden" name="accion" value="publicar">
@@ -859,18 +902,18 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 				?>
 
 				<h3 id="grilla-diaria" style="margin-top:20px">
-					Detalle diario<?= $personaFiltro ? ' (Persona ' . reRaOpEsc($personaFiltro) . ')' : ($soloBloqueados ? ' (Solo días BLOQUEADOS)' : '') ?>
+					Detalle diario<?= $personaFiltro ? ' (Persona ' . reRaOpEsc($personaFiltro) . ')' : ($soloBloqueados ? ' (Solo días BLOQUEADOS)' : ($soloAlertas ? ' (Solo alertas de marcación · 00:00:00)' : '')) ?>
 				</h3>
 				<?php 
 				if ($detalleOmitidoPorTamano) { 
 					?>
-					<p class="aviso">Esta ejecución incluye <?= count($resumenPersonas) ?> funcionarios. Para mantener rápida la página, hacé clic en <strong>Filtrar días</strong> en cualquier funcionario de la tabla superior<?= (int)$ejActual['dias_bloqueados'] > 0 ? ' o en <strong>Ver solo días BLOQUEADOS</strong>' : '' ?>.</p>
+					<p class="aviso">Esta ejecución incluye <?= count($resumenPersonas) ?> funcionarios. Para mantener rápida la página, hacé clic en <strong>Filtrar días</strong> en cualquier funcionario<?= (int)$ejActual['dias_bloqueados'] > 0 ? ', en <strong>Ver solo días BLOQUEADOS</strong>' : '' ?><?= (int)$ejActual['dias_alertas'] > 0 ? ' o en <strong>Ver alertas de marcación</strong>' : '' ?>.</p>
 					<?php 
 				} else { 
 					?>
 					<div class="tabla-wrap">
 						<?php 
-						if ($soloBloqueados) { 
+						if ($soloBloqueados || $soloAlertas) { 
 							?>
 							<table>
 								<thead>
@@ -881,7 +924,7 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 										<th>Entrada</th>
 										<th>Salida</th>
 										<th>Estado</th>
-										<th>Motivo del bloqueo / Observación</th>
+										<th>Motivo / Observación</th>
 									</tr>
 								</thead>
 								<tbody>
@@ -894,7 +937,19 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 											<td><?= reRaOpEsc($d['fecha']) ?></td>
 											<td><?= $d['hora_entrada'] !== null ? reRaOpEsc($d['hora_entrada']) : '—' ?></td>
 											<td><?= $d['hora_salida'] !== null ? reRaOpEsc($d['hora_salida']) : '—' ?></td>
-											<td><span class="badge b-err"><?= reRaOpEsc($d['estado']) ?></span></td>
+											<td>
+												<?php 
+												if ($soloBloqueados) { 
+													?>
+													<span class="badge b-err">BLOQUEADO</span>
+													<?php 
+												} else { 
+													?>
+													<span class="badge b-pend">ALERTA · 00:00:00</span>
+													<?php 
+												} 
+												?>
+											</td>
 											<td class="wrap"><?= $d['observacion'] !== null ? '<strong>' . reRaOpEsc($d['observacion']) . '</strong> · ' : '' ?><?= reRaOpEsc($d['motivo_traza']) ?></td>
 										</tr>
 										<?php 
@@ -940,7 +995,17 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 											<td class="num"><?= reRaOpEsc(reRaOpDur($d['retraso_seg'])) ?></td>
 											<td class="num"><?= reRaOpEsc(reRaOpDur($d['compensada_seg'])) ?></td>
 											<td>
-												<span class="badge <?= $d['estado'] === 'CALCULADO' ? 'b-ok' : ($d['estado'] === 'BLOQUEADO' ? 'b-err' : 'b-info') ?>"><?= reRaOpEsc($d['estado']) ?></span>
+												<?php 
+												if (!empty($d['es_alerta'])) { 
+													?>
+													<span class="badge b-pend">ALERTA</span>
+													<?php 
+												} else { 
+													?>
+													<span class="badge <?= $d['estado'] === 'CALCULADO' ? 'b-ok' : ($d['estado'] === 'BLOQUEADO' ? 'b-err' : 'b-info') ?>"><?= reRaOpEsc($d['estado']) ?></span>
+													<?php 
+												} 
+												?>
 											</td>
 											<td class="wrap muted">
 												<?= $d['observacion'] !== null ? '<strong>' . reRaOpEsc($d['observacion']) . '</strong> · ' : '' ?><?= reRaOpEsc($d['motivo_traza']) ?>
@@ -983,6 +1048,8 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 								<th class="num">R.A. 100 %</th>
 								<th class="num">R.A. Total</th>
 								<th>Aprobación</th>
+								<th>Publicada por</th>
+								<th>Cédula</th>
 								<th>Abrir</th>
 							</tr>
 						</thead>
@@ -1000,6 +1067,8 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 									<td class="num"><?= reRaOpEsc(reRaOpDur($h['ra100_seg'])) ?></td>
 									<td class="num"><strong><?= reRaOpEsc(reRaOpDur($h['ra_seg'])) ?></strong></td>
 									<td class="wrap"><?= reRaOpEsc($h['referencia_aprobacion']) ?></td>
+									<td><?= ($h['publicada_por_nombre'] ?? '') !== '' ? reRaOpEsc($h['publicada_por_nombre']) : '—' ?></td>
+									<td><?= reRaOpEsc($h['publicada_por']) ?></td>
 									<td><a href="re_ra_operacion.php?ejecucion=<?= reRaOpEsc(rawurlencode($h['ejecucion_id'])) ?>#revision">Revisar</a></td>
 								</tr>
 								<?php 
@@ -1011,39 +1080,40 @@ $motivoPost = isset($_POST['motivo']) && is_string($_POST['motivo']) ? $_POST['m
 				<?php 
 			} else { 
 				?>
-				<p class="muted">Todavía no hay períodos cerrados en el histórico oficial. Al publicar una edición desde el paso 3 aparecerá automáticamente aquí.</p>
+				<p class="muted">
+					Todavía no hay períodos cerrados en el histórico oficial. Al 
+					publicar una edición desde el paso 3 aparecerá automáticamente aquí.
+				</p>
 				<?php 
 			} 
 			?>
 		</div>
 	</section>
 </main>
-
 <script>
-(() => {
-	'use strict';
-	const filtroRes = document.getElementById('filtro-resumen');
-	const tablaRes = document.getElementById('tabla-resumen');
-	
-	if (filtroRes && tablaRes) {
-		filtroRes.addEventListener('input', () => {
-			const q = filtroRes.value.trim().toLowerCase();
-			Array.from(tablaRes.tBodies[0].rows).forEach(tr => {
-				tr.hidden = q !== '' && !tr.cells[0].textContent.toLowerCase().includes(q);
+	(() => {
+		'use strict';
+		const filtroRes = document.getElementById('filtro-resumen');
+		const tablaRes = document.getElementById('tabla-resumen');
+		if (filtroRes && tablaRes) {
+			filtroRes.addEventListener('input', () => {
+				const q = filtroRes.value.trim().toLowerCase();
+				Array.from(tablaRes.tBodies[0].rows).forEach(tr => {
+					tr.hidden = q !== '' && !tr.cells[0].textContent.toLowerCase().includes(q);
+				});
 			});
-		});
-	}
+		}
 
-	const formGen = document.getElementById('form-generar');
-	const btnGen = document.getElementById('btn-generar');
-	const avisoProc = document.getElementById('aviso-procesando');
-	if (formGen && btnGen) {
-		formGen.addEventListener('submit', () => {
-			btnGen.disabled = true;
-			if (avisoProc) avisoProc.hidden = false;
-		});
-	}
-})();
+		const formGen = document.getElementById('form-generar');
+		const btnGen = document.getElementById('btn-generar');
+		const avisoProc = document.getElementById('aviso-procesando');
+		if (formGen && btnGen) {
+			formGen.addEventListener('submit', () => {
+				btnGen.disabled = true;
+				if (avisoProc) avisoProc.hidden = false;
+			});
+		}
+	})();
 </script>
 </body>
 </html>

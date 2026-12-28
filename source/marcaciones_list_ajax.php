@@ -93,12 +93,15 @@ while ($datos = db_fetch_array($rs)) {
     if (!empty($datos['re_mensual_suma'])) {
         $valor_mensual = $datos['re_mensual_suma'];
     }
+
     if (!empty($datos['ra_80_mensual'])) {
         $valor_mensual_ra80 = $datos['ra_80_mensual'];
     }
+
     if (!empty($datos['ra_100_mensual'])) {
         $valor_mensual_ra100 = $datos['ra_100_mensual'];
     }
+
     if (!empty($datos['ra_mensual_suma'])) {
         $valor_mensual_ra = $datos['ra_mensual_suma'];
     }
@@ -261,6 +264,7 @@ foreach ($filasReporte as $row) {
             if (($row['reg_hora_entrada'] ?? '') == '' && ($row['feriado_descripcion'] ?? '') == '' && ($row['ocurrencia_tipo'] ?? '') == '' && $esHabil) {
                 $observaciones = trim($observaciones . " (Omisión de Marcación de Entrada)");
             }
+
             if (($row['reg_hora_salida'] ?? '') == '' && ($row['feriado_descripcion'] ?? '') == '' && ($row['ocurrencia_tipo'] ?? '') == '' && $esHabil) {
                 $observaciones = trim($observaciones . " (Omisión de Marcación de Salida)");
             }
@@ -280,6 +284,7 @@ foreach ($filasReporte as $row) {
     } else {
         echo "<td>" . ($row['reg_hora_entrada'] ?? '') . "</td>";
     }
+
     if (($row['reg_hora_salida'] ?? '') == '' && ($row['feriado_descripcion'] ?? '') == '' && $esHabil) {
         echo "<td class='danger'>S/M</td>";
     } else {
@@ -363,6 +368,7 @@ function getStartAndEndDate($week, $year)
     $startDate = $dto->format('d/m/Y');
     $dto->modify('+4 days');
     $endDate = $dto->format('d/m/Y');
+    
     return array($startDate, $endDate);
 }
 
@@ -373,6 +379,7 @@ function getMonthName($month)
         5 => 'Mayo', 6 => 'Junio', 7 => 'Julio', 8 => 'Agosto',
         9 => 'Septiembre', 10 => 'Octubre', 11 => 'Noviembre', 12 => 'Diciembre'
     );
+    
     return $meses[$month] ?? '';
 }
 

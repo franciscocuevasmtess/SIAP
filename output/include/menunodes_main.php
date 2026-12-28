@@ -1928,32 +1928,6 @@
 
 	$menuNodes[] = $menuNode;
 	$menuNode = array();
-	$menuNode["id"] = "125";
-	$menuNode["name"] = "Simulacion";
-	$menuNode["href"] = "re_ra_simulacion_dev.php";
-	$menuNode["type"] = "Leaf";
-	$menuNode["table"] = "";
-	$menuNode["style"] = "";
-	$menuNode["params"] = "";
-	$menuNode["parent"] = "122";
-	$menuNode["nameType"] = "Text";
-	$menuNode["linkType"] = "External";
-	$menuNode["pageType"] = strtolower("");//
-	$menuNode["pageId"] = "";
-	$menuNode["openType"] = "None";
-
-	$menuNode["icon"] = "";
-	$menuNode["iconType"] = "0";
-	$menuNode["iconShow"] = "1";
-
-		$menuNode["color"] = "";
-
-	$menuNode["title"] = "Simulacion";
-
-
-
-	$menuNodes[] = $menuNode;
-	$menuNode = array();
 	$menuNode["id"] = "126";
 	$menuNode["name"] = "Operación Mensual RE/RA";
 	$menuNode["href"] = "re_ra_operacion.php";

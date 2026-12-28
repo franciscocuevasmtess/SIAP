@@ -1075,6 +1075,41 @@ class Security
 				$ret[ "search" ] = true;
 				return $ret;
 			}
+			if( $table == "siap_calculo.decision_regla" )
+			{
+				$ret = array();
+				$ret[ "export" ] = true;
+				$ret[ "print" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.parametro_definicion" )
+			{
+				$ret = array();
+				$ret[ "export" ] = true;
+				$ret[ "print" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.regla_definicion" )
+			{
+				$ret = array();
+				$ret[ "export" ] = true;
+				$ret[ "print" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.valor_parametro" )
+			{
+				$ret = array();
+				$ret[ "export" ] = true;
+				$ret[ "print" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.version_reglas" )
+			{
+				$ret = array();
+				$ret[ "export" ] = true;
+				$ret[ "print" ] = true;
+				return $ret;
+			}
 			return array();
 		}
 		if( $group == "2" )	{
@@ -1649,6 +1684,47 @@ class Security
 				$ret[ "print" ] = true;
 				$ret[ "search" ] = true;
 				$ret[ "view" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.decision_regla" )
+			{
+				$ret = array();
+				$ret[ "add" ] = true;
+				$ret[ "edit" ] = true;
+				$ret[ "export" ] = true;
+				$ret[ "print" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.parametro_definicion" )
+			{
+				$ret = array();
+				$ret[ "export" ] = true;
+				$ret[ "print" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.regla_definicion" )
+			{
+				$ret = array();
+				$ret[ "export" ] = true;
+				$ret[ "print" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.valor_parametro" )
+			{
+				$ret = array();
+				$ret[ "add" ] = true;
+				$ret[ "edit" ] = true;
+				$ret[ "export" ] = true;
+				$ret[ "print" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.version_reglas" )
+			{
+				$ret = array();
+				$ret[ "add" ] = true;
+				$ret[ "edit" ] = true;
+				$ret[ "export" ] = true;
+				$ret[ "print" ] = true;
 				return $ret;
 			}
 			if( $table == "turnos" )
@@ -2565,6 +2641,62 @@ class Security
 				$ret[ "list" ] = true;
 				return $ret;
 			}
+			if( $table == "siap_calculo.decision_regla" )
+			{
+				$ret = array();
+				$ret[ "add" ] = true;
+				$ret[ "edit" ] = true;
+				$ret[ "export" ] = true;
+				$ret[ "list" ] = true;
+				$ret[ "print" ] = true;
+				$ret[ "search" ] = true;
+				$ret[ "view" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.parametro_definicion" )
+			{
+				$ret = array();
+				$ret[ "export" ] = true;
+				$ret[ "list" ] = true;
+				$ret[ "print" ] = true;
+				$ret[ "search" ] = true;
+				$ret[ "view" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.regla_definicion" )
+			{
+				$ret = array();
+				$ret[ "export" ] = true;
+				$ret[ "list" ] = true;
+				$ret[ "print" ] = true;
+				$ret[ "search" ] = true;
+				$ret[ "view" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.valor_parametro" )
+			{
+				$ret = array();
+				$ret[ "add" ] = true;
+				$ret[ "edit" ] = true;
+				$ret[ "export" ] = true;
+				$ret[ "list" ] = true;
+				$ret[ "print" ] = true;
+				$ret[ "search" ] = true;
+				$ret[ "view" ] = true;
+				return $ret;
+			}
+			if( $table == "siap_calculo.version_reglas" )
+			{
+				$ret = array();
+				$ret[ "add" ] = true;
+				$ret[ "edit" ] = true;
+				$ret[ "export" ] = true;
+				$ret[ "list" ] = true;
+				$ret[ "print" ] = true;
+				$ret[ "search" ] = true;
+				$ret[ "view" ] = true;
+				return $ret;
+			}
 			if( $table == "turnos" )
 			{
 				$ret = array();
@@ -2636,6 +2768,62 @@ class Security
 			return array();
 		}
 		//	default permissions
+		if( $table == "siap_calculo.decision_regla" )
+		{
+			$ret = array();
+			$ret[ "add" ] = true;
+			$ret[ "edit" ] = true;
+			$ret[ "export" ] = true;
+			$ret[ "list" ] = true;
+			$ret[ "print" ] = true;
+			$ret[ "search" ] = true;
+			$ret[ "view" ] = true;
+			return $ret;
+		}
+		if( $table == "siap_calculo.parametro_definicion" )
+		{
+			$ret = array();
+			$ret[ "export" ] = true;
+			$ret[ "list" ] = true;
+			$ret[ "print" ] = true;
+			$ret[ "search" ] = true;
+			$ret[ "view" ] = true;
+			return $ret;
+		}
+		if( $table == "siap_calculo.regla_definicion" )
+		{
+			$ret = array();
+			$ret[ "export" ] = true;
+			$ret[ "list" ] = true;
+			$ret[ "print" ] = true;
+			$ret[ "search" ] = true;
+			$ret[ "view" ] = true;
+			return $ret;
+		}
+		if( $table == "siap_calculo.valor_parametro" )
+		{
+			$ret = array();
+			$ret[ "add" ] = true;
+			$ret[ "edit" ] = true;
+			$ret[ "export" ] = true;
+			$ret[ "list" ] = true;
+			$ret[ "print" ] = true;
+			$ret[ "search" ] = true;
+			$ret[ "view" ] = true;
+			return $ret;
+		}
+		if( $table == "siap_calculo.version_reglas" )
+		{
+			$ret = array();
+			$ret[ "add" ] = true;
+			$ret[ "edit" ] = true;
+			$ret[ "export" ] = true;
+			$ret[ "list" ] = true;
+			$ret[ "print" ] = true;
+			$ret[ "search" ] = true;
+			$ret[ "view" ] = true;
+			return $ret;
+		}
 		return array();
 	}
 

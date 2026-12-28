@@ -480,8 +480,9 @@ try {
 				$id = reRaId(isset($_POST['version_id']) ? $_POST['version_id'] : '');
 				reRaBorrador($id);
 				$refPub = reRaTexto(isset($_POST['referencia_aprobacion']) ? $_POST['referencia_aprobacion'] : '', 'Referencia de aprobación', 2000);
-				$motor = reRaTexto(isset($_POST['motor_codigo']) ? $_POST['motor_codigo'] : 'MOTOR_RE_RA_V1', 'Código de motor', 100);
-
+				//$motor = reRaTexto(isset($_POST['motor_codigo']) ? $_POST['motor_codigo'] : 'MOTOR_RE_RA_V1', 'Código de motor', 100);
+				$motor = 'MOTOR_RE_RA_V1';
+				
 				reRaQuery(
 					"SELECT * FROM siap_calculo.publicar_version_reglas_dev(':1'::bigint, ':2', ':3')",
 					array($id, $refPub, $motor)
@@ -555,10 +556,31 @@ try {
 	$parametros = array();
 	$reglas = array();
 	$vigencias = reRaFilas(
+		//reRaQuery(
+		//	"SELECT g.id, g.version_id, v.nombre AS version_nombre, g.desde, g.hasta, g.motivo, g.registrada_por, g.registrada_en
+		//	FROM siap_calculo.vigencia AS g
+		//	JOIN siap_calculo.version_reglas AS v ON v.id = g.version_id
+		//	ORDER BY g.desde DESC, g.id DESC"
+		//)
 		reRaQuery(
-			"SELECT g.id, g.version_id, v.nombre AS version_nombre, g.desde, g.hasta, g.motivo, g.registrada_por, g.registrada_en
+			"SELECT g.id, g.version_id, v.nombre AS version_nombre, g.desde, g.hasta, g.motivo, g.registrada_por, g.registrada_en,
+					COALESCE(
+    					(SELECT NULLIF(btrim(COALESCE(per.per_nombre, '') || ' ' || COALESCE(per.per_apellido, '')), '')
+     						FROM public.personales AS per
+     						WHERE btrim(COALESCE(per.per_ci::text, '')) <> ''
+       						AND (
+           							btrim(per.per_ci::text) = btrim(COALESCE(g.registrada_por, ''))
+           							OR (
+               							btrim(COALESCE(g.registrada_por, '')) ~ '^[0-9]+$'
+               							AND regexp_replace(per.per_ci::text, '[^0-9]', '', 'g') = btrim(g.registrada_por)
+           							)
+       						)
+     					ORDER BY CASE WHEN btrim(COALESCE(per.per_estado::text, '')) = '1' THEN 0 ELSE 1 END, per.per_cod DESC
+     					LIMIT 1),
+    					''
+					) AS registrada_por_nombre
 			FROM siap_calculo.vigencia AS g
-			JOIN siap_calculo.version_reglas AS v ON v.id = g.version_id
+				JOIN siap_calculo.version_reglas AS v ON v.id = g.version_id
 			ORDER BY g.desde DESC, g.id DESC"
 		)
 	);
@@ -610,56 +632,56 @@ $puedeCrear = reRaPuede('version_reglas', 'A') && reRaPuede('decision_regla', 'A
 $puedeGestionarVigencia = reRaPuede('version_reglas', 'E');
 
 $ayudaParametros = array(
-	'RE_TOPE_DIARIO' => 'Máximo de tiempo que puede reconocerse como RE en un día.',
-	'RE_TOPE_SEMANAL' => 'Máximo acumulado de RE en una semana. En los criterios se define cómo se trata una semana que cruza un mes.',
-	'RE_TOPE_MENSUAL' => 'Máximo acumulado de RE en un mes.',
-	'RA_TOPE_ORDINARIO' => 'Máximo mensual ordinario de RA, antes de considerar una autorización de ampliación.',
-	'RA_AMPLIACION_MAXIMA' => 'Límite que corresponde a una ampliación de RA autorizada. Usa el valor y el alcance indicados en el respaldo.',
-	'MINIMO_EXTRA' => 'Duración del umbral para reconocer tiempo adicional. La pregunta “¿Qué tiempo se reconoce al alcanzar el mínimo?” define cómo interpretarlo.',
-	'CORTE_NOCTURNO' => 'Hora local del reloj a partir de la cual comienza el tramo nocturno.',
-	'COMP_PLAZO_HABILES' => 'Cantidad de días hábiles del plazo de compensación.'
+	'RE_TOPE_DIARIO' => 'Máximo de tiempo que puede reconocerse como RE en un solo día.',
+	'RE_TOPE_SEMANAL' => 'Máximo acumulado de RE en una semana. En los criterios se define cómo se trata una semana que cruza de mes.',
+	'RE_TOPE_MENSUAL' => 'Máximo acumulado de RE en todo el mes.',
+	'RA_TOPE_ORDINARIO' => 'Máximo mensual normal de RA, antes de considerar una autorización de ampliación.',
+	'RA_AMPLIACION_MAXIMA' => 'Límite extra de RA permitido cuando existe una autorización especial.',
+	'MINIMO_EXTRA' => 'Tiempo mínimo adicional exigido después de la jornada para empezar a contar RE o RA (ej.: 01:00:00 = 1 hora).',
+	'CORTE_NOCTURNO' => 'Hora del reloj a partir de la cual las horas adicionales pasan de RA 80 % a RA 100 % (ej.: 20:00:00).',
+	'COMP_PLAZO_HABILES' => 'Cantidad de días hábiles de plazo para compensar una deuda horaria.'
 );
 $ayudaReglas = array(
 	'MINIMO_EXTRA' => array(
-		'¿Qué tiempo se reconoce al alcanzar el mínimo?',
-		'Indica qué ocurre al igualar el umbral y si se evalúa todo el tiempo adicional o solo la parte que lo supera.',
-		'Caso para explicar la respuesta: si el mínimo fuera 1 hora y hubiera 1 hora y 15 minutos de tiempo adicional, ¿se evalúa todo ese tiempo o solo 15 minutos? ¿Qué pasa con exactamente 1 hora?'
+		'¿Qué tiempo se reconoce cuando el funcionario cumple el mínimo exigido?',
+		'Define si, al alcanzar el tiempo mínimo adicional (ej. 1 hora), se cuenta todo el tiempo trabajado fuera de hora o solo los minutos que superan ese mínimo.',
+		'Ejemplo práctico: si el mínimo exigido es 1 hora y el funcionario trabajó 1 hora y 15 minutos adicionales, ¿se reconocen la 01:15:00 completa o solo los 00:15:00 que pasan de la hora?'
 	),
 	'FRACCION_TOPES' => array(
 		'¿Qué pasa si queda poco margen en el tope de RE?',
-		'Describe cómo se reparte el tiempo cuando solo una parte cabe dentro del tope de RE, y si el resto se evalúa como RA.',
-		'Caso: quedan 15 minutos disponibles en el tope de RE y hay 40 minutos de tiempo adicional. ¿Qué se hace con los 25 minutos restantes?'
+		'Describe cómo se reparte el tiempo cuando solo una parte cabe dentro del tope de RE, y si el resto pasa a evaluarse como RA.',
+		'Ejemplo práctico: quedan 15 minutos disponibles en el tope de RE y hay 40 minutos adicionales. ¿Qué se hace con los 25 minutos restantes?'
 	),
 	'COMPENSACION' => array(
 		'¿En qué orden se aplican las compensaciones?',
-		'Registra qué deuda se compensa primero, qué plazo se considera y cómo se trata el excedente.',
-		'Caso: una persona tiene dos deudas de tiempo y un excedente que no alcanza para ambas. ¿Cuál se atiende primero y qué pasa con lo que queda pendiente?'
+		'Registra qué deuda horaria se descuenta primero, qué plazo se considera y cómo se trata el excedente.',
+		'Ejemplo práctico: una persona tiene una deuda de llegada tardía y trabaja tiempo extra. ¿Se cubre primero la deuda antes de contar RE/RA?'
 	),
 	'COMISION' => array(
-		'¿Cómo se integran las comisiones?',
+		'¿Cómo se integran las comisiones de servicio?',
 		'Explica qué tramos de una comisión autorizada se consideran y cómo se evita duplicar tiempo que también aparece en una marcación.',
-		'Caso: una comisión y una marcación cubren parte del mismo horario. Identifica qué tramo se considera y cómo se cuenta una sola vez.'
+		'Ejemplo práctico: una comisión y una marcación cubren parte del mismo horario. Define cómo se cuenta una sola vez.'
 	),
 	'HORAS_MANUALES' => array(
-		'¿Las horas manuales son por día o por todo el período?',
-		'Indica cómo leer la cantidad ingresada manualmente cuando una carga abarca varias fechas.',
-		'Caso: una carga de 2 horas abarca dos fechas. ¿Son 2 horas en cada día o 2 horas en total?'
+		'¿Las horas cargadas manualmente son por día o por todo el período?',
+		'Indica cómo leer la cantidad ingresada manualmente cuando una ocurrencia abarca varias fechas.',
+		'Ejemplo práctico: una carga de 2 horas abarca dos fechas. ¿Son 2 horas en cada día o 2 horas en total?'
 	),
 	'AUTORIZACION' => array(
 		'¿Qué autorización respalda el reconocimiento?',
-		'Detalla la evidencia exigida para RE o RA y el alcance de la aprobación: a qué persona, fechas, concepto y cantidad se aplica, según corresponda.',
-		'Caso: existe una autorización para una fecha concreta. Indica qué tiempo y qué concepto cubre.'
+		'Detalla el documento o aprobación exigida para reconocer RE o RA y su alcance.',
+		'Ejemplo práctico: existe una resolución o memorándum que autoriza horas adicionales para una fecha o dependencia.'
 	),
 	'SEMANA' => array(
 		'¿Cómo se cuenta una semana que cruza de mes?',
-		'Indica si el tope semanal se evalúa sobre la semana completa de lunes a domingo o solo sobre los días del mes que se está revisando.',
-		'Caso: el lunes cae en un mes y el domingo en el siguiente. Describe qué días se acumulan para el tope.'
+		'Indica si el tope semanal de RE se evalúa sobre la semana completa de lunes a domingo o solo sobre los días que caen dentro del mes.',
+		'Ejemplo práctico: el lunes cae en un mes y el viernes en el siguiente. Define qué días se suman para el tope semanal.'
 	)
 );
 $etiquetas = array(
-	'UMBRAL_INCLUYE_PRIMERA_HORA' => 'Evaluar todo el tiempo adicional al cumplir el umbral',
-	'EXCLUYE_PRIMERA_HORA' => 'Evaluar solo el tiempo posterior al umbral',
-	'RE_PARTIAL_RESTO_EVALUAR_RA' => 'Completar RE hasta el tope y evaluar el resto para RA',
+	'UMBRAL_INCLUYE_PRIMERA_HORA' => 'Contar todo el tiempo adicional completo al cumplir el mínimo (ej.: 01:15:00)',
+	'EXCLUYE_PRIMERA_HORA' => 'Contar solo el tiempo que supera el mínimo exigido (ej.: solo 00:15:00)',
+	'RE_PARTIAL_RESTO_EVALUAR_RA' => 'Completar RE hasta el tope y pasar el resto a RA',
 	'OTRA_DEFINICION_VALIDADA' => 'Otro criterio confirmado, explicado en la respuesta',
 	'ORDEN_VALIDADO' => 'Registrar el orden de compensación confirmado',
 	'SEGMENTOS_VALIDADOS' => 'Registrar el tratamiento de comisiones confirmado',
@@ -669,7 +691,6 @@ $etiquetas = array(
 	'ISO_COMPLETA' => 'Semana completa de lunes a domingo',
 	'RECORTADA_AL_MES' => 'Solo los días de la semana que pertenecen al mes'
 );
-
 
 function reRaOrdenarPresentacion($filas, $orden)
 {
@@ -1004,7 +1025,7 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 											if ($p['tipo'] === 'HORA') { 
 												?>type="time" step="1" <?php 
 											} elseif ($p['tipo'] === 'DURACION') {
-												?>type="text" maxlength="12" placeholder="Ej.: 02:00:00" pattern="[0-9]{1,6}:[0-5][0-9]:[0-5][0-9]" <?php 
+												?>type="text" maxlength="12" placeholder="Ej.: 02:00:00" pattern="[0-9]{1,6}:[0-5][0-9]:[0-5][0-9]" title="Formato requerido: HH:MM:SS (ejemplo: 02:00:00)" <?php 
 											} elseif ($codigo === 'COMP_PLAZO_HABILES') { 
 												?>type="text" inputmode="numeric" maxlength="9" pattern="(0|[1-9][0-9]{0,8})" <?php 
 											} else { 
@@ -1204,8 +1225,9 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 								<input type="hidden" name="csrf" value="<?= reRaEsc($csrf) ?>">
 								<input type="hidden" name="accion" value="publicar">
 								<input type="hidden" name="version_id" value="<?= reRaEsc($version['id']) ?>">
-								<label for="motor_codigo">Código de motor compatible</label>
-								<input id="motor_codigo" name="motor_codigo" value="MOTOR_RE_RA_V1" maxlength="100" required class="valor">
+								<!-- <label for="motor_codigo">Código de motor compatible</label>
+								<input id="motor_codigo" name="motor_codigo" value="MOTOR_RE_RA_V1" maxlength="100" required class="valor"> -->
+								<input type="hidden" name="motor_codigo" value="MOTOR_RE_RA_V1">
 								<label for="ref_aprobacion">Documento o referencia de aprobación</label>
 								<input id="ref_aprobacion" name="referencia_aprobacion" maxlength="2000" required placeholder="Ej.: Resolución MTESS N.º 61/2026 y validación DGTH">
 								<button type="submit">Publicar versión (inmutable)</button>
@@ -1228,8 +1250,7 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 					?>
 					<div class="panel">
 						<h3>Versión publicada</h3>
-						<p class="dato"><strong>Motor:</strong> <?= reRaEsc($version['motor_codigo']) ?> · <strong>Aprobación:</strong> <?= reRaEsc($version['referencia_aprobacion']) ?></p>
-						<p class="ayuda">Publicada el: <?= reRaEsc($version['publicada_en']) ?> · Huella: <code><?= reRaEsc(substr((string)$version['contenido_sha256'], 0, 16)) ?>…</code></p>
+						<p class="ayuda">Publicada el: <?= reRaEsc($version['publicada_en']) ?></p>
 						<?php 
 						if ($puedeGestionarVigencia) { 
 							?>
@@ -1276,6 +1297,7 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 									<th>Hasta (excl.)</th>
 									<th>Motivo</th>
 									<th>Registrada por</th>
+									<th>Cédula</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -1288,6 +1310,8 @@ $nombreNuevo = $creacionFallida && isset($_POST['nombre']) && is_string($_POST['
 										<td><?= reRaEsc($g['desde']) ?></td>
 										<td><?= $g['hasta'] !== null && $g['hasta'] !== '' ? reRaEsc($g['hasta']) : 'Abierta' ?></td>
 										<td><?= reRaEsc($g['motivo']) ?></td>
+										<!-- <td><?= reRaEsc($g['registrada_por']) ?></td> -->
+										<td><?= ($g['registrada_por_nombre'] ?? '') !== '' ? reRaEsc($g['registrada_por_nombre']) : '—' ?></td>
 										<td><?= reRaEsc($g['registrada_por']) ?></td>
 									</tr>
 									<?php 

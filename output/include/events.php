@@ -28,6 +28,8 @@ class class_GlobalEvents extends eventsBase
 		$this->events["BeforeLogin"]=true;
 
 
+		$this->events["ModifyMenuItem"]=true;
+
 
 //	onscreen events
 		$this->events["public_personales_snippet"] = true;
@@ -297,6 +299,57 @@ function BeforeLogin(&$username, &$password, &$message, $pageObject, &$values)
 		
 		
 		
+		
+		
+		
+		
+		
+		
+		
+
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+				// Menu item: Modify
+function ModifyMenuItem(&$menuItem)
+{
+
+		
+/*
+ * Ocultar el menú RE/RA a usuarios sin permiso.
+ */
+$url = $menuItem->getUrl();
+$titulo = $menuItem->getTitle();
+
+if ($url === 're_ra_configuracion.php' || $url === 're_ra_operacion.php' || $titulo === 'RE/RA') {
+    $permisosReRa = Security::getPermissions('siap_calculo.version_reglas');
+    if (empty($permisosReRa['S'])) {
+        return false;
+    }
+}
+
+return true;
+;		
+} // function ModifyMenuItem
+
 		
 		
 		
